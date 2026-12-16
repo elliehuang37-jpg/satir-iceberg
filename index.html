@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>薩提爾冰山練習</title>
+<meta name="claude:search" content="薩提爾冰山練習手機 App：依薩提爾模式一步一步走冰山，從事件、應對姿態、感受、觀點、期待、渴望到自我，最後練習一致性表達。內含親密關係、親子、職場、原生家庭等九種關係情境，可自訂場景、角色與事件；另有每日一張薩提爾金句卡與心情對話日記。深海藍與冰白的冰山插畫風格，可安裝為 PWA 離線使用。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d3b66">
+<meta name="description" content="用薩提爾冰山一步一步看見自己、好奇對方：九種關係情境練習、每日金句卡、心情對話日記。資料只存在你的裝置。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="冰山練習">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#061a2d);--ink:light-dark(#10263b,#e8f1f8);--mut:light-dark(#4f6578,#9fb5c8);
+--sea:#0d3b66;--sea2:light-dark(#145a8a,#7fbfe0);--deep:light-dark(#082a4a,#03101d);
+--ice:light-dark(#eaf5fb,#0d2a44);--line:light-dark(#d5e4ee,#1e3c58);--card:light-dark(#ffffff,#0b2338);
+--coral:#ff6b4a;--coral-ink:light-dark(#c2401f,#ff9b82);
+--l1:#cfe9f5;--l2:#a9d6ec;--l3:#7fbfe0;--l4:#529fcd;--l5:#357fb6;--l6:#1f5f96;--l7:#123f6e;
+--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(28px,7vw,40px)}h2{font-size:24px}h3{font-size:19px}
+p{margin:0 0 .8em}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+a{color:var(--sea2)}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.top{background:var(--sea);color:#fff;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+.top b{font-family:var(--serif);font-size:19px;flex:1}
+.top button{background:none;border:0;color:#fff;min-width:44px;min-height:44px;font-size:22px;border-radius:12px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:20}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;color:var(--mut);text-decoration:none;font-size:13px;min-height:56px}
+.tabs a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tabs a.on{color:var(--sea2);font-weight:700}
+body.walking .tabs{display:none}
+.sec{padding:22px 0 4px}
+.sec>h2{display:flex;align-items:baseline;gap:8px}
+.sec>h2 small{font:500 14px var(--sans);color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--sea2);background:transparent;color:var(--sea2);font-weight:700}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.dk{background:var(--sea);border-color:var(--sea);color:#fff}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.btn.ghost{border-color:transparent}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grow{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.mut{color:var(--mut)}.small{font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:15px}
+.chip.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.chip.c{border-color:var(--coral)}
+label.f{display:block;font-weight:700;margin:14px 0 6px}
+textarea,input[type=text],select{width:100%;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);resize:vertical}
+textarea{min-height:92px}
+input[type=range]{width:100%;accent-color:var(--coral);height:36px}
+/* 今日 */
+.hero{position:relative;background:linear-gradient(#0d3b66 0 52%,#082a4a 52%);color:#fff;overflow:hidden}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-top:18px;padding-bottom:22px}
+.hello{font-size:15px;opacity:.9;margin-bottom:10px}
+.qcard{background:rgba(255,255,255,.96);color:#10263b;border-radius:22px;padding:22px 20px 16px;box-shadow:0 18px 40px rgba(0,0,0,.28);max-width:520px}
+.qcard .d{font-size:13px;color:#4f6578;display:flex;justify-content:space-between}
+.qcard blockquote{margin:12px 0 10px;font:800 clamp(21px,5.6vw,27px)/1.45 var(--serif)}
+.qcard .s{font-size:14px;color:#4f6578}
+.qcard .p{margin-top:12px;padding-top:12px;border-top:1px dashed #c6d8e4;font-size:15px}
+.qcard .p b{color:#c2401f}
+.qcard .row{margin-top:12px}
+.qcard .btn{border-color:#145a8a;color:#145a8a}
+.qcard .btn.pri{color:#fff;border-color:var(--coral)}
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mood{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font-size:14px;min-height:64px}
+.mood i{width:22px;height:22px;border-radius:50%;display:block}
+.mood.on{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--ice);border-radius:16px;padding:12px}
+.stat b{display:block;font:800 30px/1.1 var(--serif);color:var(--sea2)}
+.stat span{font-size:13px;color:var(--mut)}
+/* 情境 */
+.scgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.sc{text-align:left;border:0;border-radius:18px;padding:16px;color:#fff;min-height:128px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
+.sc b{font:800 20px var(--serif)}
+.sc span{font-size:14px;opacity:.92}
+.sc em{font-style:normal;font-size:13px;margin-top:auto;opacity:.85}
+.sc svg{position:absolute;right:-6px;bottom:-8px;width:70px;height:70px;opacity:.28}
+.modes{display:grid;gap:8px}
+.mode{display:flex;gap:12px;text-align:left;align-items:flex-start;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card)}
+.mode.on{border-color:var(--coral);box-shadow:inset 0 0 0 1.5px var(--coral)}
+.mode b{display:block}
+.mode .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);margin-top:3px}
+.mode.on .dot{border:6px solid var(--coral)}
+.evs{display:grid;gap:8px}
+.ev{text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)}
+.ev.on{border-color:var(--sea2);background:var(--ice)}
+.ev small{display:block;color:var(--mut);font-size:14px}
+/* 走冰山 */
+.walk{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.berg{background:var(--deep);color:#fff}
+.berg .wrap{display:flex;gap:14px;align-items:center;padding-top:12px;padding-bottom:12px}
+.berg svg{flex:none;width:92px;height:96px}
+.berg h2{color:#fff;margin:0}
+.berg p{margin:2px 0 0;font-size:14px;opacity:.85}
+.prog{height:4px;background:rgba(255,255,255,.18)}
+.prog i{display:block;height:100%;background:var(--coral);transition:width .3s}
+.ask{background:var(--ice);border-radius:18px;padding:14px 16px;margin:16px 0 4px}
+.ask .q{font:600 19px/1.5 var(--serif)}
+.ask .row{margin-top:8px}
+.tip{border-left:4px solid var(--coral);padding:8px 12px;background:var(--card);margin:12px 0;font-size:15px;border-radius:0 12px 12px 0}
+.demo{background:var(--card);border:1px dashed var(--sea2);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:15px}
+.pose{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.pose button{text-align:left;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);min-height:96px}
+.pose button.on{border-color:var(--sea);background:var(--ice);box-shadow:inset 0 0 0 1.5px var(--sea)}
+.pose b{display:block;font-family:var(--serif);font-size:17px}
+.pose small{color:var(--mut);font-size:13px;display:block;line-height:1.45}
+.ladder{display:grid;gap:6px;margin-top:8px}
+.ladder div{padding:10px 12px;border-radius:12px;background:var(--ice)}
+.ladder div:nth-child(1){opacity:.7;text-decoration:line-through}
+.ladder div:nth-child(3){background:var(--sea);color:#fff}
+.foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:20px;z-index:5}
+.foot .wrap{display:flex;gap:8px}
+.foot .btn{flex:1}
+.preview{background:var(--sea);color:#fff;border-radius:18px;padding:16px;font:600 18px/1.6 var(--serif);margin-top:12px}
+/* 結果 */
+.sum{display:grid;gap:0;border-radius:20px;overflow:hidden;margin-top:12px}
+.sum>div{padding:12px 16px;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
+.sum>div b{font-family:var(--serif)}
+.sum .wl{height:3px;background:#fff;padding:0}
+/* 日記 */
+.chat{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.msg{max-width:86%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:var(--ice);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--sea);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.compose{display:flex;gap:8px;align-items:flex-end}
+.compose textarea{min-height:52px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:13px}
+.cal span{color:var(--mut);padding:4px 0}
+.cal button{aspect-ratio:1;border:0;border-radius:10px;background:var(--ice);font-size:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;padding:0}
+.cal button i{width:8px;height:8px;border-radius:50%}
+.cal button.today{box-shadow:inset 0 0 0 2px var(--coral)}
+.cal button:disabled{opacity:.35}
+/* 學習 */
+.lv{display:grid;grid-template-columns:minmax(0,1fr);border-radius:20px;overflow:hidden}
+.lv button{text-align:left;border:0;padding:14px 16px;display:flex;gap:10px;align-items:baseline}
+.lv button b{font:800 18px var(--serif);flex:none;width:5.6em}
+.lv .open{padding:4px 16px 16px;font-size:15px}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:5em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--sea2)}
+.list{display:grid;gap:8px}
+.item{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;width:100%}
+.item .grow b{display:block}
+/* sheet */
+.sheet{position:fixed;inset:0;background:rgba(3,16,29,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.sheet.open{display:flex}
+.sheet>div{background:var(--bg);width:100%;max-width:640px;max-height:90%;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.toast.show{opacity:1}
+details{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--card)}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+@media (min-width:700px){.moods{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><button id="backBtn" aria-label="返回" hidden>‹</button><b id="ttl">薩提爾冰山練習</b><button id="helpBtn" aria-label="冰山小抄" data-act="cheat">?</button></div></header>
+<main id="view"><p class="wrap" style="padding-top:30px">載入中…</p></main>
+<nav class="tabs" id="tabs">
+<a href="#today" data-t="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>今日</a>
+<a href="#practice" data-t="practice"><svg viewBox="0 0 24 24"><path d="M12 3l5 8H7z"/><path d="M2 11h20"/><path d="M7 11l-2 5 4 5h6l4-5-2-5"/></svg>走冰山</a>
+<a href="#diary" data-t="diary"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>心情日記</a>
+<a href="#learn" data-t="learn"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg>學習</a>
+<a href="#me" data-t="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>我的</a>
+</nav>
+<div class="sheet" id="sheet"><div id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+/* ============ 資料 ============ */
+const LV = [
+ {k:'event',n:'行為／事件',c:'var(--l1)',t:'#10263b',d:'水面上看得見的部分：發生了什麼、誰說了什麼、做了什麼。像攝影機一樣描述，不加評論。'},
+ {k:'coping',n:'應對姿態',c:'var(--l2)',t:'#10263b',d:'壓力下自動化的反應方式：指責、討好、超理智、打岔，或一致。姿態是學來的，所以也能重新選擇。'},
+ {k:'feeling',n:'感受',c:'var(--l3)',t:'#10263b',d:'喜悅、生氣、難過、害怕、委屈……感受沒有對錯。還有「感受的感受」：我對自己有這份感受，又有什麼感受。'},
+ {k:'perception',n:'觀點',c:'var(--l4)',t:'#fff',d:'想法、信念、解讀、價值觀與「應該」的規條。同一件事，不同的觀點會帶來不同的感受。'},
+ {k:'expectation',n:'期待',c:'var(--l5)',t:'#fff',d:'對自己的期待、對他人的期待、以及以為他人對我的期待。未被滿足的期待，常常是情緒的來源。'},
+ {k:'yearning',n:'渴望',c:'var(--l6)',t:'#fff',d:'人類共通的需求：被愛、被接納、被認可、有價值、安全、自由、意義。渴望人人都有，連結渴望就能長出力量。'},
+ {k:'self',n:'自我',c:'var(--l7)',t:'#fff',d:'生命力、本質、「我是」。當渴望被滿足，人會回到有價值、有力量、能選擇的自己。'}];
+const POSES = [
+ {k:'指責',w:'「都是你的錯！」',d:'只看見自己與情境，忽略對方。身體前傾、手指對方。',in:'內在常是孤單、怕不被重視'},
+ {k:'討好',w:'「都是我不好，你開心就好。」',d:'只看見對方與情境，忽略自己。身體矮下、仰望對方。',in:'內在常是怕被拒絕、覺得自己不重要'},
+ {k:'超理智',w:'「就事論事，照道理應該……」',d:'只看見情境與道理，忽略自己和對方的感受。身體僵直。',in:'內在常是怕失控、怕脆弱被看見'},
+ {k:'打岔',w:'「欸，晚餐吃什麼？」',d:'轉移話題、開玩笑、滑手機，自己、對方、情境都忽略。',in:'內在常是不知所措、想逃開'},
+ {k:'一致',w:'「我有點受傷，想跟你好好談。」',d:'同時照顧自己、對方與情境，內外一致。身體放鬆、平視。',in:'內在是穩定、有選擇'}];
+const FEEL = ['生氣','委屈','難過','失望','受傷','害怕','焦慮','緊張','無力','無奈','孤單','羞愧','內疚','尷尬','煩躁','疲憊','嫉妒','心疼','不甘心','被忽略','被誤解','慌張','平靜','感動'];
+const FEELFEEL = ['不允許自己生氣','對自己生氣感到羞愧','覺得自己太敏感','討厭這樣的自己','害怕被看見脆弱','可以接納這份感受','心疼自己'];
+const BODY = ['胸口悶','喉嚨緊','胃揪著','肩頸僵硬','頭脹','心跳加快','手發冷','眼眶熱','全身無力'];
+const YEARN = ['被愛','被接納','被認可','被尊重','被理解','被重視','有價值','安全感','自由','歸屬感','被信任','意義感','連結','平靜'];
+const SELFW = ['有價值的','值得被愛的','有力量的','溫柔的','勇敢的','有選擇的','真誠的','完整的','有生命力的','可以照顧自己的'];
+const EXP_HANDLE = ['放下這個期待','轉向自己來滿足','清楚地向對方提出','調整成可以達成的期待','先照顧自己再說'];
+
+const SCN = [
+ {id:'love',n:'親密關係',c:'#c2401f',sub:'伴侶、配偶、交往對象',me:['妻子','丈夫','伴侶'],ot:['先生','太太','伴侶','男友','女友'],ev:[
+  {t:'他回家一直滑手機',d:'我分享今天在公司的委屈，他眼睛盯著手機，只回「嗯」「喔」。'},
+  {t:'紀念日被忘記',d:'結婚紀念日當天他完全沒提，晚上我問起，他說「每年都差不多啦」。'},
+  {t:'家務分工又吵起來',d:'碗槽堆了兩天，我說「你可以洗一下嗎」，他回「我上班也很累啊」。'}],
+  ex:{event:'我說話時，他看著手機回「嗯」。我把碗放重了一點，說「算了」。',coping:'指責',feeling:['生氣','委屈','孤單'],perception:'他根本不在乎我；我的事對他不重要。',rule:'他應該要專心聽我說話',exp_other:'希望他放下手機看著我，聽我說完。',exp_self:'希望自己不要那麼在意。',exp_from:'我以為他期待我不要拿小事煩他。',yearn:['被重視','連結','被愛'],self:'值得被愛的',o:{feeling:['疲憊','無力'],perception:'工作一整天，想放空一下；講了也不知道怎麼幫。',expect:'希望回家可以先休息，不用馬上回應。',yearn:['被接納','平靜']}}},
+ {id:'kid',n:'親子關係',c:'#d18a00',sub:'父母與孩子、青少年',me:['媽媽','爸爸','主要照顧者'],ot:['孩子','兒子','女兒','青少年'],ev:[
+  {t:'叫了好幾次還在打電動',d:'九點了，我叫了三次「去洗澡」，他頭也不抬說「等一下啦」。'},
+  {t:'考差了還說謊',d:'聯絡簿上考卷要簽名，他說「老師還沒發」，結果在書包裡找到 58 分的考卷。'},
+  {t:'青少年關上房門不說話',d:'我問「今天學校還好嗎」，她說「沒事」就把門關上了。'}],
+  ex:{event:'我第三次叫他洗澡，他說「等一下啦」，我走過去把螢幕關掉。',coping:'指責',feeling:['生氣','無力','焦慮'],perception:'他都不聽我的話；再這樣下去會沉迷，是我沒教好。',rule:'孩子應該要聽話',exp_other:'希望他叫一次就去洗澡。',exp_self:'希望自己是能好好管教的父母。',exp_from:'我以為別人會覺得我很失敗。',yearn:['被尊重','有價值','安全感'],self:'有力量的',o:{feeling:['煩躁','委屈'],perception:'這局快打完了，大人都不懂；被關螢幕很丟臉。',expect:'希望能被先問一聲、給我五分鐘。',yearn:['被尊重','自由']}}},
+ {id:'boss',n:'職場：與主管',c:'#145a8a',sub:'向上溝通、被否定、被交辦',me:['部屬','專員','經理'],ot:['主管','老闆','處長'],ev:[
+  {t:'會議上被當眾否定',d:'我報告企劃到一半，主管打斷說「這個方向不對，回去重想」。'},
+  {t:'快下班才交辦急件',d:'五點五十分，主管傳訊息「明早九點前給我這份分析」。'},
+  {t:'考績不如預期',d:'這一年我扛了兩個專案，考績面談卻只拿到「符合期待」。'}],
+  ex:{event:'我報告到第三頁，主管說「方向不對」。我回「好，我回去改」，之後整場都沒再說話。',coping:'討好',feeling:['尷尬','委屈','羞愧'],perception:'我很差勁，大家一定覺得我能力不夠。',rule:'我不可以犯錯',exp_other:'希望主管先聽完，私下再指正。',exp_self:'希望自己每次都做到完美。',exp_from:'我以為主管期待我一次就到位。',yearn:['被認可','被尊重','有價值'],self:'有價值的',o:{feeling:['焦慮','緊張'],perception:'老闆下週要看結果，時間很趕，必須馬上修正方向。',expect:'希望團隊快速對準目標。',yearn:['安全感','被信任']}}},
+ {id:'team',n:'職場：同事與部屬',c:'#0f7c8c',sub:'跨部門、團隊合作、帶人',me:['主管','同事','組長'],ot:['部屬','同事','跨部門窗口'],ev:[
+  {t:'部屬又遲交',d:'說好週三交的報表，今天週五了，他說「還在等資料」。'},
+  {t:'同事在會議上搶功',d:'我做了大半的專案，同事在高層面前說「這是我整理的」。'},
+  {t:'跨部門踢皮球',d:'客訴需要物流協助，窗口回「這不是我們的流程」，就沒下文。'}],
+  ex:{event:'週五早上我問報表，他說還在等資料。我說「你每次都這樣」。',coping:'指責',feeling:['煩躁','失望','焦慮'],perception:'他不負責任；我帶的團隊出包，代表我不夠好。',rule:'部屬一定要準時交件',exp_other:'希望他卡住時早一點跟我說。',exp_self:'希望自己能把團隊帶好。',exp_from:'我以為老闆期待我的團隊零失誤。',yearn:['被信任','被認可','安全感'],self:'有力量的',o:{feeling:['害怕','無力'],perception:'資料一直拿不到，講了怕被說找藉口。',expect:'希望主管能幫我去要資料。',yearn:['被理解','安全感']}}},
+ {id:'family',n:'原生家庭',c:'#7a4fb0',sub:'與父母、成長經驗、家庭規條',me:['女兒','兒子','長女','長子'],ot:['媽媽','爸爸','父母'],ev:[
+  {t:'媽媽總拿我跟手足比較',d:'回家吃飯，媽媽說「你看你弟多孝順，每週都回來」。'},
+  {t:'爸爸批評我的選擇',d:'我說想轉職，爸爸說「穩定的工作不做，你就是不懂事」。'},
+  {t:'童年那句話還在耳邊',d:'想起小時候考第二名，媽媽只問「第一名是誰？」'}],
+  ex:{event:'媽媽說「你看你弟多孝順」，我放下碗說「那你找他就好」。',coping:'指責',feeling:['委屈','受傷','不甘心'],perception:'我再怎麼做，在媽媽眼中都不夠好。',rule:'我必須讓父母滿意',exp_other:'希望媽媽看見我也很努力。',exp_self:'希望自己不要再被一句話影響。',exp_from:'我以為媽媽期待我像弟弟一樣常回家。',yearn:['被認可','被愛','被接納'],self:'值得被愛的',o:{feeling:['孤單','害怕'],perception:'孩子大了都不回家，我是不是不重要了。',expect:'希望女兒常回來陪陪我。',yearn:['連結','被重視']}}},
+ {id:'inlaw',n:'婆媳與姻親',c:'#9c3d6b',sub:'婆家、岳家、教養意見',me:['媳婦','女婿','兒子'],ot:['婆婆','公公','岳母','岳父'],ev:[
+  {t:'婆婆插手教養',d:'我不讓孩子吃糖，婆婆偷偷給，還說「你們這代太嚴格了」。'},
+  {t:'過年回誰家',d:'我提議今年先回娘家，先生說「我媽會不高興」。'},
+  {t:'被問什麼時候生第二胎',d:'家族聚餐，長輩當眾問「什麼時候再生一個？」'}],
+  ex:{event:'看到婆婆給孩子糖，我把糖收走說「媽，我們說好不吃的」，氣氛很僵。',coping:'超理智',feeling:['生氣','無奈','被忽略'],perception:'她不尊重我是媽媽；先生都不幫我說話。',rule:'長輩應該尊重我的教養方式',exp_other:'希望婆婆先問過我。',exp_self:'希望自己當個不失禮的媳婦。',exp_from:'我以為婆婆期待我凡事聽她的。',yearn:['被尊重','被接納','歸屬感'],self:'有選擇的',o:{feeling:['失落','孤單'].filter(x=>x),perception:'疼孫子是我唯一能做的，被拒絕好像我沒用了。',expect:'希望能和孫子親近。',yearn:['有價值','連結']}}},
+ {id:'sib',n:'手足關係',c:'#4c7a2a',sub:'兄弟姊妹、照顧父母分工',me:['姊姊','哥哥','妹妹','弟弟'],ot:['弟弟','妹妹','哥哥','姊姊'],ev:[
+  {t:'照顧爸媽分工不均',d:'爸爸住院一個月，都是我請假陪病，哥哥只在群組說「辛苦了」。'},
+  {t:'遺產與房子的話題',d:'弟弟突然說「房子以後給我住比較合理吧」。'},
+  {t:'從小被要求讓',d:'妹妹借了我的東西沒還，媽媽又說「你是姊姊，讓一下」。'}],
+  ex:{event:'哥哥在群組回「辛苦了」，我回「不用客氣，反正都是我」。',coping:'指責',feeling:['委屈','疲憊','生氣'],perception:'大家把照顧當成我的責任，沒人看見我的付出。',rule:'我是老大，什麼都要扛',exp_other:'希望哥哥輪流來醫院。',exp_self:'希望自己撐得住。',exp_from:'我以為爸媽期待我最懂事。',yearn:['被看見','被重視','自由'].map(x=>x==='被看見'?'被認可':x),self:'可以照顧自己的',o:{feeling:['內疚','無力'],perception:'我住得遠、工作走不開，不知道怎麼幫才好。',expect:'希望妹妹開口說需要什麼。',yearn:['被接納','歸屬感']}}},
+ {id:'friend',n:'朋友關係',c:'#b5651d',sub:'友情、借貸、邀約',me:['朋友','好友'],ot:['好友','朋友','老同學'],ev:[
+  {t:'又被放鴿子',d:'約好週末吃飯，出發前一小時她傳「抱歉今天不行」。'},
+  {t:'借錢遲遲不還',d:'半年前借他兩萬，他最近出國玩，卻沒提還錢的事。'},
+  {t:'群組聚會沒找我',d:'在社群看到大家聚餐的照片，只有我沒被邀請。'}],
+  ex:{event:'看到她說「今天不行」，我回了「OK」，然後把聊天室封存。',coping:'討好',feeling:['失望','被忽略','孤單'],perception:'我對她來說不重要；我總是那個遷就的人。',rule:'朋友不可以讓我失望',exp_other:'希望她早一點說，或主動約下次。',exp_self:'希望自己不要那麼在意。',exp_from:'我以為她期待我永遠好說話。',yearn:['被重視','連結','歸屬感'],self:'值得被愛的',o:{feeling:['內疚','疲憊'],perception:'最近家裡事很多，不好意思說太細。',expect:'希望朋友能體諒。',yearn:['被理解','被接納']}}},
+ {id:'self',n:'與自己',c:'#2c5d7c',sub:'自責、拖延、內在批判的聲音',me:['我'],ot:['內在的我','內在批判的聲音','小時候的我'],ev:[
+  {t:'又拖延到最後一刻',d:'報告下週要交，我滑了一整晚手機，凌晨躺在床上罵自己。'},
+  {t:'忍不住對家人發脾氣',d:'因為小事對孩子大吼，事後看著他的臉很後悔。'},
+  {t:'覺得自己不夠好',d:'看到同齡朋友升遷，心裡冒出「我怎麼這麼沒用」。'}],
+  ex:{event:'凌晨一點，我關掉手機，對自己說「你就是沒救」。',coping:'指責',feeling:['焦慮','羞愧','疲憊'],perception:'我很懶、很沒用，別人都比我自律。',rule:'我必須一直很有效率',exp_other:'希望內在那個聲音不要再罵我。',exp_self:'希望自己可以不拖延。',exp_from:'我以為大家都期待我表現完美。',yearn:['被接納','有價值','平靜'],self:'值得被愛的',o:{feeling:['害怕','疲憊'],perception:'這份報告好難，怕做不好，所以不想開始。',expect:'希望能被允許慢一點、做不完美。',yearn:['安全感','被接納']}}}
+];
+const SC_ICON = '<svg viewBox="0 0 40 40"><path d="M20 4l8 12H12z" fill="#fff"/><path d="M12 16h16l6 9-5 11H13L6 26z" fill="#fff"/></svg>';
+
+const QS = {
+ event:['當時發生了什麼？誰說了哪一句話、做了什麼？','如果有一台攝影機在現場，它會拍到什麼？','你當時說了什麼、做了什麼？'],
+ coping:['在那個當下，你用什麼方式回應？','你的身體是什麼姿勢？聲音是大是小？','這個反應熟悉嗎？小時候在哪裡學會的？'],
+ feeling:['那一刻，你有什麼感受？','這份感受在身體哪裡？','你如何看待自己有這份感受？允許它在嗎？'],
+ perception:['你怎麼解讀對方這個行為？','這件事讓你怎麼看自己？','你心裡有沒有一個「應該」？'],
+ expectation:['你期待對方怎麼做？','你對自己有什麼期待？','你以為對方期待你什麼？這是核對過的嗎？'],
+ yearning:['如果那個期待被滿足了，你會感覺到什麼？','在這件事底下，你最想要的是什麼？','這份渴望，你可以先給自己一點嗎？'],
+ self:['當你被愛、被接納的時候，你是一個怎樣的人？','此刻，你想怎麼欣賞自己？','用一個詞形容你的生命力。'],
+ back:['帶著新的看見，你想怎麼回應這件事？','你可以怎麼表達，同時照顧自己、對方和情境？','明天可以做的一個小行動是什麼？'],
+ o_coping:['你猜，對方當下用什麼方式回應你？','他的姿態裡，可能在保護什麼？'],
+ o_feeling:['你猜，對方當時可能有什麼感受？','如果你站在他的位置，身體會有什麼感覺？'],
+ o_perception:['他可能怎麼解讀這件事？','他心裡可能有什麼「應該」？'],
+ o_expect:['他可能期待你怎麼做？','他對自己可能有什麼期待？'],
+ o_yearn:['在他的行為底下，可能渴望什麼？','你們的渴望，有沒有相同的地方？'],
+ check:['你可以怎麼好奇地核對你的猜測？','有哪一句話，能讓對方感覺被理解？']};
+
+const TIPS = {
+ event:'先安頓自己：深呼吸三次，感覺腳踩在地上。描述事實時，去掉「總是」「每次」「根本」這類評價字眼。',
+ coping:'沒有好壞，只有看見。每一種姿態都曾經保護過你。看見了，就多了一個選擇。',
+ feeling:'練習「承認、允許、接納」：我承認我有這份感受，我允許它在這裡，我接納此刻的自己。',
+ perception:'觀點不是事實。試著把「他就是…」改成「我的解讀是…」。',
+ expectation:'期待沒有錯。未滿足的期待可以放下、轉向自己滿足，或清楚地提出來。',
+ yearning:'渴望是共通的。當你連結上自己的渴望，也比較容易看見對方同樣有渴望。',
+ self:'慢下來，把手放在胸口，對自己說一句欣賞的話。這就是在提升生命力。',
+ back:'一致性表達：說出我看見的、我感受的、我在意的、我希望的，再好奇對方。',
+ o:'這是你的猜測，不是事實。練習的重點是帶著好奇，之後要向對方核對。'};
+
+const QUOTES = [
+ {q:'問題本身不是問題，如何應對問題才是問題。',s:'維琴尼亞・薩提爾',p:'今天遇到卡住的事，先問自己：我此刻是用什麼姿態在應對？'},
+ {q:'我們因相似而連結，因差異而成長。',s:'維琴尼亞・薩提爾',p:'找一個和你意見不同的人，好奇地問他一個問題。'},
+ {q:'人生不是它應該的樣子，而是它本來的樣子；你如何應對，才會帶來不同。',s:'維琴尼亞・薩提爾',p:'把今天的一句「應該」，換成「我可以選擇」。'},
+ {q:'我們無法改變已經發生的事，但可以改變那些事對我們的影響。',s:'維琴尼亞・薩提爾',p:'回想一件舊事，寫下它如今帶給你的一份禮物或學習。'},
+ {q:'一天四個擁抱讓人活下去，八個讓人維持，十二個讓人成長。',s:'維琴尼亞・薩提爾',p:'今天給一個人擁抱，或給自己一個。'},
+ {q:'我能從別人那裡得到最好的禮物，是被看見、被聽見、被理解、被觸碰。',s:'維琴尼亞・薩提爾',p:'今天專心聽一個人說話三分鐘，不打斷、不給建議。'},
+ {q:'我想愛你而不緊抓，欣賞你而不評斷。',s:'維琴尼亞・薩提爾',p:'對一位家人說出一句你欣賞他的地方。'},
+ {q:'我就是我。在這世界上，沒有另一個人和我完全一樣。',s:'維琴尼亞・薩提爾',p:'寫下三個「我很獨特的地方」。'},
+ {q:'我擁有我自己，因此我可以塑造我自己。',s:'維琴尼亞・薩提爾',p:'選一個你想重新學習的回應方式，今天試一次。'},
+ {q:'自我價值，在差異被欣賞、錯誤被包容、溝通開放、規則有彈性的地方茁壯。',s:'維琴尼亞・薩提爾',p:'今天對自己的一個小錯誤說：沒關係，我在學。'},
+ {q:'每一個人，都擁有成長與改變所需的內在資源。',s:'薩提爾模式信念',p:'回想一次你走過難關的經驗，是什麼資源幫助了你？'},
+ {q:'在當下，每個人都做了他所知道最好的選擇。',s:'薩提爾模式信念',p:'想一個讓你生氣的人，猜猜他當時「最好的選擇」背後在保護什麼。'},
+ {q:'應對方式是學來的，所以也可以重新學習。',s:'薩提爾模式信念',p:'留意今天自己最常出現的姿態，只要看見就好。'},
+ {q:'改變永遠是可能的。外在也許有限，內在依然可以改變。',s:'薩提爾模式信念',p:'寫下一件你無法改變的事，以及你可以改變的一個看法。'},
+ {q:'感受屬於我們自己，它們不分好壞，只是在告訴我們一些事。',s:'薩提爾模式精神',p:'為此刻的感受命名，對它說：我看見你了。'},
+ {q:'我們都是同一份生命力的獨特展現。',s:'薩提爾模式信念',p:'看著鏡子，對自己說：我是有生命力的。'},
+ {q:'接納過去，會增加我們面對現在的能力。',s:'薩提爾模式信念',p:'對過去的自己寫一句：謝謝你撐過來了。'},
+ {q:'父母常重複自己成長時熟悉的模式，即使那些模式已經不合適。',s:'薩提爾模式信念',p:'想一個你從家裡學來的規條，問問它現在還適合你嗎？'},
+ {q:'希望，是改變中最重要的元素。',s:'薩提爾模式信念',p:'寫下一件你對明天的小小盼望。'},
+ {q:'健康的關係，建立在彼此價值平等之上。',s:'薩提爾模式信念',p:'今天的對話裡，留意自己是在上、在下，還是平視對方。'},
+ {q:'治療的目標，是讓人成為自己的抉擇者。',s:'維琴尼亞・薩提爾',p:'今天做一個小決定時，提醒自己：這是我選的。'},
+ {q:'看見與聽見此時此地，而不是應該如何、曾經如何或將會如何。',s:'薩提爾・五種自由',p:'停下來一分鐘，說出你此刻看見的三樣東西。'},
+ {q:'說出自己的感受與想法，而不是說出應該說的話。',s:'薩提爾・五種自由',p:'今天找一個安全的人，說一句真心話。'},
+ {q:'感受自己所感受的，而不是應該感受的。',s:'薩提爾・五種自由',p:'允許自己今天有一份「不應該」的感受。'},
+ {q:'要求自己想要的，而不是總在等待允許。',s:'薩提爾・五種自由',p:'今天向別人清楚地提出一個小請求。'},
+ {q:'為自己的利益冒險，而不是只選擇安全、不搖船。',s:'薩提爾・五種自由',p:'做一件讓你有點緊張、但對你有益的小事。'},
+ {q:'一致，就是同時照顧自己、他人與情境。',s:'薩提爾模式精神',p:'今天說話前先問：我照顧到自己了嗎？也照顧到對方了嗎？'},
+ {q:'先安頓自己，才能真正陪伴別人。',s:'薩提爾練習心法',p:'今天開口回應前，先做三次深呼吸。'},
+ {q:'好奇，是走進另一座冰山的鑰匙。',s:'薩提爾練習心法',p:'把一句「你為什麼又這樣」換成「發生了什麼事？」'},
+ {q:'感受的感受，往往比感受本身更沉重。',s:'薩提爾練習心法',p:'問自己：我對自己的這份情緒，又有什麼感受？'},
+ {q:'不是「我應該」，而是「我可以選擇」。',s:'薩提爾練習心法',p:'把一條「我必須」的規條，改寫成三個「我可以」。'},
+ {q:'每個人都渴望被愛、被接納、被肯定，你也是。',s:'薩提爾練習心法',p:'今天你最渴望的是什麼？你能先給自己一點嗎？'},
+ {q:'當渴望被滿足，人就會長出力量。',s:'薩提爾練習心法',p:'找一件小事滋養自己：散步、喝杯熱茶、聽首歌。'},
+ {q:'看見，就是改變的開始。',s:'薩提爾練習心法',p:'睡前回顧今天，寫下一個你「看見」自己的時刻。'},
+ {q:'我可以不同意你，同時依然愛你。',s:'薩提爾練習心法',p:'練習說：「我的想法不一樣，但我在乎你。」'},
+ {q:'欣賞自己，是給生命力最好的養分。',s:'薩提爾練習心法',p:'寫下今天欣賞自己的三件事，再小都算。'}];
+
+const MOODS = [
+ {k:'平靜',c:'#7fbfe0'},{k:'開心',c:'#f2b632'},{k:'感恩',c:'#ff9b82'},{k:'疲憊',c:'#9aa7b3'},
+ {k:'焦慮',c:'#b07fd1'},{k:'難過',c:'#357fb6'},{k:'生氣',c:'#e2492f'},{k:'混亂',c:'#6b7a3a'}];
+
+const DIARY = {
+ ice:{n:'冰山對話',d:'從今天的一件小事，一層一層往下走。',q:[
+  '今天有哪件事，在你心裡留下了一點波動？像攝影機一樣說說發生了什麼。',
+  '當時你感受到什麼？這份感受在身體哪裡？',
+  '你怎麼看這件事？心裡浮現的想法或「應該」是什麼？',
+  '在這件事裡，你期待自己或別人怎麼做？',
+  '如果那份期待被滿足了，你會感受到什麼？被愛、被接納、被認可，還是其他？',
+  '最後，試著對自己說一句欣賞或溫柔的話。']},
+ temp:{n:'溫度計',d:'薩提爾的溫度讀取，五個面向整理今天。',q:[
+  '欣賞與感謝：今天你想欣賞誰？也可以是你自己。',
+  '擔心與困惑：有什麼讓你擔心，或還沒想通的？',
+  '抱怨與可能的方法：有什麼讓你不舒服？你覺得可以怎麼改善？',
+  '新的資訊：今天你發現或學到了什麼？',
+  '希望與願望：對明天或未來，你有什麼希望？']},
+ free:{n:'自由對話',d:'想說什麼就說什麼，我會陪你好奇地往下問。',q:[
+  '嗨，今天過得怎麼樣？想從哪裡說起都可以。',
+  '聽起來這件事對你有些份量。你現在的感受是什麼？',
+  '在這份感受底下，你最在意的是什麼？',
+  '如果可以，你想對今天的自己說什麼？']}};
+
+const ACK = ['謝謝你願意說出來。','嗯，我聽到了。','慢慢來，我在這裡。','能這樣看見自己，很不容易。','你說得很清楚。'];
+const ROLE_ICON = {};
+
+/* ============ 狀態 ============ */
+const KEY='ice-state';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.walks=S.walks||[];S.diary=S.diary||{};S.favs=S.favs||[];S.custom=S.custom||[];S.name=S.name||'';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let W=S.draft||null;
+let setup=null, lvOpen=-1, quoteOff=0, calM=0, diaryDate=null, lastRoute='today', installEvt=null;
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dkey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseD=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const fmtD=k=>{const d=parseD(k);return (d.getMonth()+1)+' 月 '+d.getDate()+' 日（'+'日一二三四五六'[d.getDay()]+'）'};
+const dayNo=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)};
+const scn=id=>SCN.find(s=>s.id===id)||S.custom.find(s=>s.id===id);
+const moodC=k=>(MOODS.find(m=>m.k===k)||{}).c||'#9aa7b3';
+const copy=async(t)=>{try{await navigator.clipboard.writeText(t);toast('已複製')}catch(e){openSheet('<h3>請手動複製</h3><textarea id="cpy" style="min-height:240px">'+esc(t)+'</textarea><div class="row" style="margin-top:12px"><button class="btn" data-act="close">關閉</button></div>');setTimeout(()=>{const a=$('#cpy');a&&a.select()},50)}};
+const openSheet=h=>{$('#sheetBody').innerHTML=h;$('#sheet').classList.add('open')};
+const closeSheet=()=>$('#sheet').classList.remove('open');
+
+/* ============ 冰山圖 ============ */
+function bergSVG(active,done){
+ // 水面上一個小尖，水面下六層
+ const bands=[[8,30],[30,40],[40,50],[50,60],[60,70],[70,80],[80,92]];
+ const xs=y=>{const w=y<30?(y-8)/22*14:14+(y-30)/30*28-(y>70?(y-70)/22*30:0);return [50-w,50+w]};
+ let s='<svg viewBox="0 0 100 96" aria-hidden="true">';
+ s+='<rect x="0" y="0" width="100" height="30" fill="#0d3b66"/><rect x="0" y="30" width="100" height="66" fill="#082a4a"/>';
+ bands.forEach(([a,b],i)=>{const [a1,a2]=xs(a),[b1,b2]=xs(b);
+  const on=i===active, ok=done&&done.includes(i);
+  const fill=on?'#ff6b4a':ok?'#cfe9f5':'rgba(207,233,245,.28)';
+  s+=`<path d="M${a1} ${a}L${a2} ${a}L${b2} ${b}L${b1} ${b}Z" fill="${fill}" stroke="#082a4a" stroke-width=".6"/>`});
+ s+='<line x1="0" y1="30" x2="100" y2="30" stroke="#cfe9f5" stroke-width="1"/></svg>';
+ return s;
+}
+function heroScene(){
+ return `<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3b66"/><stop offset="1" stop-color="#1f5f96"/></linearGradient>
+ <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#145a8a"/><stop offset="1" stop-color="#061a2d"/></linearGradient>
+ <linearGradient id="ice" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe9f5"/></linearGradient>
+ <linearGradient id="under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fbfe0" stop-opacity=".55"/><stop offset="1" stop-color="#123f6e" stop-opacity=".25"/></linearGradient></defs>
+ <rect width="400" height="156" fill="url(#sky)"/><circle cx="330" cy="60" r="22" fill="#ff6b4a"/><circle cx="330" cy="60" r="36" fill="#ff6b4a" opacity=".15"/>
+ <rect y="156" width="400" height="144" fill="url(#sea)"/>
+ <path d="M300 156 L322 118 L334 128 L348 104 L372 156Z" fill="url(#ice)"/><path d="M348 104 L372 156 L352 156Z" fill="#a9d6ec"/>
+ <path d="M300 156 L372 156 L398 200 L386 262 L340 294 L292 270 L268 214Z" fill="url(#under)"/>
+ <path d="M0 156 H400" stroke="#cfe9f5" stroke-width="1.5" opacity=".8"/>
+ <path d="M20 170 q20 -6 40 0 M90 186 q20 -6 40 0 M200 176 q16 -5 32 0" stroke="#cfe9f5" stroke-width="1" fill="none" opacity=".4"/></svg>`;
+}
+
+/* ============ 路由 ============ */
+const TITLES={today:'薩提爾冰山練習',practice:'走冰山',diary:'心情日記',learn:'認識冰山',me:'我的練習',walk:'走冰山',setup:'設定情境',result:'我的冰山'};
+function route(){
+ let h=(location.hash||'#today').slice(1);
+ if(!TITLES[h]) h='today';
+ if(h==='walk'&&!W) h='practice';
+ if(h==='setup'&&!setup) h='practice';
+ if(h==='result'&&!viewing) h='practice';
+ document.body.classList.toggle('walking',h==='walk'||h==='setup'||h==='result');
+ document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===h||(h==='walk'||h==='setup'||h==='result')&&a.dataset.t==='practice'));
+ $('#ttl').textContent=TITLES[h];
+ $('#backBtn').hidden=!(h==='walk'||h==='setup'||h==='result');
+ const v=$('#view');
+ v.innerHTML=({today,practice,diary,learn,me,walk:walkView,setup:setupView,result:resultView})[h]();
+ if(h!==lastRoute) window.scrollTo(0,0);
+ lastRoute=h;
+ if(h==='diary'){const c=$('#chatEnd');c&&c.scrollIntoView({block:'end'})}
+}
+let viewing=null;
+
+/* ============ 今日 ============ */
+function todayQuote(off=0){const n=QUOTES.length;return ((dayNo(new Date())+off)%n+n)%n}
+function quoteCard(i,dateLbl){
+ const q=QUOTES[i],fav=S.favs.includes(i);
+ return `<div class="qcard"><div class="d"><span>${esc(dateLbl)}</span><span>${i+1} / ${QUOTES.length}</span></div>
+ <blockquote>「${esc(q.q)}」</blockquote><div class="s">— ${esc(q.s)}</div>
+ <div class="p"><b>今日小練習</b>　${esc(q.p)}</div>
+ <div class="row"><button class="btn sm ${fav?'pri':''}" data-act="fav" data-i="${i}">${fav?'已收藏':'收藏'}</button><button class="btn sm" data-act="qprev" aria-label="上一張">上一張</button><button class="btn sm" data-act="qnext">下一張</button><button class="btn sm" data-act="qimg" data-i="${i}">存成圖片</button></div></div>`;
+}
+function streak(){let n=0,d=new Date();const has=k=>S.diary[k]?.mood||S.walks.some(w=>w.date===k);if(!has(dkey(d)))d.setDate(d.getDate()-1);while(has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
+function today(){
+ const k=dkey(),e=S.diary[k]||{},qi=todayQuote(quoteOff);
+ const h=new Date().getHours(),hi=h<11?'早安':h<18?'午安':'晚安';
+ const lbl=quoteOff?'瀏覽中的金句':'今天的金句　'+fmtD(k);
+ return `<section class="hero">${heroScene()}<div class="wrap"><div class="hello">${hi}${S.name?'，'+esc(S.name):''}。先深呼吸一下，看看今天的自己。</div>${quoteCard(qi,lbl)}</div></section>
+ <div class="wrap">
+ <section class="sec"><h2>此刻的心情 <small>${e.mood?'已記錄，點日記繼續對話':'點一下就好'}</small></h2>
+ <div class="moods">${MOODS.map(m=>`<button class="mood ${e.mood===m.k?'on':''}" data-act="mood" data-v="${m.k}"><i style="background:${m.c}"></i>${m.k}</button>`).join('')}</div>
+ ${e.mood?`<div class="row" style="margin-top:12px"><a class="btn dk" href="#diary">${e.msgs&&e.msgs.length>1?'繼續今天的日記':'和自己聊聊今天'}</a></div>`:''}</section>
+ ${W?`<section class="sec"><h2>還沒走完的冰山</h2><div class="card row"><div class="grow"><b>${esc(scn(W.sid)?.n||'自訂情境')}｜${esc(W.evT)}</b><div class="mut small">走到第 ${W.step+1} 步，共 ${steps(W).length} 步</div></div><a class="btn pri sm" href="#walk">繼續</a></div></section>`:''}
+ <section class="sec"><h2>今天走一座冰山</h2>
+ <div class="scgrid">${pickToday().map(scCard).join('')}</div>
+ <div class="row" style="margin-top:12px"><a class="btn" href="#practice">看全部情境</a></div></section>
+ <section class="sec"><div class="stats"><div class="stat"><b>${S.walks.length}</b><span>走過的冰山</span></div><div class="stat"><b>${Object.values(S.diary).filter(d=>d.mood).length}</b><span>心情日記</span></div><div class="stat"><b>${streak()}</b><span>連續天數</span></div></div></section>
+ </div>`;
+}
+function pickToday(){const n=dayNo(new Date());return [SCN[n%SCN.length],SCN[(n+3)%SCN.length]]}
+function scCard(s){return `<button class="sc" style="background:${s.c}" data-act="scn" data-id="${s.id}">${SC_ICON}<b>${esc(s.n)}</b><span>${esc(s.sub)}</span><em>${s.ev.length} 個事件・可自訂</em></button>`}
+
+/* ============ 情境列表 ============ */
+function practice(){
+ return `<div class="wrap"><section class="sec"><h2>選一個關係情境</h2><p class="mut">每個情境都有預設的角色與事件，也可以改成你自己的故事。一步一步，從水面上的事件走到水面下的渴望與自我。</p>
+ <div class="scgrid">${SCN.map(scCard).join('')}${S.custom.map(s=>`<button class="sc" style="background:#455a6e" data-act="scn" data-id="${s.id}">${SC_ICON}<b>${esc(s.n)}</b><span>自訂情境</span><em>${s.ev.length} 個事件</em></button>`).join('')}
+ <button class="sc" style="background:var(--ice);color:var(--ink);border:2px dashed var(--sea2)" data-act="newcustom"><b>＋ 自訂情境</b><span>設定你自己的場景、角色與事件</span></button></div></section>
+ <section class="sec"><h2>三種練習方式</h2><div class="list">
+ <div class="card"><b>走自己的冰山</b><div class="mut small">自我覺察：從事件往下，看見自己的姿態、感受、觀點、期待、渴望，回到自我。</div></div>
+ <div class="card"><b>好奇對方的冰山</b><div class="mut small">換位好奇：猜一猜對方水面下的感受與渴望，練習核對的問句。</div></div>
+ <div class="card"><b>雙冰山對話</b><div class="mut small">先走自己、再好奇對方，最後寫出一句一致性的表達。最接近工作坊的完整練習。</div></div></div></section>
+ ${S.walks.length?`<section class="sec"><h2>最近走過的冰山</h2><div class="list">${S.walks.slice(0,5).map(walkItem).join('')}</div></section>`:''}</div>`;
+}
+function walkItem(w){return `<button class="item" data-act="viewwalk" data-id="${w.id}"><div class="grow"><b>${esc(w.scN)}｜${esc(w.evT)}</b><span class="mut small">${fmtD(w.date)}・${esc(MODE_N[w.mode])}${w.d.yearn?.length?'・渴望：'+esc(w.d.yearn.join('、')):''}</span></div>›</button>`}
+const MODE_N={self:'走自己的冰山',other:'好奇對方的冰山',both:'雙冰山對話'};
+
+/* ============ 設定情境 ============ */
+function startSetup(id){
+ const s=scn(id);
+ setup={sid:id,me:s.me[0],ot:s.ot[0],oname:'',ev:0,evT:s.ev[0]?.t||'',evD:s.ev[0]?.d||'',mode:'both'};
+ location.hash='setup';
+}
+function setupView(){
+ const s=scn(setup.sid);
+ return `<section class="berg" style="background:${s.c}"><div class="wrap"><div><h2>${esc(s.n)}</h2><p>${esc(s.sub||'自訂情境')}</p></div></div></section>
+ <div class="wrap">
+ <label class="f">我的角色</label><div class="chips">${s.me.map(r=>`<button class="chip ${setup.me===r?'on':''}" data-act="set" data-k="me" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</div>
+ <label class="f">對方的角色</label><div class="chips">${s.ot.map(r=>`<button class="chip ${setup.ot===r?'on':''}" data-act="set" data-k="ot" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</div>
+ <label class="f" for="f-oname">對方的稱呼（選填）</label><input type="text" id="f-oname" data-s="oname" placeholder="例如：阿明、小安、王經理" value="${esc(setup.oname)}">
+ <label class="f">事件</label><div class="evs">${s.ev.map((e,i)=>`<button class="ev ${setup.ev===i?'on':''}" data-act="setev" data-i="${i}"><b>${esc(e.t)}</b><small>${esc(e.d)}</small></button>`).join('')}
+ <button class="ev ${setup.ev===-1?'on':''}" data-act="setev" data-i="-1"><b>＋ 寫我自己的事件</b><small>用你真實遇到的一件小事來練習</small></button></div>
+ ${setup.ev===-1?`<label class="f" for="f-evT">事件標題</label><input type="text" id="f-evT" data-s="evT" value="${esc(setup.evT)}" placeholder="例如：被主管在群組點名">
+ <label class="f" for="f-evD">發生了什麼</label><textarea id="f-evD" data-s="evD" placeholder="時間、地點、誰說了什麼、做了什麼">${esc(setup.evD)}</textarea>`:''}
+ <label class="f">練習方式</label><div class="modes">${Object.entries({self:'自我覺察，約 8 步',other:'換位好奇，約 7 步',both:'最完整，約 12 步'}).map(([k,d])=>`<button class="mode ${setup.mode===k?'on':''}" data-act="set" data-k="mode" data-v="${k}"><span class="dot"></span><span><b>${MODE_N[k]}</b><span class="mut small">${d}</span></span></button>`).join('')}</div>
+ </div>
+ <div class="foot"><div class="wrap"><button class="btn pri" data-act="go">開始走冰山</button></div></div>`;
+}
+
+/* ============ 走冰山 ============ */
+function steps(w){
+ const self=['event','coping','feeling','perception','expectation','yearning','self'];
+ const oth=['o_coping','o_feeling','o_perception','o_expect','o_yearn'];
+ if(w.mode==='self') return [...self,'back'];
+ if(w.mode==='other') return ['event',...oth,'check'];
+ return [...self,...oth.slice(1),'check','back'];
+}
+const STEP_LV={event:0,coping:1,feeling:2,perception:3,expectation:4,yearning:5,self:6,back:0,o_coping:1,o_feeling:2,o_perception:3,o_expect:4,o_yearn:5,check:0};
+const STEP_T={event:'事件',coping:'我的應對姿態',feeling:'我的感受',perception:'我的觀點',expectation:'我的期待',yearning:'我的渴望',self:'自我・生命力',back:'回到水面：一致性表達',o_coping:'對方的應對姿態',o_feeling:'對方的感受',o_perception:'對方的觀點',o_expect:'對方的期待',o_yearn:'對方的渴望',check:'好奇與核對'};
+function startWalk(){
+ const s=scn(setup.sid);
+ W={id:'w'+Date.now(),sid:setup.sid,scN:s.n,me:setup.me,ot:setup.ot,oname:setup.oname.trim(),evT:setup.ev===-1?(setup.evT.trim()||'我的事件'):s.ev[setup.ev].t,evD:setup.ev===-1?setup.evD.trim():s.ev[setup.ev].d,preset:setup.ev!==-1,mode:setup.mode,step:0,qi:{},demo:false,
+  d:{event:'',coping:'',cop_note:'',feelings:[],inten:6,body:[],ff:[],feel_note:'',perception:'',rule:'',exp_other:'',exp_self:'',exp_from:'',exp_handle:[],yearn:[],yearn_note:'',selfw:[],appre:'',o_coping:'',o_feelings:[],o_perception:'',o_expect:'',o_yearn:[],checkQ:'',see:'',feel:'',care:'',hope:'',ask:'',action:''}};
+ setup=null;S.draft=W;save();location.replace('#walk');
+}
+const who=w=>w.oname||w.ot;
+function q(w,k){const arr=QS[k]||QS.event;const i=(w.qi[k]||0)%arr.length;return arr[i].replace(/對方/g,who(w))}
+function ruleLadder(r){
+ r=(r||'').trim();if(!r) return '';
+ const b=r.replace(/應該要|應該|必須要|必須|一定要|一定得|總是要|得要|非得/g,'可以').replace(/不可以|不能|不應該|不准/g,'可以選擇不');
+ const c=b===r?'有時候，'+r+'，有時候不必':'有時候，'+b;
+ return `<div class="ladder"><div>${esc(r)}</div><div>${esc(b===r?r+'（試著把「必須」換成「可以」）':b)}</div><div>${esc(c)}。當做不到時，我也可以照顧自己。</div></div>`;
+}
+function chipsH(key,list,sel,multi=true){return `<div class="chips">${list.map(v=>`<button class="chip ${(multi?sel.includes(v):sel===v)?'on':''}" data-act="${multi?'tog':'one'}" data-k="${key}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>`}
+function ta(key,ph,val){return `<textarea id="f-${key}" data-f="${key}" placeholder="${esc(ph)}">${esc(val)}</textarea>`}
+function demo(w,k){
+ const s=SCN.find(x=>x.id===w.sid);if(!s||!w.preset) return '';
+ const e=s.ex,o=e.o;const m={
+  event:e.event,coping:'姿態：'+e.coping,feeling:'感受：'+e.feeling.join('、'),perception:'觀點：'+e.perception+'　規條：'+e.rule,
+  expectation:'對他人：'+e.exp_other+'\n對自己：'+e.exp_self+'\n以為他人對我：'+e.exp_from,yearning:'渴望：'+e.yearn.join('、'),self:'我是'+e.self+'人。',
+  o_feeling:'可能的感受：'+o.feeling.join('、'),o_perception:'可能的觀點：'+o.perception,o_expect:'可能的期待：'+o.expect,o_yearn:'可能的渴望：'+o.yearn.join('、'),
+  o_coping:'可能的姿態：打岔或超理智，常是在保護自己不被責怪。',check:'「你那時是不是很累，只想先安靜一下？」',
+  back:'「當我說話時你看著手機，我覺得有點孤單，因為我很在意我們的連結。我希望你能放下手機聽我說五分鐘，你願意嗎？」'}[k];
+ if(!m) return '';
+ return `<div class="row" style="margin-top:8px"><button class="btn sm ghost" data-act="demo">${w.demo?'收起示範':'看示範答案'}</button></div>${w.demo?`<div class="demo" style="white-space:pre-wrap">${esc(m)}</div>`:''}`;
+}
+function stepBody(w,k){
+ const d=w.d,o=who(w);
+ switch(k){
+ case 'event':return `<div class="card"><b>${esc(w.evT)}</b><div class="mut small" style="margin-top:4px">${esc(w.evD||'（自訂事件）')}</div><div class="small" style="margin-top:6px">我是<b>${esc(w.me)}</b>，對方是<b>${esc(o)}</b></div></div>
+  <label class="f" for="f-event">用攝影機的角度，寫下當時發生的事與你的行為</label>${ta('event','例如：他說「……」，我回「……」，然後我……',d.event)}`;
+ case 'coping':return `<div class="pose">${POSES.map(p=>`<button class="${d.coping===p.k?'on':''}" data-act="one" data-k="coping" data-v="${p.k}"><b>${p.k}</b><small>${esc(p.w)}<br>${esc(p.d)}</small></button>`).join('')}</div>
+  ${d.coping?`<div class="tip">${esc(POSES.find(p=>p.k===d.coping).in)}。這個姿態曾經保護過你。</div>`:''}
+  <label class="f" for="f-cop_note">這個姿態熟悉嗎？在哪裡學會的？（選填）</label>${ta('cop_note','例如：小時候爸媽吵架時，我都躲回房間',d.cop_note)}`;
+ case 'feeling':return `<label class="f">選出你的感受（可複選）</label>${chipsH('feelings',FEEL,d.feelings)}
+  <label class="f" for="f-inten">強度：<span id="intenV">${d.inten}</span> / 10</label><input type="range" id="f-inten" data-f="inten" min="0" max="10" value="${d.inten}">
+  <label class="f">身體哪裡有感覺？</label>${chipsH('body',BODY,d.body)}
+  <label class="f">感受的感受：你如何看待自己有這些感受？</label>${chipsH('ff',FEELFEEL,d.ff)}
+  <label class="f" for="f-feel_note">對自己說：我承認、我允許、我接納……</label>${ta('feel_note','我承認我感到……我允許它在這裡……',d.feel_note||(d.feelings.length?'我承認我感到'+d.feelings.join('、')+'，我允許這份感受在這裡，這很自然。':''))}`;
+ case 'perception':return `<label class="f" for="f-perception">你怎麼解讀這件事？怎麼看${esc(o)}？怎麼看自己？</label>${ta('perception','我的解讀是……',d.perception)}
+  <label class="f" for="f-rule">有沒有一條「應該、必須、不可以」的規條？</label><input type="text" id="f-rule" data-f="rule" placeholder="例如：我應該把每件事做到完美" value="${esc(d.rule)}">
+  <div id="ladder">${ruleLadder(d.rule)}</div>`;
+ case 'expectation':return `<label class="f" for="f-exp_other">我對${esc(o)}的期待</label>${ta('exp_other','我希望他……',d.exp_other)}
+  <label class="f" for="f-exp_self">我對自己的期待</label>${ta('exp_self','我希望自己……',d.exp_self)}
+  <label class="f" for="f-exp_from">我以為${esc(o)}對我的期待</label>${ta('exp_from','我以為他期待我……',d.exp_from)}
+  <label class="f">這些期待如果沒被滿足，我可以怎麼做？</label>${chipsH('exp_handle',EXP_HANDLE,d.exp_handle)}`;
+ case 'yearning':return `<label class="f">在期待底下，我真正渴望的是（可複選）</label>${chipsH('yearn',YEARN,d.yearn)}
+  <label class="f" for="f-yearn_note">這份渴望，我可以先怎麼給自己？</label>${ta('yearn_note','例如：我願意先肯定自己這一年的努力',d.yearn_note)}`;
+ case 'self':return `<label class="f">連結渴望之後，我是一個怎樣的人？</label>${chipsH('selfw',SELFW,d.selfw)}
+  <label class="f" for="f-appre">寫三句欣賞自己的話</label>${ta('appre','我欣賞自己……',d.appre)}
+  <div class="preview">我是${esc(d.selfw.join('、')||'……')}人。</div>`;
+ case 'o_coping':return `<div class="tip">${esc(TIPS.o)}</div><div class="pose">${POSES.map(p=>`<button class="${d.o_coping===p.k?'on':''}" data-act="one" data-k="o_coping" data-v="${p.k}"><b>${p.k}</b><small>${esc(p.w)}</small></button>`).join('')}</div>`;
+ case 'o_feeling':return `<div class="tip">${esc(TIPS.o)}</div><label class="f">${esc(o)}可能的感受</label>${chipsH('o_feelings',FEEL,d.o_feelings)}`;
+ case 'o_perception':return `<label class="f" for="f-o_perception">${esc(o)}可能怎麼看這件事？</label>${ta('o_perception','他可能覺得……',d.o_perception)}`;
+ case 'o_expect':return `<label class="f" for="f-o_expect">${esc(o)}可能的期待</label>${ta('o_expect','他可能希望……',d.o_expect)}`;
+ case 'o_yearn':{const same=d.yearn.filter(y=>d.o_yearn.includes(y));return `<label class="f">${esc(o)}可能的渴望</label>${chipsH('o_yearn',YEARN,d.o_yearn)}${same.length?`<div class="tip">你們都渴望：<b>${esc(same.join('、'))}</b>。在渴望的層次，你們是相同的。</div>`:d.yearn.length&&d.o_yearn.length?'<div class="tip">渴望不同也沒關係。看見彼此都有渴望，就是連結的開始。</div>':''}`}
+ case 'check':{const sug=checkSug(w);return `<p>猜測要核對。用好奇代替判斷，問一句讓${esc(o)}感覺被理解的話：</p><div class="list">${sug.map(s=>`<button class="item" data-act="usecheck" data-v="${esc(s)}"><span class="grow">${esc(s)}</span>使用</button>`).join('')}</div>
+  <label class="f" for="f-checkQ">我想問的核對句</label>${ta('checkQ','你那時候是不是……？',d.checkQ)}`}
+ case 'back':{fillExp(w);return `<p class="mut">我把你前面寫的整理進來了，可以修改。</p>
+  <label class="f" for="f-see">當我看到／聽到（事實）</label><input type="text" id="f-see" data-f="see" value="${esc(d.see)}">
+  <label class="f" for="f-feel">我感到</label><input type="text" id="f-feel" data-f="feel" value="${esc(d.feel)}">
+  <label class="f" for="f-care">因為我很在意</label><input type="text" id="f-care" data-f="care" value="${esc(d.care)}">
+  <label class="f" for="f-hope">我希望</label><input type="text" id="f-hope" data-f="hope" value="${esc(d.hope)}">
+  <label class="f" for="f-ask">你願意……嗎？（選填）</label><input type="text" id="f-ask" data-f="ask" value="${esc(d.ask)}" placeholder="例如：吃完飯陪我聊十分鐘">
+  <div class="preview" id="expPrev">${esc(expText(d,o))}</div>
+  <label class="f" for="f-action">明天可以做的一個小行動</label>${ta('action','例如：睡前先對自己說一句欣賞',d.action)}`}
+ }
+ return '';
+}
+function checkSug(w){const d=w.d,f=d.o_feelings[0],y=d.o_yearn[0];const a=[];
+ if(f) a.push(`你那時候是不是覺得有點${f}？`);
+ if(d.o_expect) a.push(`我猜你可能希望${d.o_expect.replace(/^他?(可能)?(希望|期待)?/,'')}，是這樣嗎？`);
+ if(y) a.push(`對你來說，${y}是不是很重要？`);
+ a.push('那時候發生了什麼事？我想聽聽你的想法。','我剛剛的反應，讓你有什麼感覺？');
+ return a.slice(0,4)}
+function fillExp(w){const d=w.d;if(w._filled) return;w._filled=true;
+ d.see=d.see||(d.event||w.evD||'').replace(/[。\s]+$/,'');d.feel=d.feel||d.feelings.join('、');d.care=d.care||d.yearn.join('、');d.hope=d.hope||(d.exp_other||'').replace(/^我?(希望|期待)/,'')}
+function expText(d,o){return `${o}，當${d.see||'……'}，我感到${d.feel||'……'}，因為我很在意${d.care||'……'}。我希望${d.hope||'……'}。${d.ask?'你願意'+d.ask.replace(/嗎？?$/,'')+'嗎？':''}`}
+function walkView(){
+ const w=W,st=steps(w),k=st[w.step],lv=STEP_LV[k],isO=k.startsWith('o_')||k==='check';
+ const doneLv=[...new Set(st.slice(0,w.step).map(x=>STEP_LV[x]))];
+ const L=LV[lv];
+ const desc=k==='back'?'帶著水面下的看見，回到水面上，選擇新的回應。':k==='check'?'把猜測變成好奇的問句。':(isO?'換位好奇：':'')+L.d;
+ return `<section class="berg"><div class="wrap">${bergSVG(k==='back'||k==='check'?0:lv,doneLv)}<div><p>第 ${w.step+1} / ${st.length} 步・${isO?'好奇'+esc(who(w)):'我'}的冰山</p><h2>${STEP_T[k]}</h2><p>${esc(desc)}</p></div></div><div class="prog"><i style="width:${(w.step+1)/st.length*100}%"></i></div></section>
+ <div class="wrap">
+ <div class="ask"><div class="mut small">好奇提問</div><div class="q">${esc(q(w,k==='back'?'back':k))}</div><div class="row"><button class="btn sm ghost" data-act="nextq">換一個問題</button></div></div>
+ ${k.startsWith('o_')?'':`<div class="tip">${esc(TIPS[k==='check'?'o':k])}</div>`}
+ ${stepBody(w,k)}
+ ${demo(w,k)}
+ </div>
+ <div class="foot"><div class="wrap">${w.step>0?'<button class="btn" data-act="prev">上一步</button>':''}<button class="btn pri" data-act="next">${w.step===st.length-1?'完成，看我的冰山':'下一步'}</button></div></div>`;
+}
+function finishWalk(){
+ const w=W;const rec={id:w.id,date:dkey(),ts:Date.now(),sid:w.sid,scN:w.scN,me:w.me,ot:w.ot,oname:w.oname,evT:w.evT,evD:w.evD,mode:w.mode,d:w.d};
+ S.walks.unshift(rec);delete S.draft;W=null;save();viewing=rec;location.replace('#result');
+}
+function summaryRows(r){
+ const d=r.d,o=r.oname||r.ot;
+ const mine=[[0,'事件',d.event||r.evD],[1,'應對姿態',[d.coping,d.cop_note].filter(Boolean).join('：')],[2,'感受',[d.feelings.join('、'),d.feelings.length?'強度 '+d.inten:'',d.body.join('、'),d.ff.join('、')].filter(Boolean).join('｜')+(d.feel_note?'\n'+d.feel_note:'')],
+  [3,'觀點',[d.perception,d.rule&&('規條：'+d.rule)].filter(Boolean).join('\n')],[4,'期待',[d.exp_other&&'對'+o+'：'+d.exp_other,d.exp_self&&'對自己：'+d.exp_self,d.exp_from&&'以為'+o+'期待：'+d.exp_from,d.exp_handle.length&&'我可以：'+d.exp_handle.join('、')].filter(Boolean).join('\n')],
+  [5,'渴望',[d.yearn.join('、'),d.yearn_note].filter(Boolean).join('\n')],[6,'自我',[d.selfw.length?'我是'+d.selfw.join('、')+'人':'',d.appre].filter(Boolean).join('\n')]];
+ const theirs=[[1,'應對姿態',d.o_coping],[2,'感受',d.o_feelings.join('、')],[3,'觀點',d.o_perception],[4,'期待',d.o_expect],[5,'渴望',d.o_yearn.join('、')]];
+ return {mine:mine.filter(x=>x[2]&&(r.mode!=='other'||x[0]===0)),theirs:theirs.filter(x=>x[2])};
+}
+function sumH(rows){return `<div class="sum">${rows.map(([i,n,t],j)=>`${i>=1&&j>0&&rows[j-1][0]<1?'<div class="wl"></div>':''}<div style="background:${LV[i].c};color:${LV[i].t}"><b>${n}</b><span style="white-space:pre-wrap">${esc(t)}</span></div>`).join('')}</div>`}
+function walkText(r){const s=summaryRows(r),o=r.oname||r.ot;let t=`【薩提爾冰山練習】${r.scN}｜${r.evT}（${fmtD(r.date)}）\n我是${r.me}，對方是${o}\n\n`;
+ if(s.mine.length)t+='■ 我的冰山\n'+s.mine.map(x=>x[1]+'：'+x[2]).join('\n')+'\n\n';
+ if(s.theirs.length)t+='■ '+o+'的冰山（我的猜測）\n'+s.theirs.map(x=>x[1]+'：'+x[2]).join('\n')+'\n\n';
+ if(r.d.checkQ)t+='■ 核對句\n'+r.d.checkQ+'\n\n';
+ if(r.mode!=='other')t+='■ 一致性表達\n'+expText(r.d,o)+'\n\n';
+ if(r.d.action)t+='■ 小行動\n'+r.d.action+'\n';return t}
+function resultView(){
+ const r=viewing,s=summaryRows(r),o=r.oname||r.ot;
+ return `<section class="berg"><div class="wrap">${bergSVG(-1,[0,1,2,3,4,5,6])}<div><p>${fmtD(r.date)}・${esc(MODE_N[r.mode])}</p><h2>${esc(r.evT)}</h2><p>${esc(r.scN)}｜我是${esc(r.me)}，對方是${esc(o)}</p></div></div></section>
+ <div class="wrap">
+ ${s.mine.length?`<section class="sec"><h2>我的冰山</h2>${sumH(s.mine)}</section>`:''}
+ ${s.theirs.length?`<section class="sec"><h2>${esc(o)}的冰山 <small>我的好奇與猜測</small></h2>${sumH(s.theirs)}</section>`:''}
+ ${r.d.checkQ?`<section class="sec"><h2>我想核對的一句話</h2><div class="card" style="font:600 18px/1.6 var(--serif)">${esc(r.d.checkQ)}</div></section>`:''}
+ ${r.mode!=='other'?`<section class="sec"><h2>一致性表達</h2><div class="preview">${esc(expText(r.d,o))}</div>${r.d.action?`<p style="margin-top:12px"><b>小行動：</b>${esc(r.d.action)}</p>`:''}</section>`:''}
+ <div class="tip">走完一座冰山，給自己一個深呼吸。看見，就是改變的開始。</div>
+ <div class="row" style="margin:16px 0 30px"><button class="btn dk" data-act="copywalk">複製這座冰山</button><button class="btn" data-act="again">再走一次</button><button class="btn ghost" data-act="delwalk" style="color:var(--coral-ink)">刪除</button></div></div>`;
+}
+
+/* ============ 日記 ============ */
+function diaryEntry(k){return S.diary[k]||(S.diary[k]={mood:'',lvl:5,mode:'',msgs:[],qi:0,done:false})}
+function diary(){
+ const k=diaryDate||dkey(),e=S.diary[k]||{msgs:[]},isToday=k===dkey();
+ let h=`<div class="wrap"><section class="sec"><h2>${isToday?'今天':esc(fmtD(k))}的心情 <small>${isToday?esc(fmtD(k)):'回顧'}</small></h2>`;
+ h+=`<div class="moods">${MOODS.map(m=>`<button class="mood ${e.mood===m.k?'on':''}" data-act="dmood" data-v="${m.k}"><i style="background:${m.c}"></i>${m.k}</button>`).join('')}</div>`;
+ if(e.mood){h+=`<label class="f" for="f-lvl">強度：<span id="lvlV">${e.lvl}</span> / 10</label><input type="range" id="f-lvl" data-dl="1" min="1" max="10" value="${e.lvl}">`}
+ h+='</section>';
+ if(e.mood&&!e.mode){h+=`<section class="sec"><h2>想用哪種方式和自己對話？</h2><div class="list">${Object.entries(DIARY).map(([m,x])=>`<button class="item" data-act="dmode" data-v="${m}"><div class="grow"><b>${x.n}</b><span class="mut small">${x.d}</span></div>›</button>`).join('')}</div></section>`}
+ if(e.mode){h+=`<section class="sec"><h2>${DIARY[e.mode].n}</h2><div class="chat">${e.msgs.map(m=>`<div class="msg ${m.w}">${esc(m.t)}</div>`).join('')}<span id="chatEnd"></span></div>`;
+  if(!e.done) h+=`<div class="compose"><textarea id="dIn" placeholder="慢慢寫，想到什麼寫什麼" aria-label="回覆"></textarea><button class="btn pri" data-act="dsend">送出</button></div><div class="row" style="margin-top:8px"><button class="btn sm ghost" data-act="dskip">跳過這題</button><button class="btn sm ghost" data-act="dend">今天就寫到這裡</button></div>`;
+  else h+=`<div class="row"><button class="btn sm" data-act="dcopy">複製這篇日記</button>${isToday?'<button class="btn sm ghost" data-act="dmore">再多聊一點</button>':''}</div>`;
+  h+='</section>'}
+ if(!isToday) h+=`<div class="row"><button class="btn sm" data-act="dtoday">回到今天</button></div>`;
+ h+=calendar()+'</div>';
+ return h;
+}
+function calendar(){
+ const now=new Date(),base=new Date(now.getFullYear(),now.getMonth()+calM,1),y=base.getFullYear(),m=base.getMonth();
+ const days=new Date(y,m+1,0).getDate(),first=base.getDay(),tk=dkey();
+ let c='';for(let i=0;i<first;i++)c+='<span></span>';
+ for(let d=1;d<=days;d++){const k=y+'-'+pad(m+1)+'-'+pad(d),e=S.diary[k],fut=parseD(k)>now;
+  c+=`<button data-act="dday" data-k="${k}" class="${k===tk?'today':''}" ${fut?'disabled':''} aria-label="${k}${e&&e.mood?' '+e.mood:''}">${d}${e&&e.mood?`<i style="background:${moodC(e.mood)}"></i>`:''}</button>`}
+ const cnt={};Object.entries(S.diary).forEach(([k,e])=>{if(e.mood&&k.startsWith(y+'-'+pad(m+1)))cnt[e.mood]=(cnt[e.mood]||0)+1});
+ const mx=Math.max(1,...Object.values(cnt));
+ return `<section class="sec"><h2 style="justify-content:space-between">心情月曆 <small><button class="btn sm ghost" data-act="cal" data-v="-1" aria-label="上個月">‹</button>${y} 年 ${m+1} 月<button class="btn sm ghost" data-act="cal" data-v="1" aria-label="下個月" ${calM>=0?'disabled':''}>›</button></small></h2>
+ <div class="cal">${[...'日一二三四五六'].map(x=>`<span>${x}</span>`).join('')}${c}</div>
+ ${Object.keys(cnt).length?`<div class="bars" style="margin-top:14px">${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="bar"><span>${k}</span><i style="width:${n/mx*100}%;background:${moodC(k)}"></i><span>${n}</span></div>`).join('')}</div>`:'<p class="mut small" style="margin-top:10px">這個月還沒有記錄。每天點一下心情，月底就能看見自己的情緒地圖。</p>'}</section>`;
+}
+function reflect(t){
+ const f=FEEL.concat(['開心','快樂','感謝','累','煩','怕','擔心','壓力','難受','痛苦']).find(x=>t.includes(x));
+ const y=YEARN.find(x=>t.includes(x.replace(/^被/,'')));
+ if(f&&Math.random()<.85) return `我聽見了你的「${f}」。允許它在這裡一下。`;
+ if(y) return `這裡面好像有一份對「${y}」的在意。`;
+ if(/應該|必須|一定要/.test(t)) return '我注意到一個「應該」。它是你的規條，也許可以溫柔一點。';
+ return ACK[Math.floor(Math.random()*ACK.length)];
+}
+function botNext(e){
+ const Q=DIARY[e.mode].q;
+ if(e.qi<Q.length){e.msgs.push({w:'bot',t:Q[e.qi]});e.qi++}
+ else endDiary(e);
+}
+function endDiary(e){
+ const qq=QUOTES[todayQuote()];
+ e.msgs.push({w:'bot',t:`謝謝你今天陪自己走了這一段。\n今天的你，心情是「${e.mood}」，強度 ${e.lvl}。不論是什麼，都值得被溫柔看見。\n\n送你今天的金句：「${qq.q}」`});e.done=true;
+}
+function diaryText(k){const e=S.diary[k];return `【心情日記】${fmtD(k)}　心情：${e.mood}（${e.lvl}/10）\n\n`+e.msgs.map(m=>(m.w==='me'?'我：':'　')+m.t).join('\n\n')}
+
+/* ============ 學習 ============ */
+function learn(){
+ return `<div class="wrap"><section class="sec"><h2>薩提爾冰山 <small>點一層看說明</small></h2>
+ <p class="mut">家族治療大師維琴尼亞・薩提爾（Virginia Satir）把人比喻成一座冰山：我們看得見的行為只是水面上的一小角，水面下還有應對姿態、感受、觀點、期待、渴望與自我。「走冰山」就是帶著好奇，一層一層往下探索，再帶著新的看見回到水面。</p>
+ <div class="lv">${LV.map((l,i)=>`<button style="background:${l.c};color:${l.t}" data-act="lv" data-i="${i}" aria-expanded="${lvOpen===i}"><b>${l.n}</b><span class="small">${i===0?'水面上':'水面下第 '+i+' 層'}</span></button>${lvOpen===i?`<div class="open" style="background:${l.c};color:${l.t}">${esc(l.d)}<br><br>好奇提問：${QS[l.k].map(esc).join('／')}</div>`:''}${i===0?'<div style="height:3px;background:#fff"></div>':''}`).join('')}</div></section>
+ <section class="sec"><h2>五種應對姿態</h2><div class="pose">${POSES.map(p=>`<div class="card"><b style="font-family:var(--serif);font-size:18px">${p.k}</b><div class="small">${esc(p.w)}</div><div class="mut small">${esc(p.d)}</div></div>`).join('')}</div></section>
+ <section class="sec"><h2>走冰山的六個心法</h2><div class="list">${[
+ ['先安頓自己','深呼吸、感覺身體。自己穩了，才能好奇。'],['從一件小事切入','具體的一句話、一個畫面，比「他總是這樣」更能往下走。'],['只好奇，不急著給建議','多用「什麼」「如何」，少用「為什麼」。'],['承認、允許、接納感受','感受不需要被解決，需要被看見。'],['連結渴望','渴望是共通的。連結上了，生命力就會出來。'],['回到一致','帶著看見回到水面，說出內外一致的話，並向對方核對。']].map(([a,b])=>`<div class="card"><b>${a}</b><div class="mut small">${b}</div></div>`).join('')}</div></section>
+ <section class="sec"><h2>規條轉化練習</h2><p class="mut small">把「必須」轉化為「可以」，讓規條變成指引，而不是枷鎖。</p><input type="text" id="ruleTry" placeholder="輸入一條規條，例如：我應該讓每個人都滿意" aria-label="輸入規條"><div id="ruleOut">${ruleLadder('我應該讓每個人都滿意')}</div></section>
+ <section class="sec"><h2>一致性表達句型</h2><div class="preview">當我看到＿＿，我感到＿＿，因為我很在意＿＿。我希望＿＿，你願意＿＿嗎？</div></section>
+ <section class="sec"><h2>薩提爾的五種自由</h2><div class="list">${QUOTES.filter(x=>x.s.includes('五種自由')).map(x=>`<div class="card">${esc(x.q)}</div>`).join('')}</div></section>
+ <section class="sec"><h2>延伸閱讀</h2><div class="list small">${[['新家庭如何塑造人','維琴尼亞・薩提爾'],['薩提爾的家族治療模式','維琴尼亞・薩提爾 等'],['薩提爾自我療癒之路','張天安'],['薩提爾的對話練習','李崇建'],['冰山對話','李崇義']].map(([a,b])=>`<div class="card">《${a}》　<span class="mut">${b}</span></div>`).join('')}</div>
+ <p class="mut small" style="margin-top:10px">本 App 依薩提爾模式與台灣薩提爾工作坊常見的冰山練習整理而成，為自我覺察與溝通練習工具，不是心理治療。工作坊的體驗與帶領，仍建議親自參加合格講師的課程。</p></section>
+ <section class="sec"><h2>需要更多支持時</h2><div class="card">如果你感到非常痛苦，或有傷害自己的念頭，請找身邊信任的人，或撥打：<br><b>1925</b> 安心專線（24 小時）　<b>1995</b> 生命線　<b>1980</b> 張老師<br>緊急狀況請撥 <b>119</b> 或 <b>110</b>。</div></section></div>`;
+}
+
+/* ============ 我的 ============ */
+function me(){
+ const fc={},yc={},pc={};S.walks.forEach(w=>{w.d.feelings.forEach(f=>fc[f]=(fc[f]||0)+1);w.d.yearn.forEach(f=>yc[f]=(yc[f]||0)+1);if(w.d.coping)pc[w.d.coping]=(pc[w.d.coping]||0)+1});
+ const bars=(o,col)=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=Math.max(1,...e.map(x=>x[1]));return e.length?`<div class="bars">${e.map(([k,n])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${n/mx*100}%;background:${col}"></i><span>${n}</span></div>`).join('')}</div>`:'<p class="mut small">走完冰山後會出現。</p>'};
+ return `<div class="wrap"><section class="sec"><h2>我的冰山地圖</h2><div class="stats"><div class="stat"><b>${S.walks.length}</b><span>走過的冰山</span></div><div class="stat"><b>${Object.values(S.diary).filter(d=>d.mood).length}</b><span>心情日記</span></div><div class="stat"><b>${S.favs.length}</b><span>收藏金句</span></div></div></section>
+ <section class="sec"><h3>我最常出現的姿態</h3>${bars(pc,'var(--l4)')}<h3 style="margin-top:16px">我最常有的感受</h3>${bars(fc,'var(--l3)')}<h3 style="margin-top:16px">我最常渴望的</h3>${bars(yc,'var(--coral)')}</section>
+ <section class="sec"><h2>走過的冰山</h2>${S.walks.length?`<div class="list">${S.walks.map(walkItem).join('')}</div>`:'<p class="mut">還沒有紀錄。<a href="#practice">去走第一座冰山</a></p>'}</section>
+ <section class="sec"><h2>收藏的金句</h2>${S.favs.length?`<div class="list">${S.favs.map(i=>`<div class="card"><b style="font-family:var(--serif)">「${esc(QUOTES[i].q)}」</b><div class="mut small">— ${esc(QUOTES[i].s)}</div></div>`).join('')}</div>`:'<p class="mut">在今日頁收藏喜歡的金句。</p>'}</section>
+ <section class="sec"><h2>設定</h2><label class="f" for="f-name">怎麼稱呼你</label><input type="text" id="f-name" value="${esc(S.name)}" placeholder="你的名字或暱稱">
+ <div class="row" style="margin-top:14px">${installEvt?'<button class="btn pri" data-act="install">安裝到手機</button>':''}<button class="btn" data-act="howinstall">如何安裝 App</button><button class="btn" data-act="export">備份資料</button><button class="btn" data-act="import">還原資料</button><button class="btn ghost" data-act="wipe" style="color:var(--coral-ink)">清除全部資料</button></div>
+ <p class="mut small" style="margin-top:12px">所有練習與日記只存在這台裝置的瀏覽器裡，不會上傳。換手機前請先備份。</p></section></div>`;
+}
+
+/* ============ 金句圖片 ============ */
+function quoteImage(i){
+ const q=QUOTES[i],c=document.createElement('canvas'),W2=1080,H=1350;c.width=W2;c.height=H;const x=c.getContext('2d');
+ let g=x.createLinearGradient(0,0,0,H*.55);g.addColorStop(0,'#0d3b66');g.addColorStop(1,'#1f5f96');x.fillStyle=g;x.fillRect(0,0,W2,H*.55);
+ g=x.createLinearGradient(0,H*.55,0,H);g.addColorStop(0,'#145a8a');g.addColorStop(1,'#061a2d');x.fillStyle=g;x.fillRect(0,H*.55,W2,H*.45);
+ x.fillStyle='#ff6b4a';x.beginPath();x.arc(880,200,60,0,7);x.fill();
+ x.fillStyle='#ffffff';x.beginPath();x.moveTo(760,H*.55);x.lineTo(840,H*.55-150);x.lineTo(940,H*.55);x.fill();
+ x.fillStyle='rgba(127,191,224,.35)';x.beginPath();x.moveTo(760,H*.55);x.lineTo(940,H*.55);x.lineTo(1010,H*.55+180);x.lineTo(900,H*.55+360);x.lineTo(720,H*.55+250);x.fill();
+ x.fillStyle='rgba(255,255,255,.95)';const r=36,bx=80,by=320,bw=W2-160,bh=640;x.beginPath();x.moveTo(bx+r,by);x.arcTo(bx+bw,by,bx+bw,by+bh,r);x.arcTo(bx+bw,by+bh,bx,by+bh,r);x.arcTo(bx,by+bh,bx,by,r);x.arcTo(bx,by,bx+bw,by,r);x.fill();
+ x.fillStyle='#10263b';x.font='800 58px "Noto Serif TC",serif';
+ const chars=[...('「'+q.q+'」')],lines=[];let cur='';for(const ch of chars){if(x.measureText(cur+ch).width>bw-120){lines.push(cur);cur=ch}else cur+=ch}lines.push(cur);
+ lines.forEach((l,j)=>x.fillText(l,bx+60,by+120+j*86));
+ x.font='500 34px "Noto Sans TC",sans-serif';x.fillStyle='#4f6578';x.fillText('— '+q.s,bx+60,by+bh-60);
+ x.fillStyle='#ffffff';x.font='700 36px "Noto Sans TC",sans-serif';x.fillText('薩提爾冰山練習｜每日金句',80,H-90);
+ return c.toDataURL('image/png');
+}
+
+/* ============ 事件 ============ */
+document.addEventListener('click',async ev=>{
+ const b=ev.target.closest('[data-act]');if(!b) return;
+ if(ev.target===$('#sheet')){closeSheet();return}
+ const a=b.dataset.act,v=b.dataset.v;
+ switch(a){
+ case 'close':closeSheet();break;
+ case 'fav':{const i=+b.dataset.i,j=S.favs.indexOf(i);j<0?S.favs.push(i):S.favs.splice(j,1);save();route();toast(j<0?'已收藏':'已取消收藏');break}
+ case 'qnext':quoteOff++;route();break;
+ case 'qprev':quoteOff--;route();break;
+ case 'qimg':{const url=quoteImage(+b.dataset.i);openSheet(`<h3>金句圖片</h3><img src="${url}" alt="金句卡圖片" style="width:100%;border-radius:16px"><p class="mut small">手機長按圖片即可儲存或分享。</p><div class="row"><a class="btn pri" href="${url}" download="薩提爾金句.png">下載圖片</a><button class="btn" data-act="close">關閉</button></div>`);break}
+ case 'mood':case 'dmood':{const k=a==='mood'?dkey():(diaryDate||dkey());const e=diaryEntry(k);e.mood=v;e.ts=e.ts||Date.now();save();if(a==='mood'){route();toast('記下了：'+v)}else route();break}
+ case 'dmode':{const e=diaryEntry(diaryDate||dkey());e.mode=v;e.qi=0;e.msgs=[];e.done=false;botNext(e);save();route();setTimeout(()=>$('#dIn')?.focus(),50);break}
+ case 'dsend':case 'dskip':{const k=diaryDate||dkey(),e=diaryEntry(k),t=($('#dIn')?.value||'').trim();
+  if(a==='dsend'){if(!t){toast('寫一點點也可以');return}e.msgs.push({w:'me',t});const r=reflect(t);botNext(e);if(!e.done){const last=e.msgs.pop();e.msgs.push({w:'bot',t:r+'\n\n'+last.t})}}
+  else botNext(e);save();route();setTimeout(()=>$('#dIn')?.focus(),50);break}
+ case 'dend':{const e=diaryEntry(diaryDate||dkey());endDiary(e);save();route();break}
+ case 'dmore':{const e=diaryEntry(dkey());e.done=false;e.msgs.push({w:'bot',t:'好，我們繼續。還有什麼想說的嗎？'});e.mode='free';e.qi=DIARY.free.q.length-1;save();route();break}
+ case 'dcopy':copy(diaryText(diaryDate||dkey()));break;
+ case 'dday':diaryDate=b.dataset.k===dkey()?null:b.dataset.k;route();window.scrollTo(0,0);break;
+ case 'dtoday':diaryDate=null;route();break;
+ case 'cal':calM=Math.min(0,calM+(+v));route();break;
+ case 'scn':startSetup(b.dataset.id);break;
+ case 'set':setup[b.dataset.k]=v;route();break;
+ case 'setev':{const i=+b.dataset.i;setup.ev=i;if(i===-1){setup.evT='';setup.evD=''}route();break}
+ case 'go':if(setup.ev===-1&&!setup.evD.trim()&&!setup.evT.trim()){toast('先寫下事件');$('#f-evT')?.focus();return}startWalk();break;
+ case 'nextq':{const k=steps(W)[W.step];const kk=k==='back'?'back':k;W.qi[kk]=(W.qi[kk]||0)+1;$('.ask .q').textContent=q(W,kk);save2();break}
+ case 'demo':W.demo=!W.demo;route();break;
+ case 'tog':{const arr=W.d[b.dataset.k],i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1);save2();const y=window.scrollY;route();window.scrollTo(0,y);break}
+ case 'one':{W.d[b.dataset.k]=W.d[b.dataset.k]===v?'':v;save2();const y=window.scrollY;route();window.scrollTo(0,y);break}
+ case 'usecheck':W.d.checkQ=v;$('#f-checkQ').value=v;save2();break;
+ case 'next':{document.querySelectorAll('textarea[data-f]').forEach(t=>{W.d[t.dataset.f]=t.value});const st=steps(W);if(W.step===st.length-1){finishWalk();return}W.step++;W.demo=false;save2();route();window.scrollTo(0,0);break}
+ case 'prev':W.step=Math.max(0,W.step-1);W.demo=false;save2();route();window.scrollTo(0,0);break;
+ case 'viewwalk':viewing=S.walks.find(w=>w.id===b.dataset.id);location.hash='result';break;
+ case 'copywalk':copy(walkText(viewing));break;
+ case 'again':startSetup(viewing.sid&&scn(viewing.sid)?viewing.sid:SCN[0].id);break;
+ case 'delwalk':openSheet('<h3>刪除這座冰山？</h3><p>刪除後無法復原。</p><div class="row"><button class="btn pri" data-act="delyes">刪除</button><button class="btn" data-act="close">取消</button></div>');break;
+ case 'delyes':S.walks=S.walks.filter(w=>w!==viewing);viewing=null;save();closeSheet();location.hash='practice';break;
+ case 'lv':lvOpen=lvOpen===+b.dataset.i?-1:+b.dataset.i;route();break;
+ case 'cheat':openSheet(`<h3>冰山小抄</h3><div class="lv">${LV.map(l=>`<div style="background:${l.c};color:${l.t};padding:10px 14px"><b style="font-family:var(--serif)">${l.n}</b>　<span class="small">${esc(QS[l.k][0])}</span></div>`).join('')}</div><p class="small" style="margin-top:12px">一致性表達：當我看到＿，我感到＿，因為我在意＿，我希望＿，你願意＿嗎？</p><button class="btn" data-act="close">關閉</button>`);break;
+ case 'newcustom':openSheet(`<h3>自訂情境</h3><label class="f" for="c-n">場景名稱</label><input type="text" id="c-n" placeholder="例如：教會小組、社團、前任">
+  <label class="f" for="c-me">我的角色</label><input type="text" id="c-me" placeholder="例如：小組長">
+  <label class="f" for="c-ot">對方的角色</label><input type="text" id="c-ot" placeholder="例如：組員">
+  <label class="f" for="c-et">事件標題</label><input type="text" id="c-et" placeholder="例如：活動當天臨時缺席">
+  <label class="f" for="c-ed">發生了什麼</label><textarea id="c-ed" placeholder="時間、地點、誰說了什麼、做了什麼"></textarea>
+  <div class="row" style="margin-top:14px"><button class="btn pri" data-act="savecustom">儲存並開始</button><button class="btn" data-act="close">取消</button></div>`);setTimeout(()=>$('#c-n').focus(),50);break;
+ case 'savecustom':{const g=id=>$('#'+id).value.trim();if(!g('c-n')||!g('c-et')){toast('請填場景名稱與事件');return}
+  const s={id:'c'+Date.now(),n:g('c-n'),sub:'自訂情境',c:'#455a6e',me:[g('c-me')||'我'],ot:[g('c-ot')||'對方'],ev:[{t:g('c-et'),d:g('c-ed')}]};
+  S.custom.push(s);save();closeSheet();startSetup(s.id);break}
+ case 'export':copy(JSON.stringify({app:'satir-iceberg',v:1,at:new Date().toISOString(),data:{...S,draft:undefined}}));break;
+ case 'import':openSheet('<h3>還原資料</h3><p class="small mut">貼上先前備份的文字。目前資料會被取代。</p><textarea id="impT" style="min-height:180px"></textarea><div class="row" style="margin-top:12px"><button class="btn pri" data-act="impyes">還原</button><button class="btn" data-act="close">取消</button></div>');break;
+ case 'impyes':try{const o=JSON.parse($('#impT').value);if(o.app!=='satir-iceberg')throw 0;S=Object.assign({walks:[],diary:{},favs:[],custom:[],name:''},o.data);save();closeSheet();route();toast('已還原')}catch(e){toast('格式不正確')}break;
+ case 'wipe':openSheet('<h3>清除全部資料？</h3><p>所有冰山練習、日記與收藏都會刪除，無法復原。建議先備份。</p><div class="row"><button class="btn pri" data-act="wipeyes">全部清除</button><button class="btn" data-act="close">取消</button></div>');break;
+ case 'wipeyes':S={walks:[],diary:{},favs:[],custom:[],name:''};W=null;save();closeSheet();location.hash='today';route();break;
+ case 'install':installEvt.prompt();installEvt=null;break;
+ case 'howinstall':openSheet('<h3>安裝到手機</h3><p><b>iPhone（Safari）</b>：點下方分享按鈕 → 加入主畫面。</p><p><b>Android（Chrome）</b>：點右上角選單 → 安裝應用程式／加到主畫面。</p><p><b>電腦（Chrome、Edge）</b>：網址列右側的安裝圖示。</p><p class="mut small">安裝後可離線使用，資料只存在這台裝置。</p><button class="btn" data-act="close">關閉</button>');break;
+ }
+});
+const save2=()=>{S.draft=W;save()};
+document.addEventListener('input',ev=>{
+ const t=ev.target;
+ if(t.dataset.f&&W){const k=t.dataset.f;W.d[k]=t.type==='range'?+t.value:t.value;
+  if(k==='inten')$('#intenV').textContent=t.value;
+  if(k==='rule')$('#ladder').innerHTML=ruleLadder(t.value);
+  if(['see','feel','care','hope','ask'].includes(k))$('#expPrev').textContent=expText(W.d,who(W));
+  save2()}
+ if(t.dataset.s&&setup){setup[t.dataset.s]=t.value}
+ if(t.dataset.dl){const e=diaryEntry(diaryDate||dkey());e.lvl=+t.value;$('#lvlV').textContent=t.value;save()}
+ if(t.id==='f-name'){S.name=t.value.trim();save()}
+ if(t.id==='ruleTry')$('#ruleOut').innerHTML=ruleLadder(t.value||'我應該讓每個人都滿意');
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)&&ev.target.id==='dIn'){ev.preventDefault();$('[data-act="dsend"]').click()}if(ev.key==='Escape')closeSheet()});
+$('#sheet').addEventListener('click',ev=>{if(ev.target.id==='sheet')closeSheet()});
+$('#backBtn').addEventListener('click',()=>{const h=location.hash.slice(1);
+ if(h==='walk'){if(W.step>0){W.step--;save2();route();return}location.hash='practice';return}
+ if(h==='setup'||h==='result'){location.hash='practice';return}history.back()});
+window.addEventListener('hashchange',route);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+route();
+if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
