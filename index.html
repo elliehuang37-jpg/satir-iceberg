@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>薩提爾冰山練習</title>
-<meta name="claude:search" content="薩提爾冰山練習手機 App：依薩提爾模式一步一步走冰山，從事件、應對姿態、感受、觀點、期待、渴望到自我，最後練習一致性表達。內含親密關係、親子、職場、原生家庭等九種關係情境，可自訂場景、角色與事件；另有 60 張每日薩提爾金句卡與心情對話日記。極光夜空下的發光冰山，由萌芽、兔子、貓頭鷹、柴犬四位毛絨角色陪伴，可安裝為 PWA 離線使用。">
+<meta name="claude:search" content="薩提爾冰山練習手機 App：依薩提爾模式一步一步走冰山，從行為、應對姿態、感受、感受的感受、觀點、期待、渴望到生命力，最後練習一致性表達。內含親密關係、親子、職場、原生家庭等九種關係情境，可自訂場景、角色與事件；另有 60 張每日薩提爾金句卡與心情對話日記。極光夜空下的發光冰山，由萌芽、兔子、貓頭鷹、柴犬四位毛絨角色陪伴，可安裝為 PWA 離線使用。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#041d2b">
 <meta name="description" content="用薩提爾冰山一步一步看見自己、好奇對方：九種關係情境練習、每日金句卡、心情對話日記。資料只存在你的裝置。">
@@ -22,7 +22,7 @@
 --ice:#0d4152;--line:#21606a;--card:#0a3445;
 --coral:#f5b83d;--coral-ink:#ffcf73;--on-coral:#2a1d00;
 --glow:#3ff0b0;--teal:#1f9c90;
---l1:#c9fbea;--l2:#98f0d4;--l3:#62dcc0;--l4:#2fbaa3;--l5:#1d968b;--l6:#147473;--l7:#0d565d;
+--l1:#c9fbea;--l2:#98f0d4;--l3:#62dcc0;--l4:#2fbaa3;--l5:#1d968b;--l6:#1a857f;--l7:#126869;--l8:#0c4f57;
 --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -211,13 +211,14 @@ summary{font-weight:700;cursor:pointer;min-height:28px}
 {
 /* ============ 資料 ============ */
 const LV = [
- {k:'event',n:'行為／事件',c:'var(--l1)',t:'#04202b',d:'水面上看得見的部分：發生了什麼、誰說了什麼、做了什麼。像攝影機一樣描述，不加評論。'},
+ {k:'event',n:'行為',c:'var(--l1)',t:'#04202b',d:'水面上看得見的部分：發生了什麼、誰說了什麼、做了什麼。像攝影機一樣描述，不加評論。'},
  {k:'coping',n:'應對姿態',c:'var(--l2)',t:'#04202b',d:'壓力下自動化的反應方式：指責、討好、超理智、打岔，或一致。姿態是學來的，所以也能重新選擇。'},
  {k:'feeling',n:'感受',c:'var(--l3)',t:'#04202b',d:'喜悅、生氣、難過、害怕、委屈……感受沒有對錯。還有「感受的感受」：我對自己有這份感受，又有什麼感受。'},
- {k:'perception',n:'觀點',c:'var(--l4)',t:'#fff',d:'想法、信念、解讀、價值觀與「應該」的規條。同一件事，不同的觀點會帶來不同的感受。'},
- {k:'expectation',n:'期待',c:'var(--l5)',t:'#fff',d:'對自己的期待、對他人的期待、以及以為他人對我的期待。未被滿足的期待，常常是情緒的來源。'},
- {k:'yearning',n:'渴望',c:'var(--l6)',t:'#fff',d:'人類共通的需求：被愛、被接納、被認可、有價值、安全、自由、意義。渴望人人都有，連結渴望就能長出力量。'},
- {k:'self',n:'自我',c:'var(--l7)',t:'#fff',d:'生命力、本質、「我是」。當渴望被滿足，人會回到有價值、有力量、能選擇的自己。'}];
+ {k:'feelfeel',n:'感受的感受',c:'var(--l4)',t:'#04202b',d:'我如何看待自己有這份感受：允許、羞愧、討厭、害怕……常常比感受本身更沉重。看見它，才能鬆開它。'},
+ {k:'perception',n:'觀點',c:'var(--l5)',t:'#fff',d:'想法、信念、解讀、價值觀與「應該」的規條。同一件事，不同的觀點會帶來不同的感受。'},
+ {k:'expectation',n:'期待',c:'var(--l6)',t:'#fff',d:'對自己的期待、對他人的期待、以及以為他人對我的期待。未被滿足的期待，常常是情緒的來源。'},
+ {k:'yearning',n:'渴望',c:'var(--l7)',t:'#fff',d:'人類共通的需求：被愛、被接納、被認可、有價值、安全、自由、意義。渴望人人都有，連結渴望就能長出力量。'},
+ {k:'self',n:'生命力',c:'var(--l8)',t:'#fff',d:'冰山最深處的生命力：本質、「我是」。當渴望被滿足，生命力就會流動，人會回到有價值、有力量、能選擇的自己。'}];
 const POSES = [
  {k:'指責',w:'「都是你的錯！」',d:'只看見自己與情境，忽略對方。身體前傾、手指對方。',in:'內在常是孤單、怕不被重視'},
  {k:'討好',w:'「都是我不好，你開心就好。」',d:'只看見對方與情境，忽略自己。身體矮下、仰望對方。',in:'內在常是怕被拒絕、覺得自己不重要'},
@@ -225,7 +226,7 @@ const POSES = [
  {k:'打岔',w:'「欸，晚餐吃什麼？」',d:'轉移話題、開玩笑、滑手機，自己、對方、情境都忽略。',in:'內在常是不知所措、想逃開'},
  {k:'一致',w:'「我有點受傷，想跟你好好談。」',d:'同時照顧自己、對方與情境，內外一致。身體放鬆、平視。',in:'內在是穩定、有選擇'}];
 const FEEL = ['生氣','委屈','難過','失望','受傷','害怕','焦慮','緊張','無力','無奈','孤單','羞愧','內疚','尷尬','煩躁','疲憊','嫉妒','心疼','不甘心','被忽略','被誤解','慌張','平靜','感動'];
-const FEELFEEL = ['不允許自己生氣','對自己生氣感到羞愧','覺得自己太敏感','討厭這樣的自己','害怕被看見脆弱','可以接納這份感受','心疼自己'];
+const FEELFEEL = ['不允許自己生氣','對自己生氣感到羞愧','覺得難過很丟臉','覺得自己太敏感','討厭這樣的自己','害怕被看見脆弱','對自己失望','可以接納這份感受','心疼自己','欣賞自己的真實'];
 const BODY = ['胸口悶','喉嚨緊','胃揪著','肩頸僵硬','頭脹','心跳加快','手發冷','眼眶熱','全身無力'];
 const YEARN = ['被愛','被接納','被認可','被尊重','被理解','被重視','有價值','安全感','自由','歸屬感','被信任','意義感','連結','平靜'];
 const SELFW = ['有價值的','值得被愛的','有力量的','溫柔的','勇敢的','有選擇的','真誠的','完整的','有生命力的','可以照顧自己的'];
@@ -284,10 +285,11 @@ const QS = {
  event:['當時發生了什麼？誰說了哪一句話、做了什麼？','如果有一台攝影機在現場，它會拍到什麼？','你當時說了什麼、做了什麼？'],
  coping:['在那個當下，你用什麼方式回應？','你的身體是什麼姿勢？聲音是大是小？','這個反應熟悉嗎？小時候在哪裡學會的？'],
  feeling:['那一刻，你有什麼感受？','這份感受在身體哪裡？','你如何看待自己有這份感受？允許它在嗎？'],
+ feelfeel:['你怎麼看待自己有這份感受？','你允許自己有這份感受嗎？還是覺得不應該？','對自己的這份感受，你又有什麼感受？'],
  perception:['你怎麼解讀對方這個行為？','這件事讓你怎麼看自己？','你心裡有沒有一個「應該」？'],
  expectation:['你期待對方怎麼做？','你對自己有什麼期待？','你以為對方期待你什麼？這是核對過的嗎？'],
  yearning:['如果那個期待被滿足了，你會感覺到什麼？','在這件事底下，你最想要的是什麼？','這份渴望，你可以先給自己一點嗎？'],
- self:['當你被愛、被接納的時候，你是一個怎樣的人？','此刻，你想怎麼欣賞自己？','用一個詞形容你的生命力。'],
+ self:['當你被愛、被接納的時候，你是一個怎樣的人？','此刻，你的生命力在哪裡流動？','用一個詞形容你的生命力。'],
  back:['帶著新的看見，你想怎麼回應這件事？','你可以怎麼表達，同時照顧自己、對方和情境？','明天可以做的一個小行動是什麼？'],
  o_coping:['你猜，對方當下用什麼方式回應你？','他的姿態裡，可能在保護什麼？'],
  o_feeling:['你猜，對方當時可能有什麼感受？','如果你站在他的位置，身體會有什麼感覺？'],
@@ -300,10 +302,11 @@ const TIPS = {
  event:'先安頓自己：深呼吸三次，感覺腳踩在地上。描述事實時，去掉「總是」「每次」「根本」這類評價字眼。',
  coping:'沒有好壞，只有看見。每一種姿態都曾經保護過你。看見了，就多了一個選擇。',
  feeling:'練習「承認、允許、接納」：我承認我有這份感受，我允許它在這裡，我接納此刻的自己。',
+ feelfeel:'感受的感受常常是「不允許」：不准自己生氣、覺得難過很丟臉。先接納這一層，原本的感受才鬆得開。',
  perception:'觀點不是事實。試著把「他就是…」改成「我的解讀是…」。',
  expectation:'期待沒有錯。未滿足的期待可以放下、轉向自己滿足，或清楚地提出來。',
  yearning:'渴望是共通的。當你連結上自己的渴望，也比較容易看見對方同樣有渴望。',
- self:'慢下來，把手放在胸口，對自己說一句欣賞的話。這就是在提升生命力。',
+ self:'慢下來，把手放在胸口，感覺呼吸與心跳，對自己說一句欣賞的話。這就是在連結生命力。',
  back:'一致性表達：說出我看見的、我感受的、我在意的、我希望的，再好奇對方。',
  o:'這是你的猜測，不是事實。練習的重點是帶著好奇，之後要向對方核對。'};
 
@@ -422,7 +425,7 @@ const closeSheet=()=>$('#sheet').classList.remove('open');
 /* ============ 冰山圖 ============ */
 function bergSVG(active,done){
  // 水面上一個小尖，水面下六層
- const bands=[[8,30],[30,40],[40,50],[50,60],[60,70],[70,80],[80,92]];
+ const bands=[[8,30],[30,38.5],[38.5,47],[47,55.5],[55.5,64],[64,72.5],[72.5,81],[81,92]];
  const xs=y=>{const w=y<30?(y-8)/22*14:14+(y-30)/30*28-(y>70?(y-70)/22*30:0);return [50-w,50+w]};
  let s='<svg viewBox="0 0 100 96" aria-hidden="true">';
  s+='<rect x="0" y="0" width="100" height="30" fill="#0b3f55"/><rect x="0" y="30" width="100" height="66" fill="#06283a"/>';
@@ -439,7 +442,7 @@ const CH={
  momo:{n:'Momo 莫莫',k:'接納',img:'img/momo.webp',say:'無論此刻的你是什麼模樣，都值得被溫柔擁抱。'},
  nono:{n:'Nono 諾諾',k:'好奇與理解',img:'img/nono.webp',say:'帶著好奇，而不是批判，去閱讀自己的生命故事。'},
  coco:{n:'Coco 可可',k:'生命力與勇氣',img:'img/coco.webp',say:'不管走得多慢，我都願意陪你走出屬於自己的路。'}};
-const STEP_CH={event:'nono',coping:'nono',feeling:'lumi',perception:'lumi',expectation:'momo',yearning:'momo',self:'coco',back:'coco',o_coping:'nono',o_feeling:'nono',o_perception:'nono',o_expect:'nono',o_yearn:'nono',check:'nono'};
+const STEP_CH={event:'nono',coping:'nono',feeling:'lumi',feelfeel:'lumi',perception:'lumi',expectation:'momo',yearning:'momo',self:'coco',back:'coco',o_coping:'nono',o_feeling:'nono',o_perception:'nono',o_expect:'nono',o_yearn:'nono',check:'nono'};
 const av=c=>`<span class="av" style="background-image:url(${CH[c].img})" role="img" aria-label="${CH[c].n}"></span>`;
 const ban=(img,inner)=>`<section class="ban" style="background-image:url(${img})"><div class="wrap">${inner}</div></section>`;
 const WM='<div class="wm"><img src="icons/her-aurora.png" alt="">Her Aurora</div>';
@@ -499,7 +502,7 @@ function practice(){
  <div class="scgrid">${SCN.map(scCard).join('')}${S.custom.map(s=>`<button class="sc" style="background:#455a6e" data-act="scn" data-id="${s.id}">${SC_ICON}<b>${esc(s.n)}</b><span>自訂情境</span><em>${s.ev.length} 個事件</em></button>`).join('')}
  <button class="sc" style="background:var(--ice);color:var(--ink);border:2px dashed var(--sea2)" data-act="newcustom"><b>＋ 自訂情境</b><span>設定你自己的場景、角色與事件</span></button></div></section>
  <section class="sec"><h2>三種練習方式</h2><div class="list">
- <div class="card"><b>走自己的冰山</b><div class="mut small">自我覺察：從事件往下，看見自己的姿態、感受、觀點、期待、渴望，回到自我。</div></div>
+ <div class="card"><b>走自己的冰山</b><div class="mut small">自我覺察：從事件往下，看見自己的姿態、感受、感受的感受、觀點、期待、渴望，回到生命力。</div></div>
  <div class="card"><b>好奇對方的冰山</b><div class="mut small">換位好奇：猜一猜對方水面下的感受與渴望，練習核對的問句。</div></div>
  <div class="card"><b>雙冰山對話</b><div class="mut small">先走自己、再好奇對方，最後寫出一句一致性的表達。最接近工作坊的完整練習。</div></div></div></section>
  ${S.walks.length?`<section class="sec"><h2>最近走過的冰山</h2><div class="list">${S.walks.slice(0,5).map(walkItem).join('')}</div></section>`:''}</div>`;
@@ -524,21 +527,21 @@ function setupView(){
  <button class="ev ${setup.ev===-1?'on':''}" data-act="setev" data-i="-1"><b>＋ 寫我自己的事件</b><small>用你真實遇到的一件小事來練習</small></button></div>
  ${setup.ev===-1?`<label class="f" for="f-evT">事件標題</label><input type="text" id="f-evT" data-s="evT" value="${esc(setup.evT)}" placeholder="例如：被主管在群組點名">
  <label class="f" for="f-evD">發生了什麼</label><textarea id="f-evD" data-s="evD" placeholder="時間、地點、誰說了什麼、做了什麼">${esc(setup.evD)}</textarea>`:''}
- <label class="f">練習方式</label><div class="modes">${Object.entries({self:'自我覺察，約 8 步',other:'換位好奇，約 7 步',both:'最完整，約 12 步'}).map(([k,d])=>`<button class="mode ${setup.mode===k?'on':''}" data-act="set" data-k="mode" data-v="${k}"><span class="dot"></span><span><b>${MODE_N[k]}</b><span class="mut small">${d}</span></span></button>`).join('')}</div>
+ <label class="f">練習方式</label><div class="modes">${Object.entries({self:'自我覺察，9 步',other:'換位好奇，7 步',both:'最完整，14 步'}).map(([k,d])=>`<button class="mode ${setup.mode===k?'on':''}" data-act="set" data-k="mode" data-v="${k}"><span class="dot"></span><span><b>${MODE_N[k]}</b><span class="mut small">${d}</span></span></button>`).join('')}</div>
  </div>
  <div class="foot"><div class="wrap"><button class="btn pri" data-act="go">開始走冰山</button></div></div>`;
 }
 
 /* ============ 走冰山 ============ */
 function steps(w){
- const self=['event','coping','feeling','perception','expectation','yearning','self'];
+ const self=['event','coping','feeling','feelfeel','perception','expectation','yearning','self'];
  const oth=['o_coping','o_feeling','o_perception','o_expect','o_yearn'];
  if(w.mode==='self') return [...self,'back'];
  if(w.mode==='other') return ['event',...oth,'check'];
  return [...self,...oth.slice(1),'check','back'];
 }
-const STEP_LV={event:0,coping:1,feeling:2,perception:3,expectation:4,yearning:5,self:6,back:0,o_coping:1,o_feeling:2,o_perception:3,o_expect:4,o_yearn:5,check:0};
-const STEP_T={event:'事件',coping:'我的應對姿態',feeling:'我的感受',perception:'我的觀點',expectation:'我的期待',yearning:'我的渴望',self:'自我・生命力',back:'回到水面：一致性表達',o_coping:'對方的應對姿態',o_feeling:'對方的感受',o_perception:'對方的觀點',o_expect:'對方的期待',o_yearn:'對方的渴望',check:'好奇與核對'};
+const STEP_LV={event:0,coping:1,feeling:2,feelfeel:3,perception:4,expectation:5,yearning:6,self:7,back:0,o_coping:1,o_feeling:2,o_perception:4,o_expect:5,o_yearn:6,check:0};
+const STEP_T={event:'行為（事件）',coping:'我的應對姿態',feeling:'我的感受',feelfeel:'我的感受的感受',perception:'我的觀點',expectation:'我的期待',yearning:'我的渴望',self:'我的生命力',back:'回到水面：一致性表達',o_coping:'對方的應對姿態',o_feeling:'對方的感受',o_perception:'對方的觀點',o_expect:'對方的期待',o_yearn:'對方的渴望',check:'好奇與核對'};
 function startWalk(){
  const s=scn(setup.sid);
  W={id:'w'+Date.now(),sid:setup.sid,scN:s.n,me:setup.me,ot:setup.ot,oname:setup.oname.trim(),evT:setup.ev===-1?(setup.evT.trim()||'我的事件'):s.ev[setup.ev].t,evD:setup.ev===-1?setup.evD.trim():s.ev[setup.ev].d,preset:setup.ev!==-1,mode:setup.mode,step:0,qi:{},demo:false,
@@ -558,8 +561,8 @@ function ta(key,ph,val){return `<textarea id="f-${key}" data-f="${key}" placehol
 function demo(w,k){
  const s=SCN.find(x=>x.id===w.sid);if(!s||!w.preset) return '';
  const e=s.ex,o=e.o;const m={
-  event:e.event,coping:'姿態：'+e.coping,feeling:'感受：'+e.feeling.join('、'),perception:'觀點：'+e.perception+'　規條：'+e.rule,
-  expectation:'對他人：'+e.exp_other+'\n對自己：'+e.exp_self+'\n以為他人對我：'+e.exp_from,yearning:'渴望：'+e.yearn.join('、'),self:'我是'+e.self+'人。',
+  event:e.event,coping:'姿態：'+e.coping,feeling:'感受：'+e.feeling.join('、'),feelfeel:'感受的感受：覺得自己不應該這麼'+e.feeling[0]+'，又有點討厭這樣的自己。',perception:'觀點：'+e.perception+'　規條：'+e.rule,
+  expectation:'對他人：'+e.exp_other+'\n對自己：'+e.exp_self+'\n以為他人對我：'+e.exp_from,yearning:'渴望：'+e.yearn.join('、'),self:'我的生命力：我是'+e.self+'人。',
   o_feeling:'可能的感受：'+o.feeling.join('、'),o_perception:'可能的觀點：'+o.perception,o_expect:'可能的期待：'+o.expect,o_yearn:'可能的渴望：'+o.yearn.join('、'),
   o_coping:'可能的姿態：打岔或超理智，常是在保護自己不被責怪。',check:'「你那時是不是很累，只想先安靜一下？」',
   back:'「當我說話時你看著手機，我覺得有點孤單，因為我很在意我們的連結。我希望你能放下手機聽我說五分鐘，你願意嗎？」'}[k];
@@ -577,8 +580,11 @@ function stepBody(w,k){
  case 'feeling':return `<label class="f">選出你的感受（可複選）</label>${chipsH('feelings',FEEL,d.feelings)}
   <label class="f" for="f-inten">強度：<span id="intenV">${d.inten}</span> / 10</label><input type="range" id="f-inten" data-f="inten" min="0" max="10" value="${d.inten}">
   <label class="f">身體哪裡有感覺？</label>${chipsH('body',BODY,d.body)}
-  <label class="f">感受的感受：你如何看待自己有這些感受？</label>${chipsH('ff',FEELFEEL,d.ff)}
+
   <label class="f" for="f-feel_note">對自己說：我承認、我允許、我接納……</label>${ta('feel_note','我承認我感到……我允許它在這裡……',d.feel_note||(d.feelings.length?'我承認我感到'+d.feelings.join('、')+'，我允許這份感受在這裡，這很自然。':''))}`;
+ case 'feelfeel':return `${d.feelings.length?`<div class="card">剛剛的感受：<b>${esc(d.feelings.join('、'))}</b>${d.inten?'（強度 '+d.inten+'）':''}</div>`:''}
+  <label class="f">我如何看待自己有這些感受？（可複選）</label>${chipsH('ff',FEELFEEL,d.ff)}
+  <label class="f" for="f-ff_note">對這份「感受的感受」說說話</label>${ta('ff_note','例如：我發現我不允許自己生氣，因為小時候生氣會被罵……',d.ff_note||'')}`;
  case 'perception':return `<label class="f" for="f-perception">你怎麼解讀這件事？怎麼看${esc(o)}？怎麼看自己？</label>${ta('perception','我的解讀是……',d.perception)}
   <label class="f" for="f-rule">有沒有一條「應該、必須、不可以」的規條？</label><input type="text" id="f-rule" data-f="rule" placeholder="例如：我應該把每件事做到完美" value="${esc(d.rule)}">
   <div id="ladder">${ruleLadder(d.rule)}</div>`;
@@ -588,7 +594,7 @@ function stepBody(w,k){
   <label class="f">這些期待如果沒被滿足，我可以怎麼做？</label>${chipsH('exp_handle',EXP_HANDLE,d.exp_handle)}`;
  case 'yearning':return `<label class="f">在期待底下，我真正渴望的是（可複選）</label>${chipsH('yearn',YEARN,d.yearn)}
   <label class="f" for="f-yearn_note">這份渴望，我可以先怎麼給自己？</label>${ta('yearn_note','例如：我願意先肯定自己這一年的努力',d.yearn_note)}`;
- case 'self':return `<label class="f">連結渴望之後，我是一個怎樣的人？</label>${chipsH('selfw',SELFW,d.selfw)}
+ case 'self':return `<label class="f">連結渴望之後，我的生命力是……（可複選）</label>${chipsH('selfw',SELFW,d.selfw)}
   <label class="f" for="f-appre">寫三句欣賞自己的話</label>${ta('appre','我欣賞自己……',d.appre)}
   <div class="preview">我是${esc(d.selfw.join('、')||'……')}人。</div>`;
  case 'o_coping':return `<div class="tip">${esc(TIPS.o)}</div><div class="pose">${POSES.map(p=>`<button class="${d.o_coping===p.k?'on':''}" data-act="one" data-k="o_coping" data-v="${p.k}"><b>${p.k}</b><small>${esc(p.w)}</small></button>`).join('')}</div>`;
@@ -639,10 +645,10 @@ function finishWalk(){
 }
 function summaryRows(r){
  const d=r.d,o=r.oname||r.ot;
- const mine=[[0,'事件',d.event||r.evD],[1,'應對姿態',[d.coping,d.cop_note].filter(Boolean).join('：')],[2,'感受',[d.feelings.join('、'),d.feelings.length?'強度 '+d.inten:'',d.body.join('、'),d.ff.join('、')].filter(Boolean).join('｜')+(d.feel_note?'\n'+d.feel_note:'')],
-  [3,'觀點',[d.perception,d.rule&&('規條：'+d.rule)].filter(Boolean).join('\n')],[4,'期待',[d.exp_other&&'對'+o+'：'+d.exp_other,d.exp_self&&'對自己：'+d.exp_self,d.exp_from&&'以為'+o+'期待：'+d.exp_from,d.exp_handle.length&&'我可以：'+d.exp_handle.join('、')].filter(Boolean).join('\n')],
-  [5,'渴望',[d.yearn.join('、'),d.yearn_note].filter(Boolean).join('\n')],[6,'自我',[d.selfw.length?'我是'+d.selfw.join('、')+'人':'',d.appre].filter(Boolean).join('\n')]];
- const theirs=[[1,'應對姿態',d.o_coping],[2,'感受',d.o_feelings.join('、')],[3,'觀點',d.o_perception],[4,'期待',d.o_expect],[5,'渴望',d.o_yearn.join('、')]];
+ const mine=[[0,'行為',d.event||r.evD],[1,'應對姿態',[d.coping,d.cop_note].filter(Boolean).join('：')],[2,'感受',[d.feelings.join('、'),d.feelings.length?'強度 '+d.inten:'',d.body.join('、')].filter(Boolean).join('｜')+(d.feel_note?'\n'+d.feel_note:'')],[3,'感受的感受',[d.ff.join('、'),d.ff_note].filter(Boolean).join('\n')],
+  [4,'觀點',[d.perception,d.rule&&('規條：'+d.rule)].filter(Boolean).join('\n')],[5,'期待',[d.exp_other&&'對'+o+'：'+d.exp_other,d.exp_self&&'對自己：'+d.exp_self,d.exp_from&&'以為'+o+'期待：'+d.exp_from,d.exp_handle.length&&'我可以：'+d.exp_handle.join('、')].filter(Boolean).join('\n')],
+  [6,'渴望',[d.yearn.join('、'),d.yearn_note].filter(Boolean).join('\n')],[7,'生命力',[d.selfw.length?'我是'+d.selfw.join('、')+'人':'',d.appre].filter(Boolean).join('\n')]];
+ const theirs=[[1,'應對姿態',d.o_coping],[2,'感受',d.o_feelings.join('、')],[4,'觀點',d.o_perception],[5,'期待',d.o_expect],[6,'渴望',d.o_yearn.join('、')]];
  return {mine:mine.filter(x=>x[2]&&(r.mode!=='other'||x[0]===0)),theirs:theirs.filter(x=>x[2])};
 }
 function sumH(rows){return `<div class="sum">${rows.map(([i,n,t],j)=>`${i>=1&&j>0&&rows[j-1][0]<1?'<div class="wl"></div>':''}<div style="background:${LV[i].c};color:${LV[i].t}"><b>${n}</b><span style="white-space:pre-wrap">${esc(t)}</span></div>`).join('')}</div>`}
@@ -714,9 +720,9 @@ function diaryText(k){const e=S.diary[k];return `【心情日記】${fmtD(k)}　
 
 /* ============ 學習 ============ */
 function learn(){
- return `<div class="wrap"><section class="sec"><h2>薩提爾冰山 <small>點一層看說明</small></h2>
- <p class="mut">家族治療大師維琴尼亞・薩提爾（Virginia Satir）把人比喻成一座冰山：我們看得見的行為只是水面上的一小角，水面下還有應對姿態、感受、觀點、期待、渴望與自我。「走冰山」就是帶著好奇，一層一層往下探索，再帶著新的看見回到水面。</p>
- <div class="lv">${LV.map((l,i)=>`<button style="background:${l.c};color:${l.t}" data-act="lv" data-i="${i}" aria-expanded="${lvOpen===i}"><b>${l.n}</b><span class="small">${i===0?'水面上':'水面下第 '+i+' 層'}</span></button>${lvOpen===i?`<div class="open" style="background:${l.c};color:${l.t}">${esc(l.d)}<br><br>好奇提問：${QS[l.k].map(esc).join('／')}</div>`:''}${i===0?'<div style="height:3px;background:#fff"></div>':''}`).join('')}</div></section>
+ return `<div class="wrap"><section class="sec"><h2>薩提爾冰山八層 <small>點一層看說明</small></h2>
+ <p class="mut">家族治療大師維琴尼亞・薩提爾（Virginia Satir）把人比喻成一座冰山：我們看得見的行為只是水面上的一小角，水面下還有應對姿態、感受、感受的感受、觀點、期待、渴望，最深處是生命力（薩提爾原稱「自我」）。這裡依張天安老師的講法，把冰山分成八層。「走冰山」就是帶著好奇，一層一層往下探索，再帶著新的看見回到水面。</p>
+ <div class="lv">${LV.map((l,i)=>`<button style="background:${l.c};color:${l.t}" data-act="lv" data-i="${i}" aria-expanded="${lvOpen===i}"><b>${l.n}</b><span class="small">${i===0?'水面上':i===7?'最深處':'水面下第 '+i+' 層'}</span></button>${lvOpen===i?`<div class="open" style="background:${l.c};color:${l.t}">${esc(l.d)}<br><br>好奇提問：${QS[l.k].map(esc).join('／')}</div>`:''}${i===0?'<div style="height:3px;background:#fff"></div>':''}`).join('')}</div></section>
  <section class="sec"><h2>陪你走冰山的四位夥伴</h2><div class="crew">${Object.values(CH).map((x,i)=>`<div>${av(Object.keys(CH)[i])}<b>${x.n}</b><span class="who">${x.k}</span><div class="mut small">${esc(x.say)}</div></div>`).join('')}</div><p class="mut small" style="margin-top:10px">走冰山時，Nono 陪你好奇事件與姿態，Lumi 陪你覺察感受與觀點，Momo 陪你接納期待與渴望，Coco 陪你回到生命力，說出一致的話。</p></section>
  <section class="sec"><h2>五種應對姿態</h2><div class="pose">${POSES.map(p=>`<div class="card"><b style="font-family:var(--serif);font-size:18px">${p.k}</b><div class="small">${esc(p.w)}</div><div class="mut small">${esc(p.d)}</div></div>`).join('')}</div></section>
  <section class="sec"><h2>走冰山的六個心法</h2><div class="list">${[
