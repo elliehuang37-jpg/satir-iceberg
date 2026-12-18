@@ -2,11 +2,11 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<title>薩提爾冰山練習</title>
-<meta name="claude:search" content="薩提爾冰山練習手機 App：依薩提爾模式一步一步走冰山，從行為、應對姿態、感受、感受的感受、觀點、期待、渴望到生命力，最後練習一致性表達。內含親密關係、親子、職場、原生家庭等九種關係情境，可自訂場景、角色與事件；另有 60 張每日薩提爾金句卡與心情對話日記。極光夜空下的發光冰山，由萌芽、兔子、貓頭鷹、柴犬四位毛絨角色陪伴，可安裝為 PWA 離線使用。">
+<title>冰山練習</title>
+<meta name="claude:search" content="冰山練習手機 App：參考薩提爾模式（Satir Model）的冰山隱喻，一步一步走冰山，從行為、應對姿態、感受、感受的感受、觀點、期待、渴望到生命力，最後練習一致性表達。內含親密關係、親子、職場、原生家庭等九種關係情境，可自訂場景、角色與事件；另有 60 張每日金句卡與心情對話日記。極光夜空下的發光冰山，由萌芽、兔子、貓頭鷹、柴犬四位毛絨角色陪伴，可安裝為 PWA 離線使用。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#041d2b">
-<meta name="description" content="用薩提爾冰山一步一步看見自己、好奇對方：九種關係情境練習、每日金句卡、心情對話日記。資料只存在你的裝置。">
+<meta name="description" content="用冰山隱喻一步一步看見自己、好奇對方：九種關係情境練習、每日金句卡、心情對話日記。資料只存在你的裝置。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -196,7 +196,7 @@ summary{font-weight:700;cursor:pointer;min-height:28px}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><button id="backBtn" aria-label="返回" hidden>‹</button><b id="ttl">薩提爾冰山練習</b><button id="helpBtn" aria-label="冰山小抄" data-act="cheat">?</button></div></header>
+<header class="top"><div class="wrap"><button id="backBtn" aria-label="返回" hidden>‹</button><b id="ttl">冰山練習</b><button id="helpBtn" aria-label="冰山小抄" data-act="cheat">?</button></div></header>
 <main id="view"><p class="wrap" style="padding-top:30px">載入中…</p></main>
 <nav class="tabs" id="tabs">
 <a href="#today" data-t="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>今日</a>
@@ -311,66 +311,66 @@ const TIPS = {
  o:'這是你的猜測，不是事實。練習的重點是帶著好奇，之後要向對方核對。'};
 
 const QUOTES = [
- {q:'問題本身不是問題，如何應對問題才是問題。',s:'維琴尼亞・薩提爾',p:'今天遇到卡住的事，先問自己：我此刻是用什麼姿態在應對？'},
- {q:'我們因相似而連結，因差異而成長。',s:'維琴尼亞・薩提爾',p:'找一個和你意見不同的人，好奇地問他一個問題。'},
- {q:'人生不是它應該的樣子，而是它本來的樣子；你如何應對，才會帶來不同。',s:'維琴尼亞・薩提爾',p:'把今天的一句「應該」，換成「我可以選擇」。'},
- {q:'我們無法改變已經發生的事，但可以改變那些事對我們的影響。',s:'維琴尼亞・薩提爾',p:'回想一件舊事，寫下它如今帶給你的一份禮物或學習。'},
- {q:'一天四個擁抱讓人活下去，八個讓人維持，十二個讓人成長。',s:'維琴尼亞・薩提爾',p:'今天給一個人擁抱，或給自己一個。'},
- {q:'我能從別人那裡得到最好的禮物，是被看見、被聽見、被理解、被觸碰。',s:'維琴尼亞・薩提爾',p:'今天專心聽一個人說話三分鐘，不打斷、不給建議。'},
- {q:'我想愛你而不緊抓，欣賞你而不評斷。',s:'維琴尼亞・薩提爾',p:'對一位家人說出一句你欣賞他的地方。'},
- {q:'我就是我。在這世界上，沒有另一個人和我完全一樣。',s:'維琴尼亞・薩提爾',p:'寫下三個「我很獨特的地方」。'},
- {q:'我擁有我自己，因此我可以塑造我自己。',s:'維琴尼亞・薩提爾',p:'選一個你想重新學習的回應方式，今天試一次。'},
- {q:'自我價值，在差異被欣賞、錯誤被包容、溝通開放、規則有彈性的地方茁壯。',s:'維琴尼亞・薩提爾',p:'今天對自己的一個小錯誤說：沒關係，我在學。'},
- {q:'每一個人，都擁有成長與改變所需的內在資源。',s:'薩提爾模式信念',p:'回想一次你走過難關的經驗，是什麼資源幫助了你？'},
- {q:'在當下，每個人都做了他所知道最好的選擇。',s:'薩提爾模式信念',p:'想一個讓你生氣的人，猜猜他當時「最好的選擇」背後在保護什麼。'},
- {q:'應對方式是學來的，所以也可以重新學習。',s:'薩提爾模式信念',p:'留意今天自己最常出現的姿態，只要看見就好。'},
- {q:'改變永遠是可能的。外在也許有限，內在依然可以改變。',s:'薩提爾模式信念',p:'寫下一件你無法改變的事，以及你可以改變的一個看法。'},
- {q:'感受屬於我們自己，它們不分好壞，只是在告訴我們一些事。',s:'薩提爾模式精神',p:'為此刻的感受命名，對它說：我看見你了。'},
- {q:'我們都是同一份生命力的獨特展現。',s:'薩提爾模式信念',p:'看著鏡子，對自己說：我是有生命力的。'},
- {q:'接納過去，會增加我們面對現在的能力。',s:'薩提爾模式信念',p:'對過去的自己寫一句：謝謝你撐過來了。'},
- {q:'父母常重複自己成長時熟悉的模式，即使那些模式已經不合適。',s:'薩提爾模式信念',p:'想一個你從家裡學來的規條，問問它現在還適合你嗎？'},
- {q:'希望，是改變中最重要的元素。',s:'薩提爾模式信念',p:'寫下一件你對明天的小小盼望。'},
- {q:'健康的關係，建立在彼此價值平等之上。',s:'薩提爾模式信念',p:'今天的對話裡，留意自己是在上、在下，還是平視對方。'},
- {q:'治療的目標，是讓人成為自己的抉擇者。',s:'維琴尼亞・薩提爾',p:'今天做一個小決定時，提醒自己：這是我選的。'},
- {q:'看見與聽見此時此地，而不是應該如何、曾經如何或將會如何。',s:'薩提爾・五種自由',p:'停下來一分鐘，說出你此刻看見的三樣東西。'},
- {q:'說出自己的感受與想法，而不是說出應該說的話。',s:'薩提爾・五種自由',p:'今天找一個安全的人，說一句真心話。'},
- {q:'感受自己所感受的，而不是應該感受的。',s:'薩提爾・五種自由',p:'允許自己今天有一份「不應該」的感受。'},
- {q:'要求自己想要的，而不是總在等待允許。',s:'薩提爾・五種自由',p:'今天向別人清楚地提出一個小請求。'},
- {q:'為自己的利益冒險，而不是只選擇安全、不搖船。',s:'薩提爾・五種自由',p:'做一件讓你有點緊張、但對你有益的小事。'},
- {q:'一致，就是同時照顧自己、他人與情境。',s:'薩提爾模式精神',p:'今天說話前先問：我照顧到自己了嗎？也照顧到對方了嗎？'},
- {q:'先安頓自己，才能真正陪伴別人。',s:'薩提爾練習心法',p:'今天開口回應前，先做三次深呼吸。'},
- {q:'好奇，是走進另一座冰山的鑰匙。',s:'薩提爾練習心法',p:'把一句「你為什麼又這樣」換成「發生了什麼事？」'},
- {q:'感受的感受，往往比感受本身更沉重。',s:'薩提爾練習心法',p:'問自己：我對自己的這份情緒，又有什麼感受？'},
- {q:'不是「我應該」，而是「我可以選擇」。',s:'薩提爾練習心法',p:'把一條「我必須」的規條，改寫成三個「我可以」。'},
- {q:'每個人都渴望被愛、被接納、被肯定，你也是。',s:'薩提爾練習心法',p:'今天你最渴望的是什麼？你能先給自己一點嗎？'},
- {q:'當渴望被滿足，人就會長出力量。',s:'薩提爾練習心法',p:'找一件小事滋養自己：散步、喝杯熱茶、聽首歌。'},
- {q:'看見，就是改變的開始。',s:'薩提爾練習心法',p:'睡前回顧今天，寫下一個你「看見」自己的時刻。'},
- {q:'我可以不同意你，同時依然愛你。',s:'薩提爾練習心法',p:'練習說：「我的想法不一樣，但我在乎你。」'},
- {q:'欣賞自己，是給生命力最好的養分。',s:'薩提爾練習心法',p:'寫下今天欣賞自己的三件事，再小都算。'},
- {q:'父母的每一句話、每一個表情與動作，都在告訴孩子：你有多少價值。',s:'維琴尼亞・薩提爾',p:'今天對身邊的孩子或家人，用眼神和微笑說一句「我看見你了」。'},
- {q:'溝通之於關係，就像呼吸之於生命。',s:'維琴尼亞・薩提爾',p:'今天和一位重要的人，好好說十分鐘話，不滑手機。'},
- {q:'不要讓別人有限的看法，來定義你是誰。',s:'維琴尼亞・薩提爾',p:'寫下一個別人給你的標籤，再寫下你自己認同的樣子。'},
- {q:'內在的和平，人與人之間的和平，世界的和平。',s:'維琴尼亞・薩提爾',p:'今天先為自己找一段五分鐘的安靜時光。'},
- {q:'家庭是世界的縮影。懂得療癒家庭，就懂得療癒世界。',s:'維琴尼亞・薩提爾',p:'想一想：你家裡有哪一個習慣，你想溫柔地改變？'},
+ {q:'問題本身不是問題，如何應對問題才是問題。',s:'改寫自 Virginia Satir',p:'今天遇到卡住的事，先問自己：我此刻是用什麼姿態在應對？'},
+ {q:'我們因相似而連結，因差異而成長。',s:'改寫自 Virginia Satir',p:'找一個和你意見不同的人，好奇地問他一個問題。'},
+ {q:'人生不是它應該的樣子，而是它本來的樣子；你如何應對，才會帶來不同。',s:'改寫自 Virginia Satir',p:'把今天的一句「應該」，換成「我可以選擇」。'},
+ {q:'我們無法改變已經發生的事，但可以改變那些事對我們的影響。',s:'改寫自 Virginia Satir',p:'回想一件舊事，寫下它如今帶給你的一份禮物或學習。'},
+ {q:'一天四個擁抱讓人活下去，八個讓人維持，十二個讓人成長。',s:'改寫自 Virginia Satir',p:'今天給一個人擁抱，或給自己一個。'},
+ {q:'我能從別人那裡得到最好的禮物，是被看見、被聽見、被理解、被觸碰。',s:'改寫自 Virginia Satir',p:'今天專心聽一個人說話三分鐘，不打斷、不給建議。'},
+ {q:'我想愛你而不緊抓，欣賞你而不評斷。',s:'改寫自 Virginia Satir',p:'對一位家人說出一句你欣賞他的地方。'},
+ {q:'我就是我。在這世界上，沒有另一個人和我完全一樣。',s:'改寫自 Virginia Satir',p:'寫下三個「我很獨特的地方」。'},
+ {q:'我擁有我自己，因此我可以塑造我自己。',s:'改寫自 Virginia Satir',p:'選一個你想重新學習的回應方式，今天試一次。'},
+ {q:'自我價值，在差異被欣賞、錯誤被包容、溝通開放、規則有彈性的地方茁壯。',s:'改寫自 Virginia Satir',p:'今天對自己的一個小錯誤說：沒關係，我在學。'},
+ {q:'每一個人，都擁有成長與改變所需的內在資源。',s:'參考薩提爾模式信念',p:'回想一次你走過難關的經驗，是什麼資源幫助了你？'},
+ {q:'在當下，每個人都做了他所知道最好的選擇。',s:'參考薩提爾模式信念',p:'想一個讓你生氣的人，猜猜他當時「最好的選擇」背後在保護什麼。'},
+ {q:'應對方式是學來的，所以也可以重新學習。',s:'參考薩提爾模式信念',p:'留意今天自己最常出現的姿態，只要看見就好。'},
+ {q:'改變永遠是可能的。外在也許有限，內在依然可以改變。',s:'參考薩提爾模式信念',p:'寫下一件你無法改變的事，以及你可以改變的一個看法。'},
+ {q:'感受屬於我們自己，它們不分好壞，只是在告訴我們一些事。',s:'參考薩提爾模式精神',p:'為此刻的感受命名，對它說：我看見你了。'},
+ {q:'我們都是同一份生命力的獨特展現。',s:'參考薩提爾模式信念',p:'看著鏡子，對自己說：我是有生命力的。'},
+ {q:'接納過去，會增加我們面對現在的能力。',s:'參考薩提爾模式信念',p:'對過去的自己寫一句：謝謝你撐過來了。'},
+ {q:'父母常重複自己成長時熟悉的模式，即使那些模式已經不合適。',s:'參考薩提爾模式信念',p:'想一個你從家裡學來的規條，問問它現在還適合你嗎？'},
+ {q:'希望，是改變中最重要的元素。',s:'參考薩提爾模式信念',p:'寫下一件你對明天的小小盼望。'},
+ {q:'健康的關係，建立在彼此價值平等之上。',s:'參考薩提爾模式信念',p:'今天的對話裡，留意自己是在上、在下，還是平視對方。'},
+ {q:'治療的目標，是讓人成為自己的抉擇者。',s:'改寫自 Virginia Satir',p:'今天做一個小決定時，提醒自己：這是我選的。'},
+ {q:'看見與聽見此時此地，而不是應該如何、曾經如何或將會如何。',s:'改寫自 Satir 五種自由',p:'停下來一分鐘，說出你此刻看見的三樣東西。'},
+ {q:'說出自己的感受與想法，而不是說出應該說的話。',s:'改寫自 Satir 五種自由',p:'今天找一個安全的人，說一句真心話。'},
+ {q:'感受自己所感受的，而不是應該感受的。',s:'改寫自 Satir 五種自由',p:'允許自己今天有一份「不應該」的感受。'},
+ {q:'要求自己想要的，而不是總在等待允許。',s:'改寫自 Satir 五種自由',p:'今天向別人清楚地提出一個小請求。'},
+ {q:'為自己的利益冒險，而不是只選擇安全、不搖船。',s:'改寫自 Satir 五種自由',p:'做一件讓你有點緊張、但對你有益的小事。'},
+ {q:'一致，就是同時照顧自己、他人與情境。',s:'參考薩提爾模式精神',p:'今天說話前先問：我照顧到自己了嗎？也照顧到對方了嗎？'},
+ {q:'先安頓自己，才能真正陪伴別人。',s:'冰山練習心法',p:'今天開口回應前，先做三次深呼吸。'},
+ {q:'好奇，是走進另一座冰山的鑰匙。',s:'冰山練習心法',p:'把一句「你為什麼又這樣」換成「發生了什麼事？」'},
+ {q:'感受的感受，往往比感受本身更沉重。',s:'冰山練習心法',p:'問自己：我對自己的這份情緒，又有什麼感受？'},
+ {q:'不是「我應該」，而是「我可以選擇」。',s:'冰山練習心法',p:'把一條「我必須」的規條，改寫成三個「我可以」。'},
+ {q:'每個人都渴望被愛、被接納、被肯定，你也是。',s:'冰山練習心法',p:'今天你最渴望的是什麼？你能先給自己一點嗎？'},
+ {q:'當渴望被滿足，人就會長出力量。',s:'冰山練習心法',p:'找一件小事滋養自己：散步、喝杯熱茶、聽首歌。'},
+ {q:'看見，就是改變的開始。',s:'冰山練習心法',p:'睡前回顧今天，寫下一個你「看見」自己的時刻。'},
+ {q:'我可以不同意你，同時依然愛你。',s:'冰山練習心法',p:'練習說：「我的想法不一樣，但我在乎你。」'},
+ {q:'欣賞自己，是給生命力最好的養分。',s:'冰山練習心法',p:'寫下今天欣賞自己的三件事，再小都算。'},
+ {q:'父母的每一句話、每一個表情與動作，都在告訴孩子：你有多少價值。',s:'改寫自 Virginia Satir',p:'今天對身邊的孩子或家人，用眼神和微笑說一句「我看見你了」。'},
+ {q:'溝通之於關係，就像呼吸之於生命。',s:'改寫自 Virginia Satir',p:'今天和一位重要的人，好好說十分鐘話，不滑手機。'},
+ {q:'不要讓別人有限的看法，來定義你是誰。',s:'改寫自 Virginia Satir',p:'寫下一個別人給你的標籤，再寫下你自己認同的樣子。'},
+ {q:'內在的和平，人與人之間的和平，世界的和平。',s:'改寫自 Virginia Satir',p:'今天先為自己找一段五分鐘的安靜時光。'},
+ {q:'家庭是世界的縮影。懂得療癒家庭，就懂得療癒世界。',s:'改寫自 Virginia Satir',p:'想一想：你家裡有哪一個習慣，你想溫柔地改變？'},
  {q:'你本來就有光。',s:'Lumi 小光',p:'對鏡子裡的自己微笑，說：我看見你的光。'},
  {q:'無論此刻的你是什麼模樣，都值得被溫柔擁抱。',s:'Momo 莫莫',p:'給自己一個擁抱，雙手輕拍肩膀十下。'},
  {q:'帶著好奇，而不是批判，去閱讀自己的生命故事。',s:'Nono 諾諾',p:'回想今天一個讓你皺眉的瞬間，好奇地問自己：那時發生了什麼？'},
  {q:'不管走得多慢，我都願意陪你走出屬於自己的路。',s:'Coco 可可',p:'今天朝想做的事，跨出一小步就好。'},
- {q:'我們可以為自己的生命負責，也可以為自己做新的選擇。',s:'薩提爾模式信念',p:'寫下一個你今天想做的新選擇。'},
- {q:'每一個行為背後，都有一份想照顧自己的心意。',s:'薩提爾練習心法',p:'想一個讓你困擾的行為，猜猜它想保護的是什麼。'},
- {q:'生氣的底下，常常藏著受傷與害怕。',s:'薩提爾練習心法',p:'下次生氣時，問自己：我是不是也有點受傷？'},
- {q:'指責的人渴望被重視，討好的人渴望被接納。',s:'薩提爾練習心法',p:'今天留意一個人的姿態，猜猜他水面下的渴望。'},
- {q:'說「我感到」，比說「你總是」更容易被聽見。',s:'薩提爾練習心法',p:'把一句「你總是……」改寫成「我感到……」。'},
- {q:'慢下來，才聽得見自己的心。',s:'薩提爾練習心法',p:'今天吃一餐飯時，放下手機，慢慢地吃。'},
- {q:'允許自己不完美，是愛自己的開始。',s:'薩提爾練習心法',p:'原諒自己今天的一個小失誤，對自己說：沒關係。'},
- {q:'我不需要別人的同意，才能肯定自己。',s:'薩提爾練習心法',p:'寫下一件你做得不錯、但沒人看見的事。'},
- {q:'期待落空時，先問自己：我真正渴望的是什麼？',s:'薩提爾練習心法',p:'回想最近一次失望，找出底下的渴望。'},
- {q:'與過去和解，是讓自己不再被過去決定。',s:'薩提爾練習心法',p:'寫一封不寄出的信，給過去的某一段經歷。'},
- {q:'照顧好自己，才有力量照顧別人。',s:'薩提爾練習心法',p:'今天為自己做一件小小的照顧：早點睡、喝杯溫水。'},
- {q:'你的感受很重要，別人的感受也很重要。',s:'薩提爾練習心法',p:'對話時，同時問問自己和對方：你現在感覺怎樣？'},
- {q:'溫柔而清楚地說「不」，也是一種一致。',s:'薩提爾練習心法',p:'今天練習拒絕一件你其實不想做的小事。'},
- {q:'身體記得我們的情緒，聽聽它想說什麼。',s:'薩提爾練習心法',p:'閉上眼，從頭到腳掃描身體，哪裡最緊？對它深呼吸。'},
- {q:'每一次覺察，都是一次重新選擇的機會。',s:'薩提爾練習心法',p:'睡前寫下：今天哪一刻，我選擇了不一樣的回應？'}];
+ {q:'我們可以為自己的生命負責，也可以為自己做新的選擇。',s:'參考薩提爾模式信念',p:'寫下一個你今天想做的新選擇。'},
+ {q:'每一個行為背後，都有一份想照顧自己的心意。',s:'冰山練習心法',p:'想一個讓你困擾的行為，猜猜它想保護的是什麼。'},
+ {q:'生氣的底下，常常藏著受傷與害怕。',s:'冰山練習心法',p:'下次生氣時，問自己：我是不是也有點受傷？'},
+ {q:'指責的人渴望被重視，討好的人渴望被接納。',s:'冰山練習心法',p:'今天留意一個人的姿態，猜猜他水面下的渴望。'},
+ {q:'說「我感到」，比說「你總是」更容易被聽見。',s:'冰山練習心法',p:'把一句「你總是……」改寫成「我感到……」。'},
+ {q:'慢下來，才聽得見自己的心。',s:'冰山練習心法',p:'今天吃一餐飯時，放下手機，慢慢地吃。'},
+ {q:'允許自己不完美，是愛自己的開始。',s:'冰山練習心法',p:'原諒自己今天的一個小失誤，對自己說：沒關係。'},
+ {q:'我不需要別人的同意，才能肯定自己。',s:'冰山練習心法',p:'寫下一件你做得不錯、但沒人看見的事。'},
+ {q:'期待落空時，先問自己：我真正渴望的是什麼？',s:'冰山練習心法',p:'回想最近一次失望，找出底下的渴望。'},
+ {q:'與過去和解，是讓自己不再被過去決定。',s:'冰山練習心法',p:'寫一封不寄出的信，給過去的某一段經歷。'},
+ {q:'照顧好自己，才有力量照顧別人。',s:'冰山練習心法',p:'今天為自己做一件小小的照顧：早點睡、喝杯溫水。'},
+ {q:'你的感受很重要，別人的感受也很重要。',s:'冰山練習心法',p:'對話時，同時問問自己和對方：你現在感覺怎樣？'},
+ {q:'溫柔而清楚地說「不」，也是一種一致。',s:'冰山練習心法',p:'今天練習拒絕一件你其實不想做的小事。'},
+ {q:'身體記得我們的情緒，聽聽它想說什麼。',s:'冰山練習心法',p:'閉上眼，從頭到腳掃描身體，哪裡最緊？對它深呼吸。'},
+ {q:'每一次覺察，都是一次重新選擇的機會。',s:'冰山練習心法',p:'睡前寫下：今天哪一刻，我選擇了不一樣的回應？'}];
 
 const MOODS = [
  {k:'平靜',c:'#7fbfe0'},{k:'開心',c:'#f2b632'},{k:'感恩',c:'#ff9b82'},{k:'疲憊',c:'#9aa7b3'},
@@ -384,7 +384,7 @@ const DIARY = {
   '在這件事裡，你期待自己或別人怎麼做？',
   '如果那份期待被滿足了，你會感受到什麼？被愛、被接納、被認可，還是其他？',
   '最後，試著對自己說一句欣賞或溫柔的話。']},
- temp:{n:'溫度計',d:'薩提爾的溫度讀取，五個面向整理今天。',q:[
+ temp:{n:'溫度計',d:'參考薩提爾模式的「溫度讀取」，用五個面向整理今天。',q:[
   '欣賞與感謝：今天你想欣賞誰？也可以是你自己。',
   '擔心與困惑：有什麼讓你擔心，或還沒想通的？',
   '抱怨與可能的方法：有什麼讓你不舒服？你覺得可以怎麼改善？',
@@ -450,7 +450,22 @@ const ban=(img,inner)=>`<section class="ban" style="background-image:url(${img})
 const WM='<div class="wm"><img src="icons/her-aurora.png" alt="">Her Aurora</div>';
 
 /* ============ 路由 ============ */
-const TITLES={today:'薩提爾冰山練習',practice:'走冰山',diary:'心情日記',learn:'認識冰山',me:'我的練習',walk:'走冰山',setup:'設定情境',result:'我的冰山'};
+const TITLES={today:'冰山練習',about:'關於',practice:'走冰山',diary:'心情日記',learn:'認識冰山',me:'我的練習',walk:'走冰山',setup:'設定情境',result:'我的冰山'};
+const DISCLAIMER="本 App 由 Her Aurora 獨立製作，與 Virginia Satir 的家屬、Virginia Satir Global Network、任何薩提爾相關的協會、機構、出版社或講師（包括書中提到的作者與老師）都沒有關聯，也沒有經過他們的授權、認證或背書。文中提到「薩提爾」「Satir」，只是用來說明練習參考的理論來源。";
+const MIT="Capacitor Core、Capacitor iOS：Copyright (c) 2017-present Drifty Co.\nCapacitor App、Capacitor Local Notifications：Copyright 2020-present Ionic\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.";
+function aboutView(){
+ const oss=[['Capacitor Core','@capacitor/core','MIT'],['Capacitor iOS','@capacitor/ios','MIT'],['Capacitor App','@capacitor/app','MIT'],['Capacitor Local Notifications','@capacitor/local-notifications','MIT'],['Noto Sans TC／Noto Serif TC 字型','Google Fonts','SIL Open Font License 1.1']];
+ return `<div class="wrap"><section class="sec">${ban('img/group.webp','<p>Her Aurora 出品</p><h2>冰山練習</h2>')}
+ <p class="mut">一個陪你一步一步走冰山的練習工具：九種關係情境、每日金句卡、心情對話日記。所有資料只存在你的裝置上。</p></section>
+ <section class="sec"><h2>與任何組織無關</h2><div class="card">${esc(DISCLAIMER)}</div></section>
+ <section class="sec"><h2>不是心理治療</h2><div class="card">本 App 是自我覺察與溝通的練習工具，不能取代專業心理諮商、醫療或工作坊帶領。如果你感到非常痛苦，或有傷害自己的念頭，請撥打 <b>1925</b> 安心專線（24 小時）、<b>1995</b> 生命線、<b>1980</b> 張老師；緊急狀況請撥 <b>119</b> 或 <b>110</b>。</div></section>
+ <section class="sec"><h2>金句說明</h2><div class="card small">標示「改寫自 Virginia Satir」的金句，是依她公開流傳的話意譯、改寫的中文版本，不是逐字引用。標示「參考薩提爾模式」的，是整理該模式常見的理念；「冰山練習心法」與四位角色的陪伴語是本 App 原創。</div></section>
+ <section class="sec"><h2>隱私權</h2><div class="card small">不收集、不上傳、不追蹤，也沒有廣告。<a href="privacy.html">閱讀隱私權政策</a></div></section>
+ <section class="sec"><h2>開源授權</h2><p class="mut small">本 App 使用以下開源軟體與字型，感謝這些作者。</p><div class="list">${oss.map(([a,b,c])=>`<div class="card"><b>${a}</b><div class="mut small">${b}｜${c}</div></div>`).join('')}</div>
+ <details class="card" style="margin-top:10px"><summary><b>MIT License 全文</b>（Capacitor）</summary><pre style="white-space:pre-wrap;font-size:12px;line-height:1.5;margin:10px 0 0">${esc(MIT)}</pre></details>
+ <details class="card" style="margin-top:10px"><summary><b>SIL Open Font License 1.1</b>（Noto 字型）</summary><p class="small">Noto Sans TC 與 Noto Serif TC 由 Google 以 SIL Open Font License 1.1 釋出，Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. 授權全文：<a href="https://openfontlicense.org" target="_blank" rel="noopener">openfontlicense.org</a></p></details></section>
+ <section class="sec"><p class="mut small">角色 Lumi、Momo、Nono、Coco 與介面設計 © Her Aurora。</p><a class="btn" href="#me">回到我的</a></section></div>`;
+}
 function route(){
  let h=(location.hash||'#today').slice(1);
  if(!TITLES[h]) h='today';
@@ -458,11 +473,11 @@ function route(){
  if(h==='setup'&&!setup) h='practice';
  if(h==='result'&&!viewing) h='practice';
  document.body.classList.toggle('walking',h==='walk'||h==='setup'||h==='result');
- document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===h||(h==='walk'||h==='setup'||h==='result')&&a.dataset.t==='practice'));
+ document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===h||h==='about'&&a.dataset.t==='me'||(h==='walk'||h==='setup'||h==='result')&&a.dataset.t==='practice'));
  $('#ttl').textContent=TITLES[h];
  $('#backBtn').hidden=!(h==='walk'||h==='setup'||h==='result');
  const v=$('#view');
- v.innerHTML=({today,practice,diary,learn,me,walk:walkView,setup:setupView,result:resultView})[h]();
+ v.innerHTML=({today,practice,diary,learn,me,about:aboutView,walk:walkView,setup:setupView,result:resultView})[h]();
  if(h!==lastRoute) window.scrollTo(0,0);
  lastRoute=h;
  if(h==='diary'){const c=$('#chatEnd');c&&c.scrollIntoView({block:'end'})}
@@ -654,7 +669,7 @@ function summaryRows(r){
  return {mine:mine.filter(x=>x[2]&&(r.mode!=='other'||x[0]===0)),theirs:theirs.filter(x=>x[2])};
 }
 function sumH(rows){return `<div class="sum">${rows.map(([i,n,t],j)=>`${i>=1&&j>0&&rows[j-1][0]<1?'<div class="wl"></div>':''}<div style="background:${LV[i].c};color:${LV[i].t}"><b>${n}</b><span style="white-space:pre-wrap">${esc(t)}</span></div>`).join('')}</div>`}
-function walkText(r){const s=summaryRows(r),o=r.oname||r.ot;let t=`【薩提爾冰山練習】${r.scN}｜${r.evT}（${fmtD(r.date)}）\n我是${r.me}，對方是${o}\n\n`;
+function walkText(r){const s=summaryRows(r),o=r.oname||r.ot;let t=`【冰山練習】${r.scN}｜${r.evT}（${fmtD(r.date)}）\n我是${r.me}，對方是${o}\n\n`;
  if(s.mine.length)t+='■ 我的冰山\n'+s.mine.map(x=>x[1]+'：'+x[2]).join('\n')+'\n\n';
  if(s.theirs.length)t+='■ '+o+'的冰山（我的猜測）\n'+s.theirs.map(x=>x[1]+'：'+x[2]).join('\n')+'\n\n';
  if(r.d.checkQ)t+='■ 核對句\n'+r.d.checkQ+'\n\n';
@@ -722,8 +737,8 @@ function diaryText(k){const e=S.diary[k];return `【心情日記】${fmtD(k)}　
 
 /* ============ 學習 ============ */
 function learn(){
- return `<div class="wrap"><section class="sec"><h2>薩提爾冰山八層 <small>點一層看說明</small></h2>
- <p class="mut">家族治療大師維琴尼亞・薩提爾（Virginia Satir）把人比喻成一座冰山：我們看得見的行為只是水面上的一小角，水面下還有應對姿態、感受、感受的感受、觀點、期待、渴望，最深處是生命力（薩提爾原稱「自我」）。這裡依張天安老師的講法，把冰山分成八層。「走冰山」就是帶著好奇，一層一層往下探索，再帶著新的看見回到水面。</p>
+ return `<div class="wrap"><section class="sec"><h2>冰山八層 <small>點一層看說明</small></h2>
+ <p class="mut">家族治療師維琴尼亞・薩提爾（Virginia Satir）提出「冰山」的隱喻，把人比喻成一座冰山：我們看得見的行為只是水面上的一小角，水面下還有應對姿態、感受、感受的感受、觀點、期待、渴望，最深處是生命力（薩提爾原文多稱「自我」）。這裡參考台灣常見的八層講法（例如張天安《薩提爾自我療癒之路》一書的整理），把冰山分成八層。「走冰山」就是帶著好奇，一層一層往下探索，再帶著新的看見回到水面。</p>
  <div class="lv">${LV.map((l,i)=>`<button style="background:${l.c};color:${l.t}" data-act="lv" data-i="${i}" aria-expanded="${lvOpen===i}"><b>${l.n}</b><span class="small">${i===0?'水面上':i===7?'最深處':'水面下第 '+i+' 層'}</span></button>${lvOpen===i?`<div class="open" style="background:${l.c};color:${l.t}">${esc(l.d)}<br><br>好奇提問：${QS[l.k].map(esc).join('／')}</div>`:''}${i===0?'<div style="height:3px;background:#fff"></div>':''}`).join('')}</div></section>
  <section class="sec"><h2>陪你走冰山的四位夥伴</h2><div class="crew">${Object.values(CH).map((x,i)=>`<div>${av(Object.keys(CH)[i])}<b>${x.n}</b><span class="who">${x.k}</span><div class="mut small">${esc(x.say)}</div></div>`).join('')}</div><p class="mut small" style="margin-top:10px">走冰山時，Nono 陪你好奇事件與姿態，Lumi 陪你覺察感受與觀點，Momo 陪你接納期待與渴望，Coco 陪你回到生命力，說出一致的話。</p></section>
  <section class="sec"><h2>五種應對姿態</h2><div class="pose">${POSES.map(p=>`<div class="card"><b style="font-family:var(--serif);font-size:18px">${p.k}</b><div class="small">${esc(p.w)}</div><div class="mut small">${esc(p.d)}</div></div>`).join('')}</div></section>
@@ -731,9 +746,9 @@ function learn(){
  ['先安頓自己','深呼吸、感覺身體。自己穩了，才能好奇。'],['從一件小事切入','具體的一句話、一個畫面，比「他總是這樣」更能往下走。'],['只好奇，不急著給建議','多用「什麼」「如何」，少用「為什麼」。'],['承認、允許、接納感受','感受不需要被解決，需要被看見。'],['連結渴望','渴望是共通的。連結上了，生命力就會出來。'],['回到一致','帶著看見回到水面，說出內外一致的話，並向對方核對。']].map(([a,b])=>`<div class="card"><b>${a}</b><div class="mut small">${b}</div></div>`).join('')}</div></section>
  <section class="sec"><h2>規條轉化練習</h2><p class="mut small">把「必須」轉化為「可以」，讓規條變成指引，而不是枷鎖。</p><input type="text" id="ruleTry" placeholder="輸入一條規條，例如：我應該讓每個人都滿意" aria-label="輸入規條"><div id="ruleOut">${ruleLadder('我應該讓每個人都滿意')}</div></section>
  <section class="sec"><h2>一致性表達句型</h2><div class="preview">當我看到＿＿，我感到＿＿，因為我很在意＿＿。我希望＿＿，你願意＿＿嗎？</div></section>
- <section class="sec"><h2>薩提爾的五種自由</h2><div class="list">${QUOTES.filter(x=>x.s.includes('五種自由')).map(x=>`<div class="card">${esc(x.q)}</div>`).join('')}</div></section>
+ <section class="sec"><h2>五種自由 <small>改寫自 Satir</small></h2><div class="list">${QUOTES.filter(x=>x.s.includes('五種自由')).map(x=>`<div class="card">${esc(x.q)}</div>`).join('')}</div></section>
  <section class="sec"><h2>延伸閱讀</h2><div class="list small">${[['新家庭如何塑造人','維琴尼亞・薩提爾'],['薩提爾的家族治療模式','維琴尼亞・薩提爾 等'],['薩提爾自我療癒之路','張天安'],['薩提爾的對話練習','李崇建'],['冰山對話','李崇義']].map(([a,b])=>`<div class="card">《${a}》　<span class="mut">${b}</span></div>`).join('')}</div>
- <p class="mut small" style="margin-top:10px">本 App 依薩提爾模式與台灣薩提爾工作坊常見的冰山練習整理而成，為自我覺察與溝通練習工具，不是心理治療。工作坊的體驗與帶領，仍建議親自參加合格講師的課程。</p></section>
+ <p class="mut small" style="margin-top:10px">延伸閱讀只是推薦書單，本 App 與書籍作者、出版社都沒有合作或授權關係。本 App 是參考薩提爾模式冰山隱喻設計的自我覺察與溝通練習工具，不是心理治療，也不能取代工作坊或專業講師的帶領。<a href="#about">完整聲明</a></p></section>
  <section class="sec"><h2>需要更多支持時</h2><div class="card">如果你感到非常痛苦，或有傷害自己的念頭，請找身邊信任的人，或撥打：<br><b>1925</b> 安心專線（24 小時）　<b>1995</b> 生命線　<b>1980</b> 張老師<br>緊急狀況請撥 <b>119</b> 或 <b>110</b>。</div></section></div>`;
 }
 
@@ -747,7 +762,7 @@ function me(){
  <section class="sec"><h2>收藏的金句</h2>${S.favs.length?`<div class="list">${S.favs.map(i=>`<div class="card"><b style="font-family:var(--serif)">「${esc(QUOTES[i].q)}」</b><div class="mut small">— ${esc(QUOTES[i].s)}</div></div>`).join('')}</div>`:'<p class="mut">在今日頁收藏喜歡的金句。</p>'}</section>
  <section class="sec"><h2>每日金句提醒</h2>${NATIVE?`<div class="card"><div class="row"><div class="grow"><b>每天送一張金句卡給我</b><div class="mut small">通知會直接帶著當天的金句，點開就回到今日頁。</div></div><button class="btn sm ${S.remind.on?'pri':''}" data-act="remind" aria-pressed="${S.remind.on}">${S.remind.on?'已開啟':'開啟'}</button></div>${S.remind.on?`<label class="f" for="f-rtime">提醒時間</label><input type="time" id="f-rtime" value="${esc(S.remind.t)}" style="width:auto;font-size:16px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)">`:''}<p class="mut small" style="margin:10px 0 0">也可以長按主畫面空白處，加入「今日金句」小工具。</p></div>`:`<div class="card"><b>推播與主畫面小工具是 App 版功能</b><div class="mut small">網頁版沒辦法每天主動提醒。安裝 iPhone App 版後，可以設定每天幾點收到金句卡，並把「今日金句」小工具放到主畫面。</div></div>`}</section>
  <section class="sec"><h2>設定</h2><label class="f" for="f-name">怎麼稱呼你</label><input type="text" id="f-name" value="${esc(S.name)}" placeholder="你的名字或暱稱">
- <div class="row" style="margin-top:14px">${installEvt?'<button class="btn pri" data-act="install">安裝到手機</button>':''}<button class="btn" data-act="howinstall">如何安裝 App</button><button class="btn" data-act="export">備份資料</button><button class="btn" data-act="import">還原資料</button><button class="btn ghost" data-act="wipe" style="color:var(--coral-ink)">清除全部資料</button></div>
+ <div class="row" style="margin-top:14px">${installEvt?'<button class="btn pri" data-act="install">安裝到手機</button>':''}<button class="btn" data-act="howinstall">如何安裝 App</button><a class="btn" href="#about">關於與授權</a><button class="btn" data-act="export">備份資料</button><button class="btn" data-act="import">還原資料</button><button class="btn ghost" data-act="wipe" style="color:var(--coral-ink)">清除全部資料</button></div>
  <p class="mut small" style="margin-top:12px">所有練習與日記只存在這台裝置的瀏覽器裡，不會上傳。換手機前請先備份。</p></section></div>`;
 }
 
@@ -770,7 +785,7 @@ function quoteImage(i){
  // Her Aurora 浮水印
  x.globalAlpha=.6;if(BRAND.complete&&BRAND.naturalWidth){x.save();rr(W2-bx-250,by+bh-92,40,40,10);x.clip();x.drawImage(BRAND,W2-bx-250,by+bh-92,40,40);x.restore()}
  x.font='600 30px "Noto Serif TC",serif';x.fillStyle='#0d565d';x.fillText('Her Aurora',W2-bx-200,by+bh-62);x.globalAlpha=1;
- x.fillStyle='#ffffff';x.font='700 38px "Noto Sans TC",sans-serif';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=12;x.fillText('薩提爾冰山練習｜每日金句',bx,H-110);
+ x.fillStyle='#ffffff';x.font='700 38px "Noto Sans TC",sans-serif';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=12;x.fillText('冰山練習｜每日金句',bx,H-110);
  return c.toDataURL('image/png');
 }
 
@@ -784,7 +799,7 @@ document.addEventListener('click',async ev=>{
  case 'fav':{const i=+b.dataset.i,j=S.favs.indexOf(i);j<0?S.favs.push(i):S.favs.splice(j,1);save();route();toast(j<0?'已收藏':'已取消收藏');break}
  case 'qnext':quoteOff++;route();break;
  case 'qprev':quoteOff--;route();break;
- case 'qimg':{const url=quoteImage(+b.dataset.i);openSheet(`<h3>金句圖片</h3><img src="${url}" alt="金句卡圖片" style="width:100%;border-radius:16px"><p class="mut small">手機長按圖片即可儲存或分享。</p><div class="row"><a class="btn pri" href="${url}" download="薩提爾金句.png">下載圖片</a><button class="btn" data-act="close">關閉</button></div>`);break}
+ case 'qimg':{const url=quoteImage(+b.dataset.i);openSheet(`<h3>金句圖片</h3><img src="${url}" alt="金句卡圖片" style="width:100%;border-radius:16px"><p class="mut small">手機長按圖片即可儲存或分享。</p><div class="row"><a class="btn pri" href="${url}" download="冰山練習金句.png">下載圖片</a><button class="btn" data-act="close">關閉</button></div>`);break}
  case 'mood':case 'dmood':{const k=a==='mood'?dkey():(diaryDate||dkey());const e=diaryEntry(k);e.mood=v;e.ts=e.ts||Date.now();save();if(a==='mood'){route();toast('記下了：'+v)}else route();break}
  case 'dmode':{const e=diaryEntry(diaryDate||dkey());e.mode=v;e.qi=0;e.msgs=[];e.done=false;botNext(e);save();route();setTimeout(()=>$('#dIn')?.focus(),50);break}
  case 'dsend':case 'dskip':{const k=diaryDate||dkey(),e=diaryEntry(k),t=($('#dIn')?.value||'').trim();
