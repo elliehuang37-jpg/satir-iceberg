@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>薩提爾冰山練習</title>
-<meta name="claude:search" content="薩提爾冰山練習手機 App：依薩提爾模式一步一步走冰山，從事件、應對姿態、感受、觀點、期待、渴望到自我，最後練習一致性表達。內含親密關係、親子、職場、原生家庭等九種關係情境，可自訂場景、角色與事件；另有每日一張薩提爾金句卡與心情對話日記。深海藍與冰白的冰山插畫風格，可安裝為 PWA 離線使用。">
+<meta name="claude:search" content="薩提爾冰山練習手機 App：依薩提爾模式一步一步走冰山，從事件、應對姿態、感受、觀點、期待、渴望到自我，最後練習一致性表達。內含親密關係、親子、職場、原生家庭等九種關係情境，可自訂場景、角色與事件；另有 60 張每日薩提爾金句卡與心情對話日記。極光夜空下的發光冰山，由萌芽、兔子、貓頭鷹、柴犬四位毛絨角色陪伴，可安裝為 PWA 離線使用。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d3b66">
+<meta name="theme-color" content="#041d2b">
 <meta name="description" content="用薩提爾冰山一步一步看見自己、好奇對方：九種關係情境練習、每日金句卡、心情對話日記。資料只存在你的裝置。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
@@ -15,14 +15,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#061a2d);--ink:light-dark(#10263b,#e8f1f8);--mut:light-dark(#4f6578,#9fb5c8);
---sea:#0d3b66;--sea2:light-dark(#145a8a,#7fbfe0);--deep:light-dark(#082a4a,#03101d);
---ice:light-dark(#eaf5fb,#0d2a44);--line:light-dark(#d5e4ee,#1e3c58);--card:light-dark(#ffffff,#0b2338);
---coral:#ff6b4a;--coral-ink:light-dark(#c2401f,#ff9b82);
---l1:#cfe9f5;--l2:#a9d6ec;--l3:#7fbfe0;--l4:#529fcd;--l5:#357fb6;--l6:#1f5f96;--l7:#123f6e;
+/* 極光夜空：一套配色，亮暗主題相同 */
+:root{color-scheme:dark;
+--bg:#06283a;--ink:#eafaf4;--mut:#a9cdc6;
+--sea:#041d2b;--sea2:#7ff5cc;--deep:#041d2b;
+--ice:#0d4152;--line:#21606a;--card:#0a3445;
+--coral:#f5b83d;--coral-ink:#ffcf73;--on-coral:#2a1d00;
+--glow:#3ff0b0;--teal:#1f9c90;
+--l1:#c9fbea;--l2:#98f0d4;--l3:#62dcc0;--l4:#2fbaa3;--l5:#1d968b;--l6:#147473;--l7:#0d565d;
 --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -48,8 +49,8 @@ body.walking .tabs{display:none}
 .sec>h2{display:flex;align-items:baseline;gap:8px}
 .sec>h2 small{font:500 14px var(--sans);color:var(--mut)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--sea2);background:transparent;color:var(--sea2);font-weight:700}
-.btn.pri{background:var(--coral);border-color:var(--coral);color:#fff}
-.btn.dk{background:var(--sea);border-color:var(--sea);color:#fff}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:var(--on-coral)}
+.btn.dk{background:var(--teal);border-color:var(--teal);color:#fff}
 .btn.sm{min-height:38px;padding:0 14px;font-size:14px}
 .btn.ghost{border-color:transparent}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -58,26 +59,48 @@ body.walking .tabs{display:none}
 .mut{color:var(--mut)}.small{font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:15px}
-.chip.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.chip.on{background:var(--l3);border-color:var(--l3);color:#04202b;font-weight:700}
 .chip.c{border-color:var(--coral)}
 label.f{display:block;font-weight:700;margin:14px 0 6px}
 textarea,input[type=text],select{width:100%;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);resize:vertical}
 textarea{min-height:92px}
 input[type=range]{width:100%;accent-color:var(--coral);height:36px}
 /* 今日 */
-.hero{position:relative;background:linear-gradient(#0d3b66 0 52%,#082a4a 52%);color:#fff;overflow:hidden}
-.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
-.hero .wrap{position:relative;padding-top:18px;padding-bottom:22px}
-.hello{font-size:15px;opacity:.9;margin-bottom:10px}
-.qcard{background:rgba(255,255,255,.96);color:#10263b;border-radius:22px;padding:22px 20px 16px;box-shadow:0 18px 40px rgba(0,0,0,.28);max-width:520px}
-.qcard .d{font-size:13px;color:#4f6578;display:flex;justify-content:space-between}
+.hero{position:relative;background:#0b3f55;color:#fff;overflow:hidden}
+.hero .art{position:absolute;inset:0}
+.hero .art img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.hero .wrap{position:relative;padding-top:14px;padding-bottom:24px}
+.hello,.qcard{position:relative}
+.hello{font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.qcard{background:rgba(250,255,252,.94);color:#0c3340;border-radius:24px;padding:22px 20px 14px;box-shadow:0 0 0 1px rgba(127,245,204,.5),0 18px 50px rgba(0,30,40,.45),0 0 60px rgba(63,240,176,.25);max-width:520px;margin-top:min(66vw,300px)}
+.qcard .d{font-size:13px;color:#3f6a6a;display:flex;justify-content:space-between}
 .qcard blockquote{margin:12px 0 10px;font:800 clamp(21px,5.6vw,27px)/1.45 var(--serif)}
-.qcard .s{font-size:14px;color:#4f6578}
-.qcard .p{margin-top:12px;padding-top:12px;border-top:1px dashed #c6d8e4;font-size:15px}
-.qcard .p b{color:#c2401f}
+.qcard .s{font-size:14px;color:#3f6a6a}
+.qcard .p{margin-top:12px;padding-top:12px;border-top:1px dashed #9fd9c8;font-size:15px}
+.qcard .p b{color:#a86a00}
 .qcard .row{margin-top:12px}
-.qcard .btn{border-color:#145a8a;color:#145a8a}
-.qcard .btn.pri{color:#fff;border-color:var(--coral)}
+.qcard .btn{border-color:#1d968b;color:#0d6b64}
+.qcard .btn.pri{color:var(--on-coral);border-color:var(--coral)}
+.wm{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:12px;font:600 13px var(--serif);letter-spacing:.02em;color:#0d565d;opacity:.55}
+.wm img{width:20px;height:20px;border-radius:6px}
+@media (min-width:760px){.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center;padding-top:28px;padding-bottom:28px}
+ .hero .art{position:static;grid-row:1/3;border-radius:28px;overflow:hidden;aspect-ratio:941/1300;box-shadow:0 0 50px rgba(63,240,176,.25)}
+ .hero{background:radial-gradient(ellipse at 30% 0,#1d7a72,#06283a 70%)}
+ .qcard{margin-top:0}}
+/* 角色橫幅 */
+.ban{position:relative;background:#0b3f55 center 19%/cover no-repeat;min-height:clamp(230px,46vw,330px);display:flex;align-items:flex-end;color:#fff}
+.ban::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(4,29,43,.92))}
+.ban .wrap{position:relative;z-index:1;width:100%;padding-bottom:12px}
+.ban h2{color:#fff;margin:0;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.ban p{margin:2px 0 0;font-size:14px;opacity:.92}
+@media (min-width:760px){.ban{background-size:760px auto;background-color:#0d4a5a}}
+.guide{display:flex;gap:12px;align-items:flex-start}
+.av{display:block;flex:none;width:56px;height:56px;border-radius:50%;background:#0b3f55 50% 21%/260% auto no-repeat;box-shadow:0 0 0 2px var(--glow),0 0 16px rgba(63,240,176,.45)}
+.who{font-size:13px;color:var(--sea2);font-weight:700}
+.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.crew>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.crew .av{width:84px;height:84px;margin:4px auto 8px}
+.crew b{display:block;font-family:var(--serif)}
 .moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .mood{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font-size:14px;min-height:64px}
 .mood i{width:22px;height:22px;border-radius:50%;display:block}
@@ -110,7 +133,8 @@ input[type=range]{width:100%;accent-color:var(--coral);height:36px}
 .berg svg{flex:none;width:92px;height:96px}
 .berg h2{color:#fff;margin:0}
 .berg p{margin:2px 0 0;font-size:14px;opacity:.85}
-.prog{height:4px;background:rgba(255,255,255,.18)}
+.prog{height:4px;background:rgba(127,245,204,.18)}
+.mini svg{width:62px;height:64px;display:block;border-radius:10px;box-shadow:0 0 0 1px rgba(127,245,204,.4)}
 .prog i{display:block;height:100%;background:var(--coral);transition:width .3s}
 .ask{background:var(--ice);border-radius:18px;padding:14px 16px;margin:16px 0 4px}
 .ask .q{font:600 19px/1.5 var(--serif)}
@@ -125,11 +149,11 @@ input[type=range]{width:100%;accent-color:var(--coral);height:36px}
 .ladder{display:grid;gap:6px;margin-top:8px}
 .ladder div{padding:10px 12px;border-radius:12px;background:var(--ice)}
 .ladder div:nth-child(1){opacity:.7;text-decoration:line-through}
-.ladder div:nth-child(3){background:var(--sea);color:#fff}
+.ladder div:nth-child(3){background:var(--l5);color:#fff}
 .foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:20px;z-index:5}
 .foot .wrap{display:flex;gap:8px}
 .foot .btn{flex:1}
-.preview{background:var(--sea);color:#fff;border-radius:18px;padding:16px;font:600 18px/1.6 var(--serif);margin-top:12px}
+.preview{background:linear-gradient(135deg,#147473,#0d4a5a);box-shadow:inset 0 0 0 1px rgba(127,245,204,.35);color:#fff;border-radius:18px;padding:16px;font:600 18px/1.6 var(--serif);margin-top:12px}
 /* 結果 */
 .sum{display:grid;gap:0;border-radius:20px;overflow:hidden;margin-top:12px}
 .sum>div{padding:12px 16px;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
@@ -139,7 +163,7 @@ input[type=range]{width:100%;accent-color:var(--coral);height:36px}
 .chat{display:flex;flex-direction:column;gap:10px;margin:14px 0}
 .msg{max-width:86%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;word-break:break-word}
 .msg.bot{background:var(--ice);border-bottom-left-radius:4px;align-self:flex-start}
-.msg.me{background:var(--sea);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg.me{background:var(--teal);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
 .compose{display:flex;gap:8px;align-items:flex-end}
 .compose textarea{min-height:52px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:13px}
@@ -187,9 +211,9 @@ summary{font-weight:700;cursor:pointer;min-height:28px}
 {
 /* ============ 資料 ============ */
 const LV = [
- {k:'event',n:'行為／事件',c:'var(--l1)',t:'#10263b',d:'水面上看得見的部分：發生了什麼、誰說了什麼、做了什麼。像攝影機一樣描述，不加評論。'},
- {k:'coping',n:'應對姿態',c:'var(--l2)',t:'#10263b',d:'壓力下自動化的反應方式：指責、討好、超理智、打岔，或一致。姿態是學來的，所以也能重新選擇。'},
- {k:'feeling',n:'感受',c:'var(--l3)',t:'#10263b',d:'喜悅、生氣、難過、害怕、委屈……感受沒有對錯。還有「感受的感受」：我對自己有這份感受，又有什麼感受。'},
+ {k:'event',n:'行為／事件',c:'var(--l1)',t:'#04202b',d:'水面上看得見的部分：發生了什麼、誰說了什麼、做了什麼。像攝影機一樣描述，不加評論。'},
+ {k:'coping',n:'應對姿態',c:'var(--l2)',t:'#04202b',d:'壓力下自動化的反應方式：指責、討好、超理智、打岔，或一致。姿態是學來的，所以也能重新選擇。'},
+ {k:'feeling',n:'感受',c:'var(--l3)',t:'#04202b',d:'喜悅、生氣、難過、害怕、委屈……感受沒有對錯。還有「感受的感受」：我對自己有這份感受，又有什麼感受。'},
  {k:'perception',n:'觀點',c:'var(--l4)',t:'#fff',d:'想法、信念、解讀、價值觀與「應該」的規條。同一件事，不同的觀點會帶來不同的感受。'},
  {k:'expectation',n:'期待',c:'var(--l5)',t:'#fff',d:'對自己的期待、對他人的期待、以及以為他人對我的期待。未被滿足的期待，常常是情緒的來源。'},
  {k:'yearning',n:'渴望',c:'var(--l6)',t:'#fff',d:'人類共通的需求：被愛、被接納、被認可、有價值、安全、自由、意義。渴望人人都有，連結渴望就能長出力量。'},
@@ -319,7 +343,31 @@ const QUOTES = [
  {q:'當渴望被滿足，人就會長出力量。',s:'薩提爾練習心法',p:'找一件小事滋養自己：散步、喝杯熱茶、聽首歌。'},
  {q:'看見，就是改變的開始。',s:'薩提爾練習心法',p:'睡前回顧今天，寫下一個你「看見」自己的時刻。'},
  {q:'我可以不同意你，同時依然愛你。',s:'薩提爾練習心法',p:'練習說：「我的想法不一樣，但我在乎你。」'},
- {q:'欣賞自己，是給生命力最好的養分。',s:'薩提爾練習心法',p:'寫下今天欣賞自己的三件事，再小都算。'}];
+ {q:'欣賞自己，是給生命力最好的養分。',s:'薩提爾練習心法',p:'寫下今天欣賞自己的三件事，再小都算。'},
+ {q:'父母的每一句話、每一個表情與動作，都在告訴孩子：你有多少價值。',s:'維琴尼亞・薩提爾',p:'今天對身邊的孩子或家人，用眼神和微笑說一句「我看見你了」。'},
+ {q:'溝通之於關係，就像呼吸之於生命。',s:'維琴尼亞・薩提爾',p:'今天和一位重要的人，好好說十分鐘話，不滑手機。'},
+ {q:'不要讓別人有限的看法，來定義你是誰。',s:'維琴尼亞・薩提爾',p:'寫下一個別人給你的標籤，再寫下你自己認同的樣子。'},
+ {q:'內在的和平，人與人之間的和平，世界的和平。',s:'維琴尼亞・薩提爾',p:'今天先為自己找一段五分鐘的安靜時光。'},
+ {q:'家庭是世界的縮影。懂得療癒家庭，就懂得療癒世界。',s:'維琴尼亞・薩提爾',p:'想一想：你家裡有哪一個習慣，你想溫柔地改變？'},
+ {q:'你本來就有光。',s:'Lumi 小光',p:'對鏡子裡的自己微笑，說：我看見你的光。'},
+ {q:'無論此刻的你是什麼模樣，都值得被溫柔擁抱。',s:'Momo 莫莫',p:'給自己一個擁抱，雙手輕拍肩膀十下。'},
+ {q:'帶著好奇，而不是批判，去閱讀自己的生命故事。',s:'Nono 諾諾',p:'回想今天一個讓你皺眉的瞬間，好奇地問自己：那時發生了什麼？'},
+ {q:'不管走得多慢，我都願意陪你走出屬於自己的路。',s:'Coco 可可',p:'今天朝想做的事，跨出一小步就好。'},
+ {q:'我們可以為自己的生命負責，也可以為自己做新的選擇。',s:'薩提爾模式信念',p:'寫下一個你今天想做的新選擇。'},
+ {q:'每一個行為背後，都有一份想照顧自己的心意。',s:'薩提爾練習心法',p:'想一個讓你困擾的行為，猜猜它想保護的是什麼。'},
+ {q:'生氣的底下，常常藏著受傷與害怕。',s:'薩提爾練習心法',p:'下次生氣時，問自己：我是不是也有點受傷？'},
+ {q:'指責的人渴望被重視，討好的人渴望被接納。',s:'薩提爾練習心法',p:'今天留意一個人的姿態，猜猜他水面下的渴望。'},
+ {q:'說「我感到」，比說「你總是」更容易被聽見。',s:'薩提爾練習心法',p:'把一句「你總是……」改寫成「我感到……」。'},
+ {q:'慢下來，才聽得見自己的心。',s:'薩提爾練習心法',p:'今天吃一餐飯時，放下手機，慢慢地吃。'},
+ {q:'允許自己不完美，是愛自己的開始。',s:'薩提爾練習心法',p:'原諒自己今天的一個小失誤，對自己說：沒關係。'},
+ {q:'我不需要別人的同意，才能肯定自己。',s:'薩提爾練習心法',p:'寫下一件你做得不錯、但沒人看見的事。'},
+ {q:'期待落空時，先問自己：我真正渴望的是什麼？',s:'薩提爾練習心法',p:'回想最近一次失望，找出底下的渴望。'},
+ {q:'與過去和解，是讓自己不再被過去決定。',s:'薩提爾練習心法',p:'寫一封不寄出的信，給過去的某一段經歷。'},
+ {q:'照顧好自己，才有力量照顧別人。',s:'薩提爾練習心法',p:'今天為自己做一件小小的照顧：早點睡、喝杯溫水。'},
+ {q:'你的感受很重要，別人的感受也很重要。',s:'薩提爾練習心法',p:'對話時，同時問問自己和對方：你現在感覺怎樣？'},
+ {q:'溫柔而清楚地說「不」，也是一種一致。',s:'薩提爾練習心法',p:'今天練習拒絕一件你其實不想做的小事。'},
+ {q:'身體記得我們的情緒，聽聽它想說什麼。',s:'薩提爾練習心法',p:'閉上眼，從頭到腳掃描身體，哪裡最緊？對它深呼吸。'},
+ {q:'每一次覺察，都是一次重新選擇的機會。',s:'薩提爾練習心法',p:'睡前寫下：今天哪一刻，我選擇了不一樣的回應？'}];
 
 const MOODS = [
  {k:'平靜',c:'#7fbfe0'},{k:'開心',c:'#f2b632'},{k:'感恩',c:'#ff9b82'},{k:'疲憊',c:'#9aa7b3'},
@@ -377,27 +425,24 @@ function bergSVG(active,done){
  const bands=[[8,30],[30,40],[40,50],[50,60],[60,70],[70,80],[80,92]];
  const xs=y=>{const w=y<30?(y-8)/22*14:14+(y-30)/30*28-(y>70?(y-70)/22*30:0);return [50-w,50+w]};
  let s='<svg viewBox="0 0 100 96" aria-hidden="true">';
- s+='<rect x="0" y="0" width="100" height="30" fill="#0d3b66"/><rect x="0" y="30" width="100" height="66" fill="#082a4a"/>';
+ s+='<rect x="0" y="0" width="100" height="30" fill="#0b3f55"/><rect x="0" y="30" width="100" height="66" fill="#06283a"/>';
  bands.forEach(([a,b],i)=>{const [a1,a2]=xs(a),[b1,b2]=xs(b);
   const on=i===active, ok=done&&done.includes(i);
-  const fill=on?'#ff6b4a':ok?'#cfe9f5':'rgba(207,233,245,.28)';
-  s+=`<path d="M${a1} ${a}L${a2} ${a}L${b2} ${b}L${b1} ${b}Z" fill="${fill}" stroke="#082a4a" stroke-width=".6"/>`});
+  const fill=on?'#f5b83d':ok?'#62dcc0':'rgba(127,245,204,.22)';
+  s+=`<path d="M${a1} ${a}L${a2} ${a}L${b2} ${b}L${b1} ${b}Z" fill="${fill}" stroke="#06283a" stroke-width=".6"/>`});
  s+='<line x1="0" y1="30" x2="100" y2="30" stroke="#cfe9f5" stroke-width="1"/></svg>';
  return s;
 }
-function heroScene(){
- return `<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
- <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3b66"/><stop offset="1" stop-color="#1f5f96"/></linearGradient>
- <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#145a8a"/><stop offset="1" stop-color="#061a2d"/></linearGradient>
- <linearGradient id="ice" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe9f5"/></linearGradient>
- <linearGradient id="under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fbfe0" stop-opacity=".55"/><stop offset="1" stop-color="#123f6e" stop-opacity=".25"/></linearGradient></defs>
- <rect width="400" height="156" fill="url(#sky)"/><circle cx="330" cy="60" r="22" fill="#ff6b4a"/><circle cx="330" cy="60" r="36" fill="#ff6b4a" opacity=".15"/>
- <rect y="156" width="400" height="144" fill="url(#sea)"/>
- <path d="M300 156 L322 118 L334 128 L348 104 L372 156Z" fill="url(#ice)"/><path d="M348 104 L372 156 L352 156Z" fill="#a9d6ec"/>
- <path d="M300 156 L372 156 L398 200 L386 262 L340 294 L292 270 L268 214Z" fill="url(#under)"/>
- <path d="M0 156 H400" stroke="#cfe9f5" stroke-width="1.5" opacity=".8"/>
- <path d="M20 170 q20 -6 40 0 M90 186 q20 -6 40 0 M200 176 q16 -5 32 0" stroke="#cfe9f5" stroke-width="1" fill="none" opacity=".4"/></svg>`;
-}
+/* ============ 四位陪伴角色（Her Aurora） ============ */
+const CH={
+ lumi:{n:'Lumi 小光',k:'覺察',img:'img/lumi.webp',say:'你本來就有光。'},
+ momo:{n:'Momo 莫莫',k:'接納',img:'img/momo.webp',say:'無論此刻的你是什麼模樣，都值得被溫柔擁抱。'},
+ nono:{n:'Nono 諾諾',k:'好奇與理解',img:'img/nono.webp',say:'帶著好奇，而不是批判，去閱讀自己的生命故事。'},
+ coco:{n:'Coco 可可',k:'生命力與勇氣',img:'img/coco.webp',say:'不管走得多慢，我都願意陪你走出屬於自己的路。'}};
+const STEP_CH={event:'nono',coping:'nono',feeling:'lumi',perception:'lumi',expectation:'momo',yearning:'momo',self:'coco',back:'coco',o_coping:'nono',o_feeling:'nono',o_perception:'nono',o_expect:'nono',o_yearn:'nono',check:'nono'};
+const av=c=>`<span class="av" style="background-image:url(${CH[c].img})" role="img" aria-label="${CH[c].n}"></span>`;
+const ban=(img,inner)=>`<section class="ban" style="background-image:url(${img})"><div class="wrap">${inner}</div></section>`;
+const WM='<div class="wm"><img src="icons/her-aurora.png" alt="">Her Aurora</div>';
 
 /* ============ 路由 ============ */
 const TITLES={today:'薩提爾冰山練習',practice:'走冰山',diary:'心情日記',learn:'認識冰山',me:'我的練習',walk:'走冰山',setup:'設定情境',result:'我的冰山'};
@@ -426,14 +471,14 @@ function quoteCard(i,dateLbl){
  return `<div class="qcard"><div class="d"><span>${esc(dateLbl)}</span><span>${i+1} / ${QUOTES.length}</span></div>
  <blockquote>「${esc(q.q)}」</blockquote><div class="s">— ${esc(q.s)}</div>
  <div class="p"><b>今日小練習</b>　${esc(q.p)}</div>
- <div class="row"><button class="btn sm ${fav?'pri':''}" data-act="fav" data-i="${i}">${fav?'已收藏':'收藏'}</button><button class="btn sm" data-act="qprev" aria-label="上一張">上一張</button><button class="btn sm" data-act="qnext">下一張</button><button class="btn sm" data-act="qimg" data-i="${i}">存成圖片</button></div></div>`;
+ <div class="row"><button class="btn sm ${fav?'pri':''}" data-act="fav" data-i="${i}">${fav?'已收藏':'收藏'}</button><button class="btn sm" data-act="qprev" aria-label="上一張">上一張</button><button class="btn sm" data-act="qnext">下一張</button><button class="btn sm" data-act="qimg" data-i="${i}">存成圖片</button></div>${WM}</div>`;
 }
 function streak(){let n=0,d=new Date();const has=k=>S.diary[k]?.mood||S.walks.some(w=>w.date===k);if(!has(dkey(d)))d.setDate(d.getDate()-1);while(has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
 function today(){
  const k=dkey(),e=S.diary[k]||{},qi=todayQuote(quoteOff);
  const h=new Date().getHours(),hi=h<11?'早安':h<18?'午安':'晚安';
  const lbl=quoteOff?'瀏覽中的金句':'今天的金句　'+fmtD(k);
- return `<section class="hero">${heroScene()}<div class="wrap"><div class="hello">${hi}${S.name?'，'+esc(S.name):''}。先深呼吸一下，看看今天的自己。</div>${quoteCard(qi,lbl)}</div></section>
+ return `<section class="hero"><div class="wrap"><div class="art"><img src="img/group.webp" alt="Lumi、Momo、Nono、Coco 四位夥伴坐在極光下的冰山上，水面下是發著光的冰山層次"></div><div class="hello">${hi}${S.name?'，'+esc(S.name):''}。先深呼吸一下，看看今天的自己。</div>${quoteCard(qi,lbl)}</div></section>
  <div class="wrap">
  <section class="sec"><h2>此刻的心情 <small>${e.mood?'已記錄，點日記繼續對話':'點一下就好'}</small></h2>
  <div class="moods">${MOODS.map(m=>`<button class="mood ${e.mood===m.k?'on':''}" data-act="mood" data-v="${m.k}"><i style="background:${m.c}"></i>${m.k}</button>`).join('')}</div>
@@ -450,7 +495,7 @@ function scCard(s){return `<button class="sc" style="background:${s.c}" data-act
 
 /* ============ 情境列表 ============ */
 function practice(){
- return `<div class="wrap"><section class="sec"><h2>選一個關係情境</h2><p class="mut">每個情境都有預設的角色與事件，也可以改成你自己的故事。一步一步，從水面上的事件走到水面下的渴望與自我。</p>
+ return `${ban('img/group.webp','<p>Lumi、Momo、Nono、Coco 陪你一層一層往下走</p><h2>今天想走哪一座冰山？</h2>')}<div class="wrap"><section class="sec"><h2>選一個關係情境</h2><p class="mut">每個情境都有預設的角色與事件，也可以改成你自己的故事。一步一步，從水面上的事件走到水面下的渴望與自我。</p>
  <div class="scgrid">${SCN.map(scCard).join('')}${S.custom.map(s=>`<button class="sc" style="background:#455a6e" data-act="scn" data-id="${s.id}">${SC_ICON}<b>${esc(s.n)}</b><span>自訂情境</span><em>${s.ev.length} 個事件</em></button>`).join('')}
  <button class="sc" style="background:var(--ice);color:var(--ink);border:2px dashed var(--sea2)" data-act="newcustom"><b>＋ 自訂情境</b><span>設定你自己的場景、角色與事件</span></button></div></section>
  <section class="sec"><h2>三種練習方式</h2><div class="list">
@@ -576,11 +621,12 @@ function expText(d,o){return `${o}，當${d.see||'……'}，我感到${d.feel||
 function walkView(){
  const w=W,st=steps(w),k=st[w.step],lv=STEP_LV[k],isO=k.startsWith('o_')||k==='check';
  const doneLv=[...new Set(st.slice(0,w.step).map(x=>STEP_LV[x]))];
- const L=LV[lv];
+ const L=LV[lv],c=STEP_CH[k];
  const desc=k==='back'?'帶著水面下的看見，回到水面上，選擇新的回應。':k==='check'?'把猜測變成好奇的問句。':(isO?'換位好奇：':'')+L.d;
- return `<section class="berg"><div class="wrap">${bergSVG(k==='back'||k==='check'?0:lv,doneLv)}<div><p>第 ${w.step+1} / ${st.length} 步・${isO?'好奇'+esc(who(w)):'我'}的冰山</p><h2>${STEP_T[k]}</h2><p>${esc(desc)}</p></div></div><div class="prog"><i style="width:${(w.step+1)/st.length*100}%"></i></div></section>
+ return `${ban(CH[c].img,`<div class="row" style="flex-wrap:nowrap;align-items:flex-end"><div class="grow"><p>第 ${w.step+1} / ${st.length} 步・${isO?'好奇'+esc(who(w)):'我'}的冰山</p><h2>${STEP_T[k]}</h2></div><div class="mini">${bergSVG(k==='back'||k==='check'?0:lv,doneLv)}</div></div>`)}<div class="prog"><i style="width:${(w.step+1)/st.length*100}%"></i></div>
  <div class="wrap">
- <div class="ask"><div class="mut small">好奇提問</div><div class="q">${esc(q(w,k==='back'?'back':k))}</div><div class="row"><button class="btn sm ghost" data-act="nextq">換一個問題</button></div></div>
+ <p class="mut small" style="margin:14px 0 0">${esc(desc)}</p>
+ <div class="ask"><div class="guide">${av(c)}<div class="grow"><div class="who">${CH[c].n}・${CH[c].k}</div><div class="q">${esc(q(w,k==='back'?'back':k))}</div></div></div><div class="row"><button class="btn sm ghost" data-act="nextq">換一個問題</button></div></div>
  ${k.startsWith('o_')?'':`<div class="tip">${esc(TIPS[k==='check'?'o':k])}</div>`}
  ${stepBody(w,k)}
  ${demo(w,k)}
@@ -608,13 +654,13 @@ function walkText(r){const s=summaryRows(r),o=r.oname||r.ot;let t=`【薩提爾�
  if(r.d.action)t+='■ 小行動\n'+r.d.action+'\n';return t}
 function resultView(){
  const r=viewing,s=summaryRows(r),o=r.oname||r.ot;
- return `<section class="berg"><div class="wrap">${bergSVG(-1,[0,1,2,3,4,5,6])}<div><p>${fmtD(r.date)}・${esc(MODE_N[r.mode])}</p><h2>${esc(r.evT)}</h2><p>${esc(r.scN)}｜我是${esc(r.me)}，對方是${esc(o)}</p></div></div></section>
+ return `${ban('img/coco.webp',`<p>${fmtD(r.date)}・${esc(MODE_N[r.mode])}</p><h2>${esc(r.evT)}</h2><p>${esc(r.scN)}｜我是${esc(r.me)}，對方是${esc(o)}</p>`)}
  <div class="wrap">
  ${s.mine.length?`<section class="sec"><h2>我的冰山</h2>${sumH(s.mine)}</section>`:''}
  ${s.theirs.length?`<section class="sec"><h2>${esc(o)}的冰山 <small>我的好奇與猜測</small></h2>${sumH(s.theirs)}</section>`:''}
  ${r.d.checkQ?`<section class="sec"><h2>我想核對的一句話</h2><div class="card" style="font:600 18px/1.6 var(--serif)">${esc(r.d.checkQ)}</div></section>`:''}
  ${r.mode!=='other'?`<section class="sec"><h2>一致性表達</h2><div class="preview">${esc(expText(r.d,o))}</div>${r.d.action?`<p style="margin-top:12px"><b>小行動：</b>${esc(r.d.action)}</p>`:''}</section>`:''}
- <div class="tip">走完一座冰山，給自己一個深呼吸。看見，就是改變的開始。</div>
+ <div class="ask" style="margin-top:22px"><div class="guide">${av('coco')}<div class="grow"><div class="who">Coco 可可</div><div class="q">走完一座冰山了！給自己一個深呼吸。${esc(CH.coco.say)}</div></div></div></div>
  <div class="row" style="margin:16px 0 30px"><button class="btn dk" data-act="copywalk">複製這座冰山</button><button class="btn" data-act="again">再走一次</button><button class="btn ghost" data-act="delwalk" style="color:var(--coral-ink)">刪除</button></div></div>`;
 }
 
@@ -622,7 +668,7 @@ function resultView(){
 function diaryEntry(k){return S.diary[k]||(S.diary[k]={mood:'',lvl:5,mode:'',msgs:[],qi:0,done:false})}
 function diary(){
  const k=diaryDate||dkey(),e=S.diary[k]||{msgs:[]},isToday=k===dkey();
- let h=`<div class="wrap"><section class="sec"><h2>${isToday?'今天':esc(fmtD(k))}的心情 <small>${isToday?esc(fmtD(k)):'回顧'}</small></h2>`;
+ let h=`${ban('img/lumi.webp',`<p>Lumi 小光陪你寫日記</p><h2>${esc(CH.lumi.say)}</h2>`)}<div class="wrap"><section class="sec"><h2>${isToday?'今天':esc(fmtD(k))}的心情 <small>${isToday?esc(fmtD(k)):'回顧'}</small></h2>`;
  h+=`<div class="moods">${MOODS.map(m=>`<button class="mood ${e.mood===m.k?'on':''}" data-act="dmood" data-v="${m.k}"><i style="background:${m.c}"></i>${m.k}</button>`).join('')}</div>`;
  if(e.mood){h+=`<label class="f" for="f-lvl">強度：<span id="lvlV">${e.lvl}</span> / 10</label><input type="range" id="f-lvl" data-dl="1" min="1" max="10" value="${e.lvl}">`}
  h+='</section>';
@@ -671,6 +717,7 @@ function learn(){
  return `<div class="wrap"><section class="sec"><h2>薩提爾冰山 <small>點一層看說明</small></h2>
  <p class="mut">家族治療大師維琴尼亞・薩提爾（Virginia Satir）把人比喻成一座冰山：我們看得見的行為只是水面上的一小角，水面下還有應對姿態、感受、觀點、期待、渴望與自我。「走冰山」就是帶著好奇，一層一層往下探索，再帶著新的看見回到水面。</p>
  <div class="lv">${LV.map((l,i)=>`<button style="background:${l.c};color:${l.t}" data-act="lv" data-i="${i}" aria-expanded="${lvOpen===i}"><b>${l.n}</b><span class="small">${i===0?'水面上':'水面下第 '+i+' 層'}</span></button>${lvOpen===i?`<div class="open" style="background:${l.c};color:${l.t}">${esc(l.d)}<br><br>好奇提問：${QS[l.k].map(esc).join('／')}</div>`:''}${i===0?'<div style="height:3px;background:#fff"></div>':''}`).join('')}</div></section>
+ <section class="sec"><h2>陪你走冰山的四位夥伴</h2><div class="crew">${Object.values(CH).map((x,i)=>`<div>${av(Object.keys(CH)[i])}<b>${x.n}</b><span class="who">${x.k}</span><div class="mut small">${esc(x.say)}</div></div>`).join('')}</div><p class="mut small" style="margin-top:10px">走冰山時，Nono 陪你好奇事件與姿態，Lumi 陪你覺察感受與觀點，Momo 陪你接納期待與渴望，Coco 陪你回到生命力，說出一致的話。</p></section>
  <section class="sec"><h2>五種應對姿態</h2><div class="pose">${POSES.map(p=>`<div class="card"><b style="font-family:var(--serif);font-size:18px">${p.k}</b><div class="small">${esc(p.w)}</div><div class="mut small">${esc(p.d)}</div></div>`).join('')}</div></section>
  <section class="sec"><h2>走冰山的六個心法</h2><div class="list">${[
  ['先安頓自己','深呼吸、感覺身體。自己穩了，才能好奇。'],['從一件小事切入','具體的一句話、一個畫面，比「他總是這樣」更能往下走。'],['只好奇，不急著給建議','多用「什麼」「如何」，少用「為什麼」。'],['承認、允許、接納感受','感受不需要被解決，需要被看見。'],['連結渴望','渴望是共通的。連結上了，生命力就會出來。'],['回到一致','帶著看見回到水面，說出內外一致的話，並向對方核對。']].map(([a,b])=>`<div class="card"><b>${a}</b><div class="mut small">${b}</div></div>`).join('')}</div></section>
@@ -686,7 +733,7 @@ function learn(){
 function me(){
  const fc={},yc={},pc={};S.walks.forEach(w=>{w.d.feelings.forEach(f=>fc[f]=(fc[f]||0)+1);w.d.yearn.forEach(f=>yc[f]=(yc[f]||0)+1);if(w.d.coping)pc[w.d.coping]=(pc[w.d.coping]||0)+1});
  const bars=(o,col)=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=Math.max(1,...e.map(x=>x[1]));return e.length?`<div class="bars">${e.map(([k,n])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${n/mx*100}%;background:${col}"></i><span>${n}</span></div>`).join('')}</div>`:'<p class="mut small">走完冰山後會出現。</p>'};
- return `<div class="wrap"><section class="sec"><h2>我的冰山地圖</h2><div class="stats"><div class="stat"><b>${S.walks.length}</b><span>走過的冰山</span></div><div class="stat"><b>${Object.values(S.diary).filter(d=>d.mood).length}</b><span>心情日記</span></div><div class="stat"><b>${S.favs.length}</b><span>收藏金句</span></div></div></section>
+ return `${ban('img/momo.webp',`<p>Momo 莫莫</p><h2>${esc(CH.momo.say)}</h2>`)}<div class="wrap"><section class="sec"><h2>我的冰山地圖</h2><div class="stats"><div class="stat"><b>${S.walks.length}</b><span>走過的冰山</span></div><div class="stat"><b>${Object.values(S.diary).filter(d=>d.mood).length}</b><span>心情日記</span></div><div class="stat"><b>${S.favs.length}</b><span>收藏金句</span></div></div></section>
  <section class="sec"><h3>我最常出現的姿態</h3>${bars(pc,'var(--l4)')}<h3 style="margin-top:16px">我最常有的感受</h3>${bars(fc,'var(--l3)')}<h3 style="margin-top:16px">我最常渴望的</h3>${bars(yc,'var(--coral)')}</section>
  <section class="sec"><h2>走過的冰山</h2>${S.walks.length?`<div class="list">${S.walks.map(walkItem).join('')}</div>`:'<p class="mut">還沒有紀錄。<a href="#practice">去走第一座冰山</a></p>'}</section>
  <section class="sec"><h2>收藏的金句</h2>${S.favs.length?`<div class="list">${S.favs.map(i=>`<div class="card"><b style="font-family:var(--serif)">「${esc(QUOTES[i].q)}」</b><div class="mut small">— ${esc(QUOTES[i].s)}</div></div>`).join('')}</div>`:'<p class="mut">在今日頁收藏喜歡的金句。</p>'}</section>
@@ -696,19 +743,25 @@ function me(){
 }
 
 /* ============ 金句圖片 ============ */
+const IMGS={};['group','lumi','momo','nono','coco'].forEach(k=>{const im=new Image();im.src='img/'+k+'.webp';IMGS[k]=im});
+const BRAND=new Image();BRAND.src='icons/her-aurora.png';
 function quoteImage(i){
- const q=QUOTES[i],c=document.createElement('canvas'),W2=1080,H=1350;c.width=W2;c.height=H;const x=c.getContext('2d');
- let g=x.createLinearGradient(0,0,0,H*.55);g.addColorStop(0,'#0d3b66');g.addColorStop(1,'#1f5f96');x.fillStyle=g;x.fillRect(0,0,W2,H*.55);
- g=x.createLinearGradient(0,H*.55,0,H);g.addColorStop(0,'#145a8a');g.addColorStop(1,'#061a2d');x.fillStyle=g;x.fillRect(0,H*.55,W2,H*.45);
- x.fillStyle='#ff6b4a';x.beginPath();x.arc(880,200,60,0,7);x.fill();
- x.fillStyle='#ffffff';x.beginPath();x.moveTo(760,H*.55);x.lineTo(840,H*.55-150);x.lineTo(940,H*.55);x.fill();
- x.fillStyle='rgba(127,191,224,.35)';x.beginPath();x.moveTo(760,H*.55);x.lineTo(940,H*.55);x.lineTo(1010,H*.55+180);x.lineTo(900,H*.55+360);x.lineTo(720,H*.55+250);x.fill();
- x.fillStyle='rgba(255,255,255,.95)';const r=36,bx=80,by=320,bw=W2-160,bh=640;x.beginPath();x.moveTo(bx+r,by);x.arcTo(bx+bw,by,bx+bw,by+bh,r);x.arcTo(bx+bw,by+bh,bx,by+bh,r);x.arcTo(bx,by+bh,bx,by,r);x.arcTo(bx,by,bx+bw,by,r);x.fill();
- x.fillStyle='#10263b';x.font='800 58px "Noto Serif TC",serif';
- const chars=[...('「'+q.q+'」')],lines=[];let cur='';for(const ch of chars){if(x.measureText(cur+ch).width>bw-120){lines.push(cur);cur=ch}else cur+=ch}lines.push(cur);
- lines.forEach((l,j)=>x.fillText(l,bx+60,by+120+j*86));
- x.font='500 34px "Noto Sans TC",sans-serif';x.fillStyle='#4f6578';x.fillText('— '+q.s,bx+60,by+bh-60);
- x.fillStyle='#ffffff';x.font='700 36px "Noto Sans TC",sans-serif';x.fillText('薩提爾冰山練習｜每日金句',80,H-90);
+ const q=QUOTES[i],c=document.createElement('canvas'),W2=1080,H=1920;c.width=W2;c.height=H;const x=c.getContext('2d');
+ const pick=q.s.startsWith('Lumi')?'lumi':q.s.startsWith('Momo')?'momo':q.s.startsWith('Nono')?'nono':q.s.startsWith('Coco')?'coco':'group';
+ const im=IMGS[pick];
+ if(im.complete&&im.naturalWidth){const sc=Math.max(W2/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*sc,h=im.naturalHeight*sc;x.drawImage(im,(W2-w)/2,0,w,h)}
+ else{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b3f55');g.addColorStop(1,'#06283a');x.fillStyle=g;x.fillRect(0,0,W2,H)}
+ const rr=(bx,by,bw,bh,r)=>{x.beginPath();x.moveTo(bx+r,by);x.arcTo(bx+bw,by,bx+bw,by+bh,r);x.arcTo(bx+bw,by+bh,bx,by+bh,r);x.arcTo(bx,by+bh,bx,by,r);x.arcTo(bx,by,bx+bw,by,r);x.closePath()};
+ const bx=80,bw=W2-160;x.font='800 62px "Noto Serif TC",serif';
+ const lines=[];let cur='';for(const ch of [...('「'+q.q+'」')]){if(x.measureText(cur+ch).width>bw-130){lines.push(cur);cur=ch}else cur+=ch}lines.push(cur);
+ const bh=220+lines.length*92,by=H-bh-230;
+ x.save();x.shadowColor='rgba(63,240,176,.45)';x.shadowBlur=60;x.fillStyle='rgba(250,255,252,.94)';rr(bx,by,bw,bh,44);x.fill();x.restore();
+ x.fillStyle='#0c3340';lines.forEach((l,j)=>x.fillText(l,bx+65,by+120+j*92));
+ x.font='500 36px "Noto Sans TC",sans-serif';x.fillStyle='#3f6a6a';x.fillText('— '+q.s,bx+65,by+bh-60);
+ // Her Aurora 浮水印
+ x.globalAlpha=.6;if(BRAND.complete&&BRAND.naturalWidth){x.save();rr(W2-bx-250,by+bh-92,40,40,10);x.clip();x.drawImage(BRAND,W2-bx-250,by+bh-92,40,40);x.restore()}
+ x.font='600 30px "Noto Serif TC",serif';x.fillStyle='#0d565d';x.fillText('Her Aurora',W2-bx-200,by+bh-62);x.globalAlpha=1;
+ x.fillStyle='#ffffff';x.font='700 38px "Noto Sans TC",sans-serif';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=12;x.fillText('薩提爾冰山練習｜每日金句',bx,H-110);
  return c.toDataURL('image/png');
 }
 

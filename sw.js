@@ -1,6 +1,6 @@
 // 離線快取。VERSION 由 scripts/stamp-sw.js 依檔案內容自動更新，內容一改就會換新快取。
 // 同一個 github.io 網域上還有其他 App 的快取，這裡只清 ice- 開頭的舊快取。
-const VERSION = 'v-c34f997e0d';
+const VERSION = 'v-06183ab0c8';
 const CACHE = 'ice-' + VERSION;
 const SHELL = [
   './',
@@ -11,7 +11,13 @@ const SHELL = [
   './icons/maskable-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
-  './icons/shortcut.png'
+  './icons/shortcut.png',
+  './icons/her-aurora.png',
+  './img/group.webp',
+  './img/lumi.webp',
+  './img/momo.webp',
+  './img/nono.webp',
+  './img/coco.webp'
 ];
 
 self.addEventListener('install', event => {

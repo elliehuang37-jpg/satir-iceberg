@@ -6,7 +6,7 @@ const crypto = require('crypto');
 
 const root = path.join(__dirname, '..');
 const list = dir => fs.readdirSync(path.join(root, dir)).sort().map(f => dir + '/' + f);
-const files = ['index.html', 'manifest.webmanifest', ...list('icons')];
+const files = ['index.html', 'manifest.webmanifest', ...list('icons'), ...list('img')];
 const hash = crypto.createHash('sha256');
 for (const f of files) hash.update(fs.readFileSync(path.join(root, f)));
 const version = 'v-' + hash.digest('hex').slice(0, 10);
