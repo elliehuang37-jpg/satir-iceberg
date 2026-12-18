@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" style="background:#06283a">
 <head>
 <meta charset="utf-8">
 <title>冰山練習</title>
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="冰山練習">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <style>
 /* 極光夜空：一套配色，亮暗主題相同 */
 :root{color-scheme:dark;
@@ -37,6 +37,7 @@ a{color:var(--sea2)}
 .wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
 main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .top{background:var(--sea);color:#fff;padding-top:env(safe-area-inset-top)}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--sea);z-index:60;pointer-events:none}
 .top .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
 .top b{font-family:var(--serif);font-size:19px;flex:1}
 .top button{background:none;border:0;color:#fff;min-width:44px;min-height:44px;font-size:22px;border-radius:12px}
@@ -405,7 +406,7 @@ let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S.walks=S.walks||[];S.diary=S.diary||{};S.favs=S.favs||[];S.custom=S.custom||[];S.name=S.name||'';S.remind=S.remind||{on:false,t:'08:00'};
 /* iOS／Android App 版（Capacitor）才有的原生功能 */
-const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()),LN=NATIVE?CAP.Plugins.LocalNotifications:null;
+const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()),LN=NATIVE?CAP.Plugins.LocalNotifications:null,ANDROID=NATIVE&&CAP.getPlatform&&CAP.getPlatform()==='android';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let W=S.draft||null;
 let setup=null, lvOpen=-1, quoteOff=0, calM=0, diaryDate=null, lastRoute='today', installEvt=null;
@@ -452,9 +453,9 @@ const WM='<div class="wm"><img src="icons/her-aurora.png" alt="">Her Aurora</div
 /* ============ 路由 ============ */
 const TITLES={today:'冰山練習',about:'關於',practice:'走冰山',diary:'心情日記',learn:'認識冰山',me:'我的練習',walk:'走冰山',setup:'設定情境',result:'我的冰山'};
 const DISCLAIMER="本 App 由 Her Aurora 獨立製作，與 Virginia Satir 的家屬、Virginia Satir Global Network、任何薩提爾相關的協會、機構、出版社或講師（包括書中提到的作者與老師）都沒有關聯，也沒有經過他們的授權、認證或背書。文中提到「薩提爾」「Satir」，只是用來說明練習參考的理論來源。";
-const MIT="Capacitor Core、Capacitor iOS：Copyright (c) 2017-present Drifty Co.\nCapacitor App、Capacitor Local Notifications：Copyright 2020-present Ionic\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.";
+const MIT="Capacitor Core、Capacitor iOS、Capacitor Android：Copyright (c) 2017-present Drifty Co.\nCapacitor App、Capacitor Local Notifications、Capacitor Share：Copyright 2020-present Ionic\nCapacitor Filesystem：Copyright (c) 2025 Ionic\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.";
 function aboutView(){
- const oss=[['Capacitor Core','@capacitor/core','MIT'],['Capacitor iOS','@capacitor/ios','MIT'],['Capacitor App','@capacitor/app','MIT'],['Capacitor Local Notifications','@capacitor/local-notifications','MIT'],['Noto Sans TC／Noto Serif TC 字型','Google Fonts','SIL Open Font License 1.1']];
+ const oss=[['Capacitor Core','@capacitor/core','MIT'],['Capacitor iOS','@capacitor/ios','MIT'],['Capacitor Android','@capacitor/android','MIT'],['Capacitor App','@capacitor/app','MIT'],['Capacitor Local Notifications','@capacitor/local-notifications','MIT'],['Capacitor Share','@capacitor/share','MIT'],['Capacitor Filesystem','@capacitor/filesystem','MIT'],['Noto Sans TC／Noto Serif TC 字型','Google Fonts','SIL Open Font License 1.1']];
  return `<div class="wrap"><section class="sec">${ban('img/group.webp','<p>Her Aurora 出品</p><h2>冰山練習</h2>')}
  <p class="mut">一個陪你一步一步走冰山的練習工具：九種關係情境、每日金句卡、心情對話日記。所有資料只存在你的裝置上。</p></section>
  <section class="sec"><h2>與任何組織無關</h2><div class="card">${esc(DISCLAIMER)}</div></section>
@@ -515,7 +516,7 @@ function scCard(s){return `<button class="sc" style="background:${s.c}" data-act
 
 /* ============ 情境列表 ============ */
 function practice(){
- return `${ban('img/group.webp','<p>Lumi、Momo、Nono、Coco 陪你一層一層往下走</p><h2>今天想走哪一座冰山？</h2>')}<div class="wrap"><section class="sec"><h2>選一個關係情境</h2><p class="mut">每個情境都有預設的角色與事件，也可以改成你自己的故事。一步一步，從水面上的事件走到水面下的渴望與自我。</p>
+ return `${ban('img/group.webp','<p>Lumi、Momo、Nono、Coco 陪你一層一層往下走</p><h2>今天想走哪一座冰山？</h2>')}<div class="wrap"><section class="sec"><h2>選一個關係情境</h2><p class="mut">每個情境都有預設的角色與事件，也可以改成你自己的故事。一步一步，從水面上的事件走到水面下的渴望與生命力。</p>
  <div class="scgrid">${SCN.map(scCard).join('')}${S.custom.map(s=>`<button class="sc" style="background:#455a6e" data-act="scn" data-id="${s.id}">${SC_ICON}<b>${esc(s.n)}</b><span>自訂情境</span><em>${s.ev.length} 個事件</em></button>`).join('')}
  <button class="sc" style="background:var(--ice);color:var(--ink);border:2px dashed var(--sea2)" data-act="newcustom"><b>＋ 自訂情境</b><span>設定你自己的場景、角色與事件</span></button></div></section>
  <section class="sec"><h2>三種練習方式</h2><div class="list">
@@ -760,9 +761,9 @@ function me(){
  <section class="sec"><h3>我最常出現的姿態</h3>${bars(pc,'var(--l4)')}<h3 style="margin-top:16px">我最常有的感受</h3>${bars(fc,'var(--l3)')}<h3 style="margin-top:16px">我最常渴望的</h3>${bars(yc,'var(--coral)')}</section>
  <section class="sec"><h2>走過的冰山</h2>${S.walks.length?`<div class="list">${S.walks.map(walkItem).join('')}</div>`:'<p class="mut">還沒有紀錄。<a href="#practice">去走第一座冰山</a></p>'}</section>
  <section class="sec"><h2>收藏的金句</h2>${S.favs.length?`<div class="list">${S.favs.map(i=>`<div class="card"><b style="font-family:var(--serif)">「${esc(QUOTES[i].q)}」</b><div class="mut small">— ${esc(QUOTES[i].s)}</div></div>`).join('')}</div>`:'<p class="mut">在今日頁收藏喜歡的金句。</p>'}</section>
- <section class="sec"><h2>每日金句提醒</h2>${NATIVE?`<div class="card"><div class="row"><div class="grow"><b>每天送一張金句卡給我</b><div class="mut small">通知會直接帶著當天的金句，點開就回到今日頁。</div></div><button class="btn sm ${S.remind.on?'pri':''}" data-act="remind" aria-pressed="${S.remind.on}">${S.remind.on?'已開啟':'開啟'}</button></div>${S.remind.on?`<label class="f" for="f-rtime">提醒時間</label><input type="time" id="f-rtime" value="${esc(S.remind.t)}" style="width:auto;font-size:16px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)">`:''}<p class="mut small" style="margin:10px 0 0">也可以長按主畫面空白處，加入「今日金句」小工具。</p></div>`:`<div class="card"><b>推播與主畫面小工具是 App 版功能</b><div class="mut small">網頁版沒辦法每天主動提醒。安裝 iPhone App 版後，可以設定每天幾點收到金句卡，並把「今日金句」小工具放到主畫面。</div></div>`}</section>
+ <section class="sec"><h2>每日金句提醒</h2>${NATIVE?`<div class="card"><div class="row"><div class="grow"><b>每天送一張金句卡給我</b><div class="mut small">通知會直接帶著當天的金句，點開就回到今日頁。</div></div><button class="btn sm ${S.remind.on?'pri':''}" data-act="remind" aria-pressed="${S.remind.on}">${S.remind.on?'已開啟':'開啟'}</button></div>${S.remind.on?`<label class="f" for="f-rtime">提醒時間</label><input type="time" id="f-rtime" value="${esc(S.remind.t)}" style="width:auto;font-size:16px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)">`:''}<p class="mut small" style="margin:10px 0 0">${ANDROID?'也可以長按主畫面空白處 →「小工具」→「冰山練習」，加入「今日金句」小工具。為了省電，手機可能晚一點才送出提醒，最多約一小時。':'也可以長按主畫面空白處，加入「今日金句」小工具。'}</p></div>`:`<div class="card"><b>推播與主畫面小工具是 App 版功能</b><div class="mut small">網頁版沒辦法每天主動提醒。安裝 App 版（iPhone 或 Android）後，可以設定每天幾點收到金句卡，並把「今日金句」小工具放到主畫面。</div></div>`}</section>
  <section class="sec"><h2>設定</h2><label class="f" for="f-name">怎麼稱呼你</label><input type="text" id="f-name" value="${esc(S.name)}" placeholder="你的名字或暱稱">
- <div class="row" style="margin-top:14px">${installEvt?'<button class="btn pri" data-act="install">安裝到手機</button>':''}<button class="btn" data-act="howinstall">如何安裝 App</button><a class="btn" href="#about">關於與授權</a><button class="btn" data-act="export">備份資料</button><button class="btn" data-act="import">還原資料</button><button class="btn ghost" data-act="wipe" style="color:var(--coral-ink)">清除全部資料</button></div>
+ <div class="row" style="margin-top:14px">${installEvt?'<button class="btn pri" data-act="install">安裝到手機</button>':''}${NATIVE?'':'<button class="btn" data-act="howinstall">如何安裝 App</button>'}<a class="btn" href="#about">關於與授權</a><button class="btn" data-act="export">備份資料</button><button class="btn" data-act="import">還原資料</button><button class="btn ghost" data-act="wipe" style="color:var(--coral-ink)">清除全部資料</button></div>
  <p class="mut small" style="margin-top:12px">所有練習與日記只存在這台裝置的瀏覽器裡，不會上傳。換手機前請先備份。</p></section></div>`;
 }
 
@@ -796,10 +797,11 @@ document.addEventListener('click',async ev=>{
  const a=b.dataset.act,v=b.dataset.v;
  switch(a){
  case 'close':closeSheet();break;
+ case 'qshare':try{const f=await CAP.Plugins.Filesystem.writeFile({path:'iceberg-quote.png',data:quoteImage(+b.dataset.i).split(',')[1],directory:'CACHE'});await CAP.Plugins.Share.share({title:'冰山練習金句',files:[f.uri]})}catch(e){if(!/cancel/i.test(String(e&&e.message)))toast('分享沒有成功，請再試一次')}break;
  case 'fav':{const i=+b.dataset.i,j=S.favs.indexOf(i);j<0?S.favs.push(i):S.favs.splice(j,1);save();route();toast(j<0?'已收藏':'已取消收藏');break}
  case 'qnext':quoteOff++;route();break;
  case 'qprev':quoteOff--;route();break;
- case 'qimg':{const url=quoteImage(+b.dataset.i);openSheet(`<h3>金句圖片</h3><img src="${url}" alt="金句卡圖片" style="width:100%;border-radius:16px"><p class="mut small">手機長按圖片即可儲存或分享。</p><div class="row"><a class="btn pri" href="${url}" download="冰山練習金句.png">下載圖片</a><button class="btn" data-act="close">關閉</button></div>`);break}
+ case 'qimg':{const url=quoteImage(+b.dataset.i);openSheet(`<h3>金句圖片</h3><img src="${url}" alt="金句卡圖片" style="width:100%;border-radius:16px"><p class="mut small">${NATIVE?'可以傳給朋友，或選相簿、檔案、雲端硬碟儲存。':'手機長按圖片即可儲存或分享。'}</p><div class="row">${NATIVE?`<button class="btn pri" data-act="qshare" data-i="${b.dataset.i}">分享或儲存</button>`:`<a class="btn pri" href="${url}" download="冰山練習金句.png">下載圖片</a>`}<button class="btn" data-act="close">關閉</button></div>`);break}
  case 'mood':case 'dmood':{const k=a==='mood'?dkey():(diaryDate||dkey());const e=diaryEntry(k);e.mood=v;e.ts=e.ts||Date.now();save();if(a==='mood'){route();toast('記下了：'+v)}else route();break}
  case 'dmode':{const e=diaryEntry(diaryDate||dkey());e.mode=v;e.qi=0;e.msgs=[];e.done=false;botNext(e);save();route();setTimeout(()=>$('#dIn')?.focus(),50);break}
  case 'dsend':case 'dskip':{const k=diaryDate||dkey(),e=diaryEntry(k),t=($('#dIn')?.value||'').trim();
@@ -879,13 +881,14 @@ async function scheduleQuotes(){
   for(let d=0;d<62&&list.length<60;d++){const at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d,h,m,0);if(at<=now)continue;
    const qq=QUOTES[((dayNo(at))%QUOTES.length+QUOTES.length)%QUOTES.length];
    list.push({id:1000+d,title:'今日金句',body:'「'+qq.q+'」— '+qq.s,schedule:{at,allowWhileIdle:true},extra:{route:'today'}})}
+  if(ANDROID){await LN.createChannel({id:'daily-quote',name:'每日金句',description:'每天一張金句卡',importance:3});list.forEach(n=>{n.channelId='daily-quote';n.isExactNotification=false})}
   await LN.schedule({notifications:list});
  }catch(e){toast('提醒設定失敗，請到設定開啟通知權限')}
 }
 async function toggleRemind(){
  if(!LN) return;
  if(!S.remind.on){let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();
-  if(p.display!=='granted'){openSheet('<h3>需要通知權限</h3><p>請到 iPhone「設定」→「冰山練習」→「通知」，開啟「允許通知」，再回來打開提醒。</p><button class="btn" data-act="close">知道了</button>');return}}
+  if(p.display!=='granted'){openSheet('<h3>需要通知權限</h3><p>'+(ANDROID?'請到手機「設定」→「應用程式」→「冰山練習」→「通知」，開啟通知，再回來打開提醒。':'請到 iPhone「設定」→「冰山練習」→「通知」，開啟「允許通知」，再回來打開提醒。')+'</p><button class="btn" data-act="close">知道了</button>');return}}
  S.remind.on=!S.remind.on;save();await scheduleQuotes();route();toast(S.remind.on?'每天 '+S.remind.t+' 送你一張金句卡':'已關閉每日提醒');
 }
 if(NATIVE){
