@@ -403,7 +403,9 @@ const ROLE_ICON = {};
 const KEY='ice-state';
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.walks=S.walks||[];S.diary=S.diary||{};S.favs=S.favs||[];S.custom=S.custom||[];S.name=S.name||'';
+S.walks=S.walks||[];S.diary=S.diary||{};S.favs=S.favs||[];S.custom=S.custom||[];S.name=S.name||'';S.remind=S.remind||{on:false,t:'08:00'};
+/* iOS／Android App 版（Capacitor）才有的原生功能 */
+const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()),LN=NATIVE?CAP.Plugins.LocalNotifications:null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let W=S.draft||null;
 let setup=null, lvOpen=-1, quoteOff=0, calM=0, diaryDate=null, lastRoute='today', installEvt=null;
@@ -743,6 +745,7 @@ function me(){
  <section class="sec"><h3>我最常出現的姿態</h3>${bars(pc,'var(--l4)')}<h3 style="margin-top:16px">我最常有的感受</h3>${bars(fc,'var(--l3)')}<h3 style="margin-top:16px">我最常渴望的</h3>${bars(yc,'var(--coral)')}</section>
  <section class="sec"><h2>走過的冰山</h2>${S.walks.length?`<div class="list">${S.walks.map(walkItem).join('')}</div>`:'<p class="mut">還沒有紀錄。<a href="#practice">去走第一座冰山</a></p>'}</section>
  <section class="sec"><h2>收藏的金句</h2>${S.favs.length?`<div class="list">${S.favs.map(i=>`<div class="card"><b style="font-family:var(--serif)">「${esc(QUOTES[i].q)}」</b><div class="mut small">— ${esc(QUOTES[i].s)}</div></div>`).join('')}</div>`:'<p class="mut">在今日頁收藏喜歡的金句。</p>'}</section>
+ <section class="sec"><h2>每日金句提醒</h2>${NATIVE?`<div class="card"><div class="row"><div class="grow"><b>每天送一張金句卡給我</b><div class="mut small">通知會直接帶著當天的金句，點開就回到今日頁。</div></div><button class="btn sm ${S.remind.on?'pri':''}" data-act="remind" aria-pressed="${S.remind.on}">${S.remind.on?'已開啟':'開啟'}</button></div>${S.remind.on?`<label class="f" for="f-rtime">提醒時間</label><input type="time" id="f-rtime" value="${esc(S.remind.t)}" style="width:auto;font-size:16px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)">`:''}<p class="mut small" style="margin:10px 0 0">也可以長按主畫面空白處，加入「今日金句」小工具。</p></div>`:`<div class="card"><b>推播與主畫面小工具是 App 版功能</b><div class="mut small">網頁版沒辦法每天主動提醒。安裝 iPhone App 版後，可以設定每天幾點收到金句卡，並把「今日金句」小工具放到主畫面。</div></div>`}</section>
  <section class="sec"><h2>設定</h2><label class="f" for="f-name">怎麼稱呼你</label><input type="text" id="f-name" value="${esc(S.name)}" placeholder="你的名字或暱稱">
  <div class="row" style="margin-top:14px">${installEvt?'<button class="btn pri" data-act="install">安裝到手機</button>':''}<button class="btn" data-act="howinstall">如何安裝 App</button><button class="btn" data-act="export">備份資料</button><button class="btn" data-act="import">還原資料</button><button class="btn ghost" data-act="wipe" style="color:var(--coral-ink)">清除全部資料</button></div>
  <p class="mut small" style="margin-top:12px">所有練習與日記只存在這台裝置的瀏覽器裡，不會上傳。換手機前請先備份。</p></section></div>`;
@@ -826,6 +829,7 @@ document.addEventListener('click',async ev=>{
  case 'wipe':openSheet('<h3>清除全部資料？</h3><p>所有冰山練習、日記與收藏都會刪除，無法復原。建議先備份。</p><div class="row"><button class="btn pri" data-act="wipeyes">全部清除</button><button class="btn" data-act="close">取消</button></div>');break;
  case 'wipeyes':S={walks:[],diary:{},favs:[],custom:[],name:''};W=null;save();closeSheet();location.hash='today';route();break;
  case 'install':installEvt.prompt();installEvt=null;break;
+ case 'remind':toggleRemind();break;
  case 'howinstall':openSheet('<h3>安裝到手機</h3><p><b>iPhone（Safari）</b>：點下方分享按鈕 → 加入主畫面。</p><p><b>Android（Chrome）</b>：點右上角選單 → 安裝應用程式／加到主畫面。</p><p><b>電腦（Chrome、Edge）</b>：網址列右側的安裝圖示。</p><p class="mut small">安裝後可離線使用，資料只存在這台裝置。</p><button class="btn" data-act="close">關閉</button>');break;
  }
 });
@@ -840,6 +844,7 @@ document.addEventListener('input',ev=>{
  if(t.dataset.s&&setup){setup[t.dataset.s]=t.value}
  if(t.dataset.dl){const e=diaryEntry(diaryDate||dkey());e.lvl=+t.value;$('#lvlV').textContent=t.value;save()}
  if(t.id==='f-name'){S.name=t.value.trim();save()}
+ if(t.id==='f-rtime'&&t.value){S.remind.t=t.value;save();clearTimeout(t._t);t._t=setTimeout(()=>{scheduleQuotes();toast('改成每天 '+t.value+' 提醒')},600)}
  if(t.id==='ruleTry')$('#ruleOut').innerHTML=ruleLadder(t.value||'我應該讓每個人都滿意');
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)&&ev.target.id==='dIn'){ev.preventDefault();$('[data-act="dsend"]').click()}if(ev.key==='Escape')closeSheet()});
@@ -849,8 +854,33 @@ $('#backBtn').addEventListener('click',()=>{const h=location.hash.slice(1);
  if(h==='setup'||h==='result'){location.hash='practice';return}history.back()});
 window.addEventListener('hashchange',route);
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+/* 每日金句推播：一次排好未來 60 天（iOS 最多 64 則），每次開 App 再往後補 */
+async function scheduleQuotes(){
+ if(!LN) return;
+ try{
+  const pend=await LN.getPending();if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
+  if(!S.remind.on) return;
+  const [h,m]=S.remind.t.split(':').map(Number),now=new Date(),list=[];
+  for(let d=0;d<62&&list.length<60;d++){const at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d,h,m,0);if(at<=now)continue;
+   const qq=QUOTES[((dayNo(at))%QUOTES.length+QUOTES.length)%QUOTES.length];
+   list.push({id:1000+d,title:'今日金句',body:'「'+qq.q+'」— '+qq.s,schedule:{at,allowWhileIdle:true},extra:{route:'today'}})}
+  await LN.schedule({notifications:list});
+ }catch(e){toast('提醒設定失敗，請到設定開啟通知權限')}
+}
+async function toggleRemind(){
+ if(!LN) return;
+ if(!S.remind.on){let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();
+  if(p.display!=='granted'){openSheet('<h3>需要通知權限</h3><p>請到 iPhone「設定」→「冰山練習」→「通知」，開啟「允許通知」，再回來打開提醒。</p><button class="btn" data-act="close">知道了</button>');return}}
+ S.remind.on=!S.remind.on;save();await scheduleQuotes();route();toast(S.remind.on?'每天 '+S.remind.t+' 送你一張金句卡':'已關閉每日提醒');
+}
+if(NATIVE){
+ LN.addListener('localNotificationActionPerformed',()=>{location.hash='today'});
+ CAP.Plugins.App?.addListener('appUrlOpen',ev=>{const h=(ev.url||'').split('://')[1]||'today';location.hash=h.replace(/[^a-z-]/g,'')||'today'});
+ CAP.Plugins.App?.addListener('resume',()=>{scheduleQuotes();route()});
+ scheduleQuotes();
+}
 route();
-if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if(!NATIVE&&'serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>
 </body>
